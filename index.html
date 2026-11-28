@@ -193,6 +193,11 @@ function renderHome(){
  <div class="sub">Thuisversie voor iPad (host) en telefoons (spelers)</div>
  <div class="card center" style="max-width:640px;margin:0 auto 16px">
   <h2>Ik ben de host (iPad)</h2>
+  <h3 style="margin-top:6px">Welke muziek speelt mee?</h3>
+  <p class="mut" style="margin:0 0 8px">Tik een reeks aan of uit.</p>
+  <div class="row" style="gap:8px">${Object.entries(setNames()).sort().map(([s,n])=>{const on=!offSets().includes(s);return `<button class="btn sm ${on?'pri':''}" style="${on?'':'opacity:.55;text-decoration:line-through'}" data-act="toggleset" data-set="${esc(s)}">${esc(s)} <span style="opacity:.8">${n}</span></button>`}).join('')||'<span class="mut">Nog geen reeksen geladen.</span>'}</div>
+  <p class="row" style="margin:8px 0"><button class="btn sm" data-act="setsall">Alles aan</button><button class="btn sm" data-act="setsnone">Alles uit</button></p>
+  <p style="font-size:18px;margin:6px 0 14px"><b>${pool().length}</b> nummers in het spel</p>
   <p class="mut">Kies welke kant van het bord jullie spelen.</p>
   <div class="row">
    <button class="btn big pri" data-act="newgame" data-side="A">Kant A<br><small>beginners</small></button>
@@ -208,6 +213,9 @@ function renderHome(){
   <p><button class="btn big pri" data-act="join">Meedoen</button></p>
  </div>`;
 }
+A.toggleset=d=>{const off=new Set(offSets());off.has(d.set)?off.delete(d.set):off.add(d.set);setOff([...off]);renderHome()};
+A.setsall=()=>{setOff([]);renderHome()};
+A.setsnone=()=>{setOff(Object.keys(setNames()));renderHome()};
 A.newgame=d=>newGame(d.side);
 A.cards=()=>renderCards();
 A.join=()=>{const c=$('#jcode').value.trim(),n=$('#jname').value.trim();
