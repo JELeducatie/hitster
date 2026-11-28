@@ -105,6 +105,59 @@ iframe{border:0;border-radius:12px;width:100%;height:80px}
 @media(max-width:700px){.st span{display:none}.st{padding:4px}}
 .ptxt{font-size:clamp(16px,4.6vw,20px);font-weight:900;line-height:1.2;margin-top:8px}
 .ptip{color:var(--mut);font-size:13px;margin-top:2px}
+
+/* handschrift voor getypte antwoorden en namen */
+:root{--hand:"Bradley Hand","Marker Felt","Noteworthy","Segoe Print","Comic Sans MS",cursive}
+#ans,#jname,.bigcode{font-family:var(--hand);font-size:26px;font-weight:700;letter-spacing:.02em}
+#ans::placeholder,#jname::placeholder{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;font-weight:400}
+/* houten tafel + startscherm */
+body.wood{background:radial-gradient(ellipse at 50% 40%,#0000 40%,#0008 100%),repeating-linear-gradient(92deg,#b4804a 0 13px,#a97641 13px 16px,#bc8650 16px 30px,#a2703b 30px 33px,#b07c47 33px 47px) fixed}
+#app.home,#app.setup{max-width:1100px}
+#app.home{min-height:100dvh;display:flex;flex-direction:column;justify-content:center}
+.plaque{display:inline-block;background:#0d0818;border:3px solid #000;border-radius:20px;padding:10px 30px 12px;box-shadow:0 10px 24px #000a,inset 0 0 0 2px #ffffff14;text-align:center}
+.plaque .logo{margin:0;font-size:clamp(30px,6vw,56px)}
+.plaque.tiny{padding:4px 18px}.plaque.tiny .logo{font-size:22px}
+.tag-line{color:var(--mut);font-size:clamp(12px,2vw,16px);margin-top:2px}
+.hero{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2.4vh,26px);padding-top:clamp(4px,3vh,36px);text-align:center}
+.herowheel{position:relative;width:min(56vw,34vh,320px);aspect-ratio:1;filter:drop-shadow(0 16px 18px #000b)}
+.herowheel svg{width:100%;height:100%;animation:slowspin 60s linear infinite}
+@keyframes slowspin{to{transform:rotate(360deg)}}
+.doors{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.door{appearance:none;border:3px solid #000;border-radius:22px;background:#0d0818;color:#fff;font:inherit;cursor:pointer;padding:16px 26px;width:min(78vw,300px);display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 8px 18px #000a,inset 0 0 0 2px #ffffff14}
+.door span{font-size:38px}.door b{font-size:24px}.door small{color:var(--mut);font-size:14px}
+.door.pri{background:linear-gradient(145deg,var(--pink),var(--purple))}.door.pri small{color:#fff}
+.door:active{transform:scale(.97)}
+.linkbtn{appearance:none;background:#0d0818aa;border:0;color:#fff;font:inherit;padding:8px 16px;border-radius:99px;cursor:pointer;font-size:14px}
+.box{background:#150d26f0;border:3px solid #000;border-radius:22px;padding:14px 16px;box-shadow:0 8px 20px #000a,inset 0 0 0 2px #ffffff12}
+.joinbox{width:min(92vw,440px)}
+.bigcode{text-align:center;font-size:40px!important;letter-spacing:.3em}
+/* setup */
+#app.setup{display:flex;flex-direction:column;min-height:100dvh;padding-bottom:12px}
+.sbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.scols{display:grid;gap:12px;grid-template-columns:1fr;flex:1;min-height:0}
+@media(orientation:landscape) and (min-width:760px){.scols{grid-template-columns:minmax(260px,.8fr) 1.4fr}}
+.box h3{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:20px}
+.box h3 i{display:inline-flex;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--purple));align-items:center;justify-content:center;font-style:normal;font-size:16px}
+.small{font-size:13px;margin:8px 0 0}
+.boards{display:flex;gap:12px}
+.boardpick{flex:1;appearance:none;border:3px solid #3a2d5c;background:#0e0820;color:#fff;border-radius:18px;padding:10px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.boardpick.sel{border-color:var(--yellow);box-shadow:0 0 18px #ffe84a88}
+.boardpick .mw{width:min(30vw,22vh,130px);aspect-ratio:1}.boardpick .mw svg{width:100%;height:100%}
+.boardpick b{font-size:18px}.boardpick small{color:var(--mut);font-size:12px}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.tab{appearance:none;border:2px solid #3a2d5c;background:#0e0820;color:#fff;border-radius:99px;padding:8px 14px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.tab.on{background:#fff;color:#000;border-color:#fff}.tab em{font-style:normal;font-weight:700;color:var(--pink);font-size:12px}.tab.on em{color:#c0007a}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.tile{--tc:var(--yellow);appearance:none;border:3px solid #3a2d5c;background:#0e0820;color:#fff;opacity:.62;border-radius:16px;padding:8px 6px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:74px}
+.tile.t-dec{--tc:var(--pink)}.tile.t-gen{--tc:var(--cyan)}.tile.t-set{--tc:var(--yellow)}
+.tile.on{background:var(--tc);color:#101018;opacity:1;border-color:#fff;box-shadow:0 4px 10px #0008}
+.tile .ti{font-size:22px;line-height:1.1}.tile b{font-size:18px}.tile small{font-size:11px;opacity:.8}
+.tile.t-dec b{font-size:26px}
+.trow{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.count{margin-left:auto;font-size:15px}.count b{font-size:22px}
+.startrow{text-align:center;margin-top:12px}
+.startbtn{min-width:min(86vw,360px);font-size:26px!important;box-shadow:0 8px 18px #000a}
+.startbtn:disabled{opacity:.4}
 /* host: volledig scherm, zonder scrollen */
 #app.host{max-width:none;height:100vh;height:100dvh;padding:max(8px,env(safe-area-inset-top)) 10px max(8px,env(safe-area-inset-bottom));display:flex;flex-direction:column;overflow:hidden}
 #app.host .topbar{flex:none;margin-bottom:6px}
@@ -125,6 +178,13 @@ iframe{border:0;border-radius:12px;width:100%;height:80px}
 .qrrow{display:flex;gap:14px;align-items:center;justify-content:center;background:#150d26e6;border:1px solid var(--line);border-radius:16px;padding:8px 12px;margin-top:6px}
 .qrrow .qr{width:min(20vh,150px);padding:6px;margin:0;border-radius:10px;flex:none}
 .qrrow .code{font-size:clamp(28px,6vh,48px)}
+/* iPad liggend: wiel links, uitleg rechts, spelers links en rechts */
+@media(orientation:landscape) and (min-width:700px){
+ #app.host .zc{flex-direction:row;justify-content:center;align-items:center;gap:22px}
+ #app.host .zc .wheelwrap{flex:0 0 auto;height:min(calc(100% - 22px),44vw);margin:16px 0 6px}
+ #app.host .zc .stage{flex:0 1 460px;min-width:0;max-height:100%;overflow:hidden}
+ .z-left,.z-right{align-self:center}
+}
 /* telefoon: ook zonder scrollen */
 #app.play{max-width:520px;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;padding:max(8px,env(safe-area-inset-top)) 12px max(8px,env(safe-area-inset-bottom))}
 #app.play .topbar{flex:none;margin-bottom:6px}
@@ -136,6 +196,14 @@ iframe{border:0;border-radius:12px;width:100%;height:80px}
 #app.play .opts .btn{padding:10px 8px;font-size:16px}
 .quick{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
 .quick .btn{padding:6px 12px;min-height:36px;font-size:15px;border-radius:12px}
+/* telefoon liggend: antwoord links, kaart rechts */
+@media(orientation:landscape) and (max-height:560px){
+ #app.play{max-width:none;flex-direction:row;flex-wrap:wrap;align-content:flex-start;column-gap:14px}
+ #app.play .topbar{flex:0 0 100%}
+ #app.play #panel{flex:1 1 50%;min-width:0;max-height:calc(100dvh - 54px);overflow:auto}
+ #app.play #gridbox{flex:1 1 40%;margin-top:0!important}
+ #app.play #gridbox .grid{width:min(100%,calc(100dvh - 120px));min-width:150px;max-width:360px}
+}
 @media(max-width:600px){#app.host{height:auto;overflow:auto}#app.host .board{--cw:clamp(74px,22vw,128px)}.zc{height:auto}}
 @media(max-width:600px){.board{grid-template-columns:1fr;grid-template-areas:"c" "t" "l" "r" "b"}.z-left,.z-right{flex-direction:row;flex-wrap:wrap}}
 </style>
@@ -234,7 +302,14 @@ const allReal=()=>{const seen=new Set(),out=[];for(const c of [...CENTRAL,...get
 const offSets=()=>{try{return JSON.parse(localStorage.hb_off||'[]')}catch{return[]}};
 const setOff=a=>localStorage.hb_off=JSON.stringify(a);
 const setNames=()=>{const m={};allReal().forEach(c=>{const s=c.set||'Eigen kaarten';m[s]=(m[s]||0)+1});return m};
-function pool(){const off=offSets();return[...(useDemo()?DEMO:[]),...allReal().filter(c=>!off.includes(c.set||'Eigen kaarten'))]}
+const DIMS={set:{key:'hb_off',of:c=>c.set||'Eigen kaarten'},dec:{key:'hb_offd',of:c=>String(Math.floor(c.y/10)*10)},gen:{key:'hb_offg',of:c=>c.gn||'Overig'}};
+const offOf=k=>{try{return new Set(JSON.parse(localStorage[DIMS[k].key]||'[]'))}catch{return new Set()}};
+const saveOff=(k,s)=>localStorage[DIMS[k].key]=JSON.stringify([...s]);
+const passes=(c,skip)=>Object.keys(DIMS).every(k=>k===skip||!offOf(k).has(DIMS[k].of(c)));
+function pool(){const real=allReal();return[...(useDemo()&&!real.length?DEMO:[]),...real.filter(c=>passes(c))]}
+function facet(k){const m={},all=allReal();all.forEach(c=>{m[DIMS[k].of(c)]=0});all.filter(c=>passes(c,k)).forEach(c=>m[DIMS[k].of(c)]++);return m}
+const GENRES=[['Pop','🎤'],['Rock','🎸'],['Hiphop & R&B','🎧'],['Dance','🪩'],['Disco, Soul & Funk','🕺'],['Country & Folk','🤠'],['Jazz & Blues','🎷'],['Latin & Wereld','🌍'],['Levenslied & Schlager','🍻'],['Soundtrack','🎬'],['Kerst','🎄'],['Overig','🎵']];
+const SETICON={'Original':'📀','Original Refresh':'🔄','100% NL':'🇳🇱','Top 40 NL':'🏆','Battle of the Generations':'⚔️','Hip Hop':'🎧','Celebration':'🎉','Kerst':'🎄','Rock':'🎸','Soundtracks':'🎬','Summer Party':'🏖️','Guilty Pleasures':'🙈','Bingo':'🎱'};
 function qrSvg(text){const q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({scalable:true,margin:0})}
 function gridHtml(grid,marks,hintColors,tappable){
  return `<div class="grid" id="grid">${grid.map((c,i)=>{
@@ -248,39 +323,67 @@ app.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&A[
 /* ================== Startscherm ================== */
 let MODE='home';
 function renderHome(){
- stopScan();MODE='home';app.className='';
- app.innerHTML=`
- <div class="logo">HITSTER BINGO</div>
- <div class="sub">Thuisversie voor iPad (host) en telefoons (spelers)</div>
- <div class="card center" style="max-width:640px;margin:0 auto 16px">
-  <h2>Ik ben de host (iPad)</h2>
-  <h3 style="margin-top:6px">Welke muziek speelt mee?</h3>
-  <p class="mut" style="margin:0 0 8px">Tik een reeks aan of uit.</p>
-  <div class="row" style="gap:8px">${Object.entries(setNames()).sort().map(([s,n])=>{const on=!offSets().includes(s);return `<button class="btn sm ${on?'pri':''}" style="${on?'':'opacity:.55;text-decoration:line-through'}" data-act="toggleset" data-set="${esc(s)}">${esc(s)} <span style="opacity:.8">${n}</span></button>`}).join('')||'<span class="mut">Nog geen reeksen geladen.</span>'}</div>
-  <p class="row" style="margin:8px 0"><button class="btn sm" data-act="setsall">Alles aan</button><button class="btn sm" data-act="setsnone">Alles uit</button></p>
-  <p style="font-size:18px;margin:6px 0 14px"><b>${pool().length}</b> nummers in het spel</p>
-  <p class="mut">Kies welke kant van het bord jullie spelen.</p>
-  <div class="row">
-   <button class="btn big pri" data-act="newgame" data-side="A">Kant A<br><small>beginners</small></button>
-   <button class="btn big pri" data-act="newgame" data-side="B">Kant B<br><small>experts</small></button>
+ stopScan();MODE='home';app.className='home';document.body.classList.add('wood');
+ app.innerHTML=`<div class="hero">
+  <div class="plaque"><div class="logo">HITSTER BINGO</div><div class="tag-line">het bordspel, nu met je telefoon als antwoordkaart</div></div>
+  <div class="herowheel"><div class="ptr"></div>${wheelSvg(SIDES.B.cats)}</div>
+  <div class="doors">
+   <button class="door pri" data-act="setup"><span>🎲</span><b>Nieuw spel</b><small>Zet de iPad in het midden van de tafel</small></button>
+   <button class="door" data-act="joinscreen"><span>📱</span><b>Meedoen</b><small>Ik heb een code van de iPad</small></button>
   </div>
-  <p style="margin-top:18px"><button class="btn" data-act="cards">📷 Kaarten scannen &amp; beheren (${pool().length} in spel)</button></p>
- </div>
- <div class="card center" style="max-width:640px;margin:0 auto">
-  <h2>Ik doe mee (telefoon)</h2>
-  <p class="mut">Scan de QR-code op de iPad, of typ de code hieronder.</p>
-  <label>Code van de iPad</label><input id="jcode" inputmode="numeric" maxlength="4" placeholder="1234">
-  <label>Jouw naam</label><input id="jname" maxlength="16" placeholder="Naam" value="${esc(localStorage.hb_name||'')}">
-  <p><button class="btn big pri" data-act="join">Meedoen</button></p>
- </div>`;
+  <button class="linkbtn" data-act="cards">📷 Eigen kaarten scannen &amp; beheren</button></div>`;
 }
-A.toggleset=d=>{const off=new Set(offSets());off.has(d.set)?off.delete(d.set):off.add(d.set);setOff([...off]);renderHome()};
-A.setsall=()=>{setOff([]);renderHome()};
-A.setsnone=()=>{setOff(Object.keys(setNames()));renderHome()};
-A.newgame=d=>newGame(d.side);
+let SETUP={tab:'dec'};
+function renderSetup(){
+ stopScan();MODE='home';app.className='setup';document.body.classList.add('wood');
+ const side=localStorage.hb_side||'A',tot=allReal().length||DEMO.length,cur=pool().length;
+ const fac={set:facet('set'),dec:facet('dec'),gen:facet('gen')};
+ const lab={
+  dec:k=>[`${String(k).slice(2)}'s`,'🎵'],
+  gen:k=>[k,(GENRES.find(g=>g[0]===k)||[,'🎵'])[1]],
+  set:k=>[k,SETICON[k]||'📀']};
+ const order={dec:Object.keys(fac.dec).sort(),gen:[...GENRES.map(g=>g[0]),...Object.keys(fac.gen).filter(k=>!GENRES.some(g=>g[0]===k))].filter(k=>k in fac.gen),set:Object.keys(fac.set).sort()};
+ const hasGen=Object.keys(fac.gen).some(k=>k!=='Overig');
+ const tabs=[['dec','Decennium','🗓️'],['gen','Muzieksoort','🎸'],['set','Hitster-reeks','📀']].filter(t=>t[0]!=='gen'||hasGen);
+ if(!tabs.some(t=>t[0]===SETUP.tab))SETUP.tab='dec';
+ const k=SETUP.tab,off=offOf(k);
+ const tiles=order[k].map(v=>{const[l,ic]=lab[k](v),on=!off.has(String(v));
+  return `<button class="tile t-${k} ${on?'on':''}" data-act="tog" data-dim="${k}" data-val="${esc(v)}"><span class="ti">${k==='dec'?'':ic}</span><b>${esc(l)}</b><small>${fac[k][v]} nummers</small></button>`}).join('');
+ const board=b=>`<button class="boardpick ${side===b?'sel':''}" data-act="pickside" data-side="${b}"><div class="mw">${wheelSvg(SIDES[b].cats)}</div>
+   <b>Kant ${b}</b><small>${b==='A'?'Beginners · makkelijker':'Experts · titel &amp; artiest raden'}</small></button>`;
+ app.innerHTML=`<div class="sbar"><button class="btn sm" data-act="home2">← Terug</button><div class="plaque tiny"><span class="logo">HITSTER BINGO</span></div><span style="width:72px"></span></div>
+ <div class="scols">
+  <section class="box"><h3><i>1</i> Kies je bord</h3><div class="boards">${board('A')}${board('B')}</div>
+   <p class="mut small">Welke kant ligt bovenop bij jullie bord?</p></section>
+  <section class="box"><h3><i>2</i> Welke muziek speelt mee?</h3>
+   <div class="tabs">${tabs.map(t=>`<button class="tab ${t[0]===k?'on':''}" data-act="tab" data-tab="${t[0]}">${t[2]} ${t[1]}${offOf(t[0]).size?` <em>${offOf(t[0]).size} uit</em>`:''}</button>`).join('')}</div>
+   <div class="tiles">${tiles}</div>
+   <div class="trow"><button class="btn sm" data-act="allon">Alles aan</button><button class="btn sm" data-act="alloff">Alles uit</button>
+    <span class="count"><b>${cur}</b> van ${tot} nummers</span></div></section>
+ </div>
+ <div class="startrow"><button class="btn big pri startbtn" data-act="newgame" data-side="${side}" ${cur?'':'disabled'}>▶ Start het spel</button>${cur?'':'<div class="err">Kies minstens één soort muziek.</div>'}</div>`;
+}
+A.setup=()=>renderSetup();
+A.home2=()=>renderHome();
+A.pickside=d=>{localStorage.hb_side=d.side;renderSetup()};
+A.tab=d=>{SETUP.tab=d.tab;renderSetup()};
+A.tog=d=>{const s=offOf(d.dim);s.has(d.val)?s.delete(d.val):s.add(d.val);saveOff(d.dim,s);renderSetup()};
+A.allon=()=>{saveOff(SETUP.tab,new Set());renderSetup()};
+A.alloff=()=>{saveOff(SETUP.tab,new Set(Object.keys(facet(SETUP.tab))));renderSetup()};
+function renderJoin(code){
+ stopScan();MODE='home';app.className='home';document.body.classList.add('wood');
+ app.innerHTML=`<div class="hero"><div class="plaque"><div class="logo">HITSTER BINGO</div></div>
+  <div class="box joinbox"><h2>${code?'Meedoen met spel '+code:'Meedoen met een spel'}</h2>
+   ${code?'':`<label>De code staat op de iPad</label><input id="jcode" class="bigcode" inputmode="numeric" maxlength="4" placeholder="• • • •" autocomplete="off">`}
+   <label>Hoe heet je?</label><input id="jname" maxlength="16" placeholder="Jouw naam" value="${esc(localStorage.hb_name||'')}">
+   <p><button class="btn big pri" data-act="${code?'joinhash':'join'}" ${code?`data-code="${code}"`:''}>🎶 Aan tafel!</button></p>
+   ${code?'':'<p><button class="linkbtn" data-act="home2">← Terug</button></p>'}</div></div>`;
+}
+A.joinscreen=()=>renderJoin();
+A.newgame=d=>{document.body.classList.remove('wood');newGame(d.side)};
 A.cards=()=>renderCards();
 A.join=()=>{const c=$('#jcode').value.trim(),n=$('#jname').value.trim();
- if(!/^\d{4}$/.test(c)||!n){alert('Vul de 4-cijferige code en je naam in.');return}joinGame(c,n)};
+ if(!/^\d{4}$/.test(c)||!n){alert('Vul de 4-cijferige code en je naam in.');return}document.body.classList.remove('wood');joinGame(c,n)};
 
 /* ================== HOST ================== */
 let H=null,hostPeer=null;
@@ -381,8 +484,8 @@ A.newround=()=>{if(confirm('Alle kruisjes wissen en nieuwe scorekaarten geven?')
  H.winner=null;H.phase='lobby';H.used.clear();renderHost()}};
 A.home=()=>{if(confirm('Spel stoppen?')){clearInterval(H&&H.timer);if(hostPeer)try{hostPeer.destroy()}catch{}H=null;renderHome()}};
 
-function wheelHtml(small){
- const cats=SIDES[H.side].cats,R=95;
+function wheelSvg(cats){
+ const R=95;
  const pt=(a,r)=>[(r*Math.sin(a*Math.PI/180)).toFixed(2),(-r*Math.cos(a*Math.PI/180)).toFixed(2)];
  const segs=cats.map((c,i)=>{
   const a0=i*72,a1=a0+72,col=HEX[c.color],[x0,y0]=pt(a0,R),[x1,y1]=pt(a1,R),[r0,s0]=pt(a0,R-1.6),[r1,s1]=pt(a1,R-1.6),[l0x,l0y]=pt(a0,27);
@@ -399,7 +502,9 @@ function wheelHtml(small){
   <circle r="26" fill="#08080c"/><circle r="22" fill="url(#dm)"/>
   <g stroke="#0006" stroke-width=".7" fill="none"><path d="M-22 0H22M0 -22V22M-15.5 -15.5L15.5 15.5M15.5 -15.5L-15.5 15.5"/><circle r="11"/></g>
   <ellipse cx="-7" cy="-9" rx="7" ry="4" fill="#fff" opacity=".45" transform="rotate(-30 -7 -9)"/></svg>`;
- return `<div class="wheelwrap${small?' small':''}"><div class="ptr"></div><div class="wheel" id="wheel" style="transform:rotate(${H.rotShown}deg)">${svg}</div></div>`}
+ return svg}
+function wheelHtml(small){
+ return `<div class="wheelwrap${small?' small':''}"><div class="ptr"></div><div class="wheel" id="wheel" style="transform:rotate(${H.rotShown}deg)">${wheelSvg(SIDES[H.side].cats)}</div></div>`}
 
 function renderHost(){
  if(MODE!=='host'||!H)return;
@@ -441,7 +546,7 @@ function renderHost(){
     <div style="margin-top:6px"><button class="btn big pri" data-act="confirm">Uitslag bevestigen</button></div>`;
   }})();
  const small=!['lobby','spin','spinning'].includes(H.phase);
- const center=H.err||(H.phase==='lobby'&&!H.ready)?top:`${top}${wheelHtml(small)}<div class="stage">${stage}</div>`;
+ const center=H.err||(H.phase==='lobby'&&!H.ready)?top:`${wheelHtml(small)}<div class="stage">${top}${stage}</div>`;
  const win=H.winner?`<div class="overlay"><div class="card"><div class="logo" style="font-size:60px">BINGO!</div>
    <h2>🎉 ${esc(H.winner)} wint!</h2><div class="row"><button class="btn" data-act="keepplaying">Verder spelen</button>
    <button class="btn pri" data-act="newround">Nieuw spel</button></div></div></div>`:'';
@@ -453,14 +558,16 @@ function renderHost(){
  placeSp();
 }
 function boardHtml(ps,center){
- const order=['top','bottom','left','right'],g={top:[],bottom:[],left:[],right:[]};
- ps.forEach((p,i)=>g[order[i%4]].push(p));
+ const land=matchMedia('(orientation:landscape) and (min-width:700px)').matches,g={top:[],bottom:[],left:[],right:[]};
+ if(land){ps.forEach((p,i)=>{if(i<8)g[i%2?'right':'left'].push(p);else g[i%2?'bottom':'top'].push(p)})}
+ else{const order=['top','bottom','left','right'];ps.forEach((p,i)=>g[order[i%4]].push(p))}
  const tile=p=>{const ans=H.phase==='listen'&&H.answers[p.name]!=null;
   return `<div class="pcard ${ans?'ans':''} ${H.winner===p.name?'win':''}"><div class="pg">${p.grid.map((c,i)=>`<i class="c-${c}">${p.marks[i]?'✕':''}</i>`).join('')}</div>
    <div class="pname"><span>${esc(p.name)}</span><span class="dot ${p.conn?'on':''}"></span></div>
    <div class="pst">lijn ${bestLine(p.marks)}/5${p.pending.length?` · nog ${p.pending.length} kruisje`:''}${ans?' · ✓ antwoord':''}</div></div>`};
  const z=k=>`<div class="z z-${k}">${g[k].map(tile).join('')}</div>`;
- return `<div class="board">${z('top')}${z('left')}<div class="zc">${center}</div>${z('right')}${z('bottom')}</div>`}
+ const n=Math.max(1,g.left.length,g.right.length),cwv=land?Math.round(Math.max(74,Math.min(150,innerWidth*.115,(innerHeight-100)/n/1.45-10))):0;
+ return `<div class="board"${land?` style="--cw:${cwv}px"`:''}>${z('top')}${z('left')}<div class="zc">${center}</div>${z('right')}${z('bottom')}</div>`}
 function reqHtml(){const r=H.reqs&&H.reqs[0];if(!r)return'';
  return `<div class="overlay" style="z-index:60"><div class="card"><h2>✋ ${esc(r.name)} wil een kruisje terugzetten</h2>
   <p>Het gaat om een vakje met kleur <span class="chip c-${r.color}" style="padding:2px 14px">&nbsp;</span><br>Zijn <b>alle spelers</b> hiermee akkoord?</p>
@@ -486,6 +593,7 @@ const spPause=()=>{try{spCtl&&spCtl.pause()}catch{}};
 function placeSp(){tap.style.display=(H&&H.phase==='card')?'block':'none';const s=$('#spslot'),on=H&&H.card&&H.card.sp&&['card','listen'].includes(H.phase);
  if(!s||!on){spbox.style.display='none';if(!on)spPause();return}
  const r=s.getBoundingClientRect();Object.assign(spbox.style,{display:'block',top:r.top+'px',left:r.left+'px',width:r.width+'px',height:r.height+'px'})}
+matchMedia('(orientation:landscape)').addEventListener('change',()=>{if(MODE==='host'&&H&&H.phase!=='spinning')renderHost()});
 addEventListener('resize',placeSp);addEventListener('scroll',placeSp,true);
 
 /* ================== SPELER (telefoon) ================== */
@@ -572,7 +680,7 @@ function drawPanel0(){
 let stream=null,scanTimer=null,lastScan='';
 function stopScan(){clearInterval(scanTimer);scanTimer=null;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
 function renderCards(){
- stopScan();MODE='cards';app.className='';const cards=getCards();
+ stopScan();MODE='cards';app.className='';document.body.classList.remove('wood');const cards=getCards();
  app.innerHTML=`<div class="topbar"><h2 style="margin:0">Kaarten scannen &amp; beheren</h2><button class="btn sm" data-act="back">← Terug</button></div>
  <div class="cols"><div>
   <div class="card"><h3>1. Scan een kaart</h3>
@@ -632,13 +740,9 @@ A.export=()=>{const b=new Blob([JSON.stringify(allReal(),null,1)],{type:'applica
 (async function init(){
  await loadCentral();
  const m=location.hash.match(/j=(\d{4})/);
- if(m){MODE='home';
-  app.innerHTML=`<div class="logo">HITSTER BINGO</div><div class="card center" style="max-width:480px;margin:0 auto">
-   <h2>Meedoen met spel ${m[1]}</h2><label>Jouw naam</label><input id="jname" maxlength="16" placeholder="Naam" value="${esc(localStorage.hb_name||'')}">
-   <p><button class="btn big pri" data-act="joinhash" data-code="${m[1]}">Meedoen</button></p></div>`;
- }else renderHome();
+ if(m){renderJoin(m[1]); }else renderHome();
 })();
-A.joinhash=d=>{const n=$('#jname').value.trim();if(!n){alert('Vul je naam in.');return}joinGame(d.code,n)};
+A.joinhash=d=>{const n=$('#jname').value.trim();if(!n){alert('Vul je naam in.');return}document.body.classList.remove('wood');joinGame(d.code,n)};
 </script>
 <script async src="https://open.spotify.com/embed/iframe-api/v1"></script>
 </body>
