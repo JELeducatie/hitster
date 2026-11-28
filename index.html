@@ -159,6 +159,9 @@ body.wood{background:radial-gradient(ellipse at 50% 40%,#0000 40%,#0008 100%),re
 .startbtn{min-width:min(86vw,360px);font-size:26px!important;box-shadow:0 8px 18px #000a}
 .startbtn:disabled{opacity:.4}
 .spinbtn{appearance:none;border:4px solid #fff;border-radius:22px;background:linear-gradient(135deg,#ff4fd0,#a566ff);color:#fff;font:inherit;font-weight:900;font-size:clamp(24px,4.2vh,34px);letter-spacing:.04em;padding:16px 38px;min-width:min(90%,380px);cursor:pointer;margin-top:clamp(14px,3vh,30px);box-shadow:0 0 0 4px #000,0 10px 0 #5b2a9d,0 18px 26px #000a,0 0 30px #ff4fd0aa;animation:pulsebtn 1.4s ease-in-out infinite;text-shadow:0 2px 0 #0006}
+.spinbtn.music{background:linear-gradient(135deg,#2fd6ff,#4cff7a);color:#06121c;text-shadow:none;box-shadow:0 0 0 4px #000,0 10px 0 #0d8c8c,0 18px 26px #000a,0 0 30px #2fd6ffaa}
+.spinbtn.ok{background:linear-gradient(135deg,#ffe84a,#ffb02e);color:#2a1a00;text-shadow:none;animation:none;box-shadow:0 0 0 4px #000,0 10px 0 #a66d00,0 18px 26px #000a}
+.stage .spinbtn{font-size:clamp(19px,3.4vh,28px);padding:clamp(10px,2vh,16px) 30px;margin-top:clamp(8px,1.8vh,22px)}
 .spinbtn:active{transform:translateY(6px);box-shadow:0 0 0 4px #000,0 4px 0 #5b2a9d,0 8px 14px #000a}
 .spinbtn.wait{animation:none;background:#2c2147;border-color:#6a5a96;box-shadow:0 0 0 4px #000;font-size:20px;opacity:.9}
 @keyframes pulsebtn{50%{transform:scale(1.04)}}
@@ -203,7 +206,7 @@ svg .sp{transform-box:fill-box;transform-origin:center;animation:spk 2.2s ease-i
  .z-left,.z-right{align-self:center}
 }
 /* telefoon: kartonnen bingokaart, zonder scrollen */
-#app.play{--gw:max(200px,min(calc(100vw - 48px),calc(100dvh - 455px),420px));max-width:520px;height:100vh;height:100dvh;display:flex;flex-direction:column;align-items:stretch;overflow:hidden;padding:max(8px,env(safe-area-inset-top)) 12px max(8px,env(safe-area-inset-bottom))}
+#app.play{--gw:max(min(calc(100vw - 48px),270px),min(calc(100vw - 48px),calc(100dvh - 430px),420px));max-width:520px;height:100vh;height:100dvh;display:flex;flex-direction:column;align-items:stretch;overflow-x:hidden;overflow-y:auto;padding:max(8px,env(safe-area-inset-top)) 12px max(8px,env(safe-area-inset-bottom))}
 #app.play .topbar{flex:none;margin-bottom:6px}
 #app.play #panel{flex:none;margin-bottom:8px}
 #app.play #panel .card{padding:8px 12px;border-radius:16px;margin-bottom:6px;background:#150d26f0;border:2px solid #000;box-shadow:0 6px 14px #0008}
@@ -212,7 +215,8 @@ svg .sp{transform-box:fill-box;transform-origin:center;animation:spk 2.2s ease-i
 .bhead{display:flex;justify-content:space-between;align-items:baseline;margin:0 4px 6px}
 .bhead .hl{font-weight:900;letter-spacing:.16em;color:#fff;font-size:14px;text-shadow:0 0 6px var(--pink),0 0 14px var(--purple)}
 .bhead .hn{font-family:var(--hand);color:#e6dff8;font-size:18px}
-.bcard #gridbox .grid{width:100%;max-width:none;gap:4px}
+.bcard #gridbox .grid{width:100%;max-width:none;gap:4px;grid-template-columns:repeat(5,minmax(0,1fr))}
+.bcard .cell{min-width:0;min-height:0}
 .bcard .cell{border-radius:5px;font-size:0;box-shadow:inset 0 0 0 1px #0002}
 .bcard .cell.on{filter:none}
 .x{width:84%;height:84%;fill:none;stroke:#14141c;stroke-width:4.4;stroke-linecap:round;pointer-events:none;opacity:.93}
@@ -227,6 +231,18 @@ svg .sp{transform-box:fill-box;transform-origin:center;animation:spk 2.2s ease-i
 .bcard .quick .btn{flex:1 1 0;min-width:0;padding:6px 2px;font-size:14px;min-height:38px;border-radius:10px}
 .quick{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
 .quick .btn{padding:6px 12px;min-height:36px;font-size:15px;border-radius:12px}
+ /* korte telefoonschermen (Safari met balken, kleine iPhones) */
+@media(max-height:760px) and (orientation:portrait){
+ #app.play{--gw:max(min(calc(100vw - 48px),250px),min(calc(100vw - 48px),calc(100dvh - 360px),420px))}
+ #app.play .ptip,#app.play #pt{display:none}
+ #app.play .pbanner .chip{font-size:15px;padding:3px 12px}
+ #app.play .ptxt{font-size:16px;margin-top:5px}
+ #app.play .bar{margin:6px 0 0!important}
+ #app.play #panel .card{padding:6px 10px;margin-bottom:4px}
+ #app.play #panel{margin-bottom:6px}
+ .bhead{margin-bottom:4px}.wbox{min-height:58px;margin-top:6px}.wbox #ans,.wtxt{font-size:26px}
+ .bstat{display:none}.bcard .quick{margin-top:6px}
+}
 /* telefoon liggend: tekst links, kaart rechts */
 @media(orientation:landscape) and (max-height:560px){
  #app.play{--gw:max(150px,min(calc(100dvh - 215px),46vw,330px));max-width:none;flex-direction:row;flex-wrap:wrap;align-content:flex-start;column-gap:14px}
@@ -577,12 +593,12 @@ function renderHost(){
     const info=CATINFO[H.cat.id]||{};
     const qb=`<div class="qbox"><div class="q">${esc(info.q||H.cat.label)}</div></div>`;
     if(!H.card.sp)return `${chip}${qb}<a class="linkbtn" target="_blank" rel="noopener" href="https://open.spotify.com/search/${encodeURIComponent(H.card.t+' '+H.card.a)}">🔍 Zoek op Spotify</a>
-      <div style="margin-top:8px"><button class="btn big pri" data-act="listen">▶ Start de 25 seconden</button></div>`;
+      <button class="spinbtn music" data-act="listen">▶ START DE 25 SECONDEN</button>`;
     return `${chip}${qb}<div id="spslot" class="spwrap"></div>
      ${H.musicHelp?`<div class="helpmsg">👆 Tik zelf op de ▶ rechts in de speler. De 25 seconden starten vanzelf zodra je muziek hoort.</div>`
        :''}
-     <div style="margin-top:6px"><button class="btn big pri" data-act="music">🎵 Start de muziek</button></div>
-     <div style="margin-top:6px"><button class="btn sm" data-act="listen">Muziek speelt al? Start de tijd</button></div>`}
+     <button class="spinbtn music" data-act="music">🎵 START DE MUZIEK</button>
+     <div style="margin-top:14px"><button class="linkbtn" data-act="listen">Muziek speelt al? Start de tijd</button></div>`}
    case 'listen':{const info=CATINFO[H.cat.id]||{};
     return `${chip}${H.card.sp?'<div id="spslot" class="spwrap"></div>':''}
     <div class="big-t" id="tm">${H.left}</div><div class="bar"><i id="tbar" style="width:${H.left/25*100}%"></i></div>
@@ -593,7 +609,7 @@ function renderHost(){
      <div style="font-size:clamp(24px,5vh,40px);font-weight:900;line-height:1.1">${esc(H.card.y)}${H.card.chk?' <span class="warn">⚠</span>':''}</div></div>
     <div class="vchips">${ps.map(p=>{const v=H.verdicts[p.name]||{};const a=H.answers[p.name];
       return `<button class="btn ${v.ok?'ok':'bad'}" data-act="flip" data-n="${esc(p.name)}">${esc(p.name)}: ${a==null?'—':esc(a)}${v.exact?' ⭐':''} ${v.ok?'✓':'✗'}</button>`}).join('')}</div>
-    <div style="margin-top:6px"><button class="btn big pri" data-act="confirm">Uitslag bevestigen</button></div>`;
+    <button class="spinbtn ok" data-act="confirm">✔ UITSLAG BEVESTIGEN</button>`;
   }})();
  const small=!['lobby','spin','spinning'].includes(H.phase);
  const center=H.err||(H.phase==='lobby'&&!H.ready)?top:`${wheelHtml(small)}<div class="stage">${top}${stage}</div>`;
