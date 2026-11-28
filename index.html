@@ -73,6 +73,22 @@ iframe{border:0;border-radius:12px;width:100%;height:80px}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
 .opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .opts.d4{grid-template-columns:repeat(4,1fr)}
+/* Spotify-speler: titel verborgen */
+.spwrap{height:80px;margin:10px 0}
+#spbox{position:fixed;z-index:5;display:none;border-radius:12px;overflow:hidden;background:#000}
+#spbox .blind{position:absolute;left:0;top:0;bottom:0;width:72%;background:linear-gradient(135deg,#2c2147,#0e0820);display:flex;align-items:center;justify-content:center;z-index:2;font-weight:700;color:var(--mut)}
+/* speelveld met spelers langs de rand */
+.board{display:grid;gap:12px;grid-template-columns:auto 1fr auto;grid-template-areas:"t t t" "l c r" "b b b";align-items:start}
+.z{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-content:center}
+.z-top{grid-area:t}.z-bottom{grid-area:b}.z-left{grid-area:l;flex-direction:column;flex-wrap:nowrap}.z-right{grid-area:r;flex-direction:column;flex-wrap:nowrap}.zc{grid-area:c}
+.ptile{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:8px 10px}
+.ptile.ans{border-color:var(--green)}.ptile.win{border-color:var(--yellow);box-shadow:0 0 16px var(--yellow)}
+.pn{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.dot{width:10px;height:10px;border-radius:50%;background:#555}.dot.on{background:#4cff7a}
+.sm{font-size:12px}
+.mini.big{width:120px}
+.mini.big i{font-size:11px;color:#000;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900}
+@media(max-width:800px){.board{grid-template-columns:1fr;grid-template-areas:"c" "t" "l" "r" "b"}.z-left,.z-right{flex-direction:row;flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -150,12 +166,16 @@ const useDemo=()=>localStorage.hb_demo!=='0';
 let CENTRAL=[];
 async function loadCentral(){try{const r=await fetch('kaarten.json?'+Date.now());if(r.ok){const j=await r.json();CENTRAL=j.filter(x=>x&&x.t&&x.y);}}catch{}}
 const allReal=()=>{const seen=new Set(),out=[];for(const c of [...CENTRAL,...getCards()]){const k=c.url||c.id;if(!seen.has(k)){seen.add(k);out.push(c)}}return out};
-function pool(){return[...(useDemo()?DEMO:[]),...allReal()]}
+/* Reeksen (genres) uitsluiten: lijst met uitgezette reeksen in localStorage */
+const offSets=()=>{try{return JSON.parse(localStorage.hb_off||'[]')}catch{return[]}};
+const setOff=a=>localStorage.hb_off=JSON.stringify(a);
+const setNames=()=>{const m={};allReal().forEach(c=>{const s=c.set||'Eigen kaarten';m[s]=(m[s]||0)+1});return m};
+function pool(){const off=offSets();return[...(useDemo()?DEMO:[]),...allReal().filter(c=>!off.includes(c.set||'Eigen kaarten'))]}
 function qrSvg(text){const q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({scalable:true,margin:0})}
 function gridHtml(grid,marks,hintColors,tappable){
  return `<div class="grid" id="grid">${grid.map((c,i)=>{
   const hint=tappable&&!marks[i]&&hintColors&&hintColors.includes(c);
-  return `<button class="cell c-${c} ${marks[i]?'on':''} ${hint?'hint':''}" ${tappable?`data-act="mark" data-i="${i}"`:'disabled'}>${marks[i]?'✕':''}</button>`}).join('')}</div>`}
+  return `<button class="cell c-${c} ${marks[i]?'on':''} ${hint?'hint':''}" ${marks[i]?`data-act="unmark" data-i="${i}"`:tappable?`data-act="mark" data-i="${i}"`:'disabled'}>${marks[i]?'✕':''}</button>`}).join('')}</div>`}
 
 /* klikken afhandelen */
 const A={};
@@ -195,7 +215,7 @@ let H=null,hostPeer=null;
 function newGame(side){
  if(hostPeer)try{hostPeer.destroy()}catch{}
  H={side,players:{},phase:'lobby',cat:null,card:null,used:new Set(),answers:{},verdicts:{},winner:null,code:null,
-    left:25,rotShown:0,rot:0,err:null,timer:null};
+    left:25,rotShown:0,rot:0,err:null,timer:null,reqs:[]};
  MODE='host';startHostPeer();renderHost();
 }
 function startHostPeer(){
@@ -232,6 +252,8 @@ function hostMsg(c,d){
    if(b&&!H.winner){H.winner=p.name;bcast({t:'win',name:p.name})}
    if(MODE==='host')renderHost()}
   else send(p,{t:'marked',marks:p.marks,pending:p.pending,bingo:false})}
+ if(d.t==='undo'){const i=d.i;
+  if(p.marks[i]&&!H.winner&&!H.reqs.some(r=>r.name===p.name&&r.i===i)){H.reqs.push({name:p.name,i,color:p.grid[i]});if(MODE==='host')renderHost()}}
 }
 function updateAnswered(){const n=Object.keys(H.answers).length,t=Object.keys(H.players).length;
  const e=$('#ans');if(e)e.textContent=`${n}/${t} antwoorden binnen`}
@@ -248,13 +270,13 @@ A.spin=()=>{
  setTimeout(()=>{H.rotShown=H.rot;drawCard()},3900);
 };
 function drawCard(){
- const P=pool();if(!P.length){H.phase='spin';alert('Geen kaarten beschikbaar.');renderHost();return}
+ const P=pool().filter(c=>H.cat.type!=='gs'||c.g);if(!P.length){H.phase='spin';alert('Geen kaarten beschikbaar (controleer de reeksen onder Kaarten).');renderHost();return}
  let free=P.filter(c=>!H.used.has(c.id));if(!free.length){H.used.clear();free=P}
  H.card=free[Math.floor(Math.random()*free.length)];H.used.add(H.card.id);
- H.phase='card';renderHost();
+ H.phase='card';loadSp();renderHost();
 }
 A.listen=()=>{
- H.phase='listen';H.answers={};H.verdicts={};H.endAt=Date.now()+25000;H.left=25;
+ spPlay();H.phase='listen';H.answers={};H.verdicts={};H.endAt=Date.now()+25000;H.left=25;
  bcast({t:'round',cat:roundInfo(),dur:25});renderHost();
  H.timer=setInterval(()=>{
   H.left=Math.max(0,Math.ceil((H.endAt-Date.now())/1000));
@@ -262,7 +284,7 @@ A.listen=()=>{
   if(Date.now()>=H.endAt){clearInterval(H.timer);closeRound()}},250);
 };
 function closeRound(){
- H.phase='reveal';bcast({t:'closed'});
+ H.phase='reveal';spPause();bcast({t:'closed'});
  for(const p of Object.values(H.players)){const a=H.answers[p.name];H.verdicts[p.name]=judge(H.cat,H.card,a)}
  renderHost();
 }
@@ -309,18 +331,18 @@ function renderHost(){
    case 'lobby':case 'spin':return `${wheelHtml()}<div class="center"><button class="btn big pri" data-act="spin">🎡 Draai het wiel</button></div>`;
    case 'spinning':return wheelHtml()+`<div class="center mut">Het wiel draait…</div>`;
    case 'card':{
-    const sp=H.card.sp?`<iframe src="https://open.spotify.com/embed/track/${esc(H.card.sp)}" allow="encrypted-media"></iframe>`:
+    const sp=H.card.sp?`<div id="spslot" class="spwrap"></div><p class="mut center" style="font-size:13px">Titel is verborgen. Start de muziek met de knop hieronder; lukt dat niet vanzelf, tik dan op de afspeelknop rechts in de speler.</p>`:
      `<p class="mut center">Speel het nummer af (voorbeeldkaart).<br><a style="color:var(--cyan)" target="_blank" rel="noopener" href="https://open.spotify.com/search/${encodeURIComponent(H.card.t+' '+H.card.a)}">🔍 Zoek op Spotify (toont titel)</a></p>`;
     return `<div class="center"><span class="chip c-${H.cat.color}">${esc(H.cat.icon)} ${esc(H.cat.label)}</span></div>
      <h3 class="center" style="margin-top:14px">Kaart getrokken</h3>${sp}
      <div class="center" style="margin-top:12px"><button class="btn big pri" data-act="listen">▶ Start de 25 seconden</button></div>`}
-   case 'listen':return `<div class="center"><span class="chip c-${H.cat.color}">${esc(H.cat.icon)} ${esc(H.cat.label)}</span></div>
+   case 'listen':return `<div class="center"><span class="chip c-${H.cat.color}">${esc(H.cat.icon)} ${esc(H.cat.label)}</span></div>${H.card.sp?'<div id="spslot" class="spwrap"></div>':''}
     <div class="big-t" id="tm">${H.left}</div><div class="bar"><i id="tbar" style="width:${H.left/25*100}%"></i></div>
     <p class="center mut" id="ans">${Object.keys(H.answers).length}/${ps.length} antwoorden binnen</p>`;
    case 'reveal':return `<div class="center"><span class="chip c-${H.cat.color}">${esc(H.cat.icon)} ${esc(H.cat.label)}</span></div>
     <div class="card center" style="margin:12px 0"><div class="mut">Het antwoord</div>
      <h2 style="font-size:28px">${esc(H.card.t)}</h2><div style="font-size:20px">${esc(H.card.a)}</div>
-     <div style="font-size:34px;font-weight:900">${esc(H.card.y)}</div><div class="mut">${H.card.g==='groep'?'groep':'soloartiest'}</div></div>
+     <div style="font-size:34px;font-weight:900">${esc(H.card.y)}</div><div class="mut">${H.card.g==='groep'?'groep':H.card.g==='solo'?'soloartiest':''}${H.card.set?' · '+esc(H.card.set):''}</div>${H.card.chk?'<div class="mut" style="font-size:13px">⚠ jaar komt alleen uit Spotify: controleer op de kaart</div>':''}</div>
     ${ps.map(p=>{const v=H.verdicts[p.name]||{};const a=H.answers[p.name];
       return `<div class="pl"><b style="flex:1">${esc(p.name)}</b><span>${a==null?'<span class="mut">geen antwoord</span>':esc(a)}${v.exact?' ⭐':''}</span>
       <button class="btn sm ${v.ok?'ok':'bad'}" data-act="flip" data-n="${esc(p.name)}">${v.ok?'✓ goed':'✗ fout'}</button></div>`}).join('')}
@@ -335,9 +357,42 @@ function renderHost(){
    <button class="btn pri" data-act="newround">Nieuw spel</button></div></div></div>`:'';
  app.innerHTML=`<div class="topbar"><div><b>${esc(SIDES[H.side].name)}</b> <span class="tag">code ${H.code}</span></div>
   <div class="row"><button class="btn sm" data-act="home">Stop</button></div></div>
-  <div class="cols"><div>${left||stage}${left&&H.phase!=='lobby'?stage:''}${H.phase==='lobby'&&!H.err&&H.ready?`<div style="margin-top:16px">${stage}</div>`:''}</div>
-  <div class="card"><h3>Spelers (${ps.length})</h3>${players}</div></div>${win}`;
+  ${boardHtml(ps,(left||stage)+(left&&H.phase!=='lobby'?stage:'')+(H.phase==='lobby'&&!H.err&&H.ready?`<div style="margin-top:16px">${stage}</div>`:''))}${win}${reqHtml()}`;
+ placeSp();
 }
+function boardHtml(ps,center){
+ const order=['top','bottom','left','right'],g={top:[],bottom:[],left:[],right:[]};
+ ps.forEach((p,i)=>g[order[i%4]].push(p));
+ const tile=p=>{const ans=H.phase==='listen'&&H.answers[p.name]!=null;
+  return `<div class="ptile ${ans?'ans':''} ${H.winner===p.name?'win':''}"><div class="pn"><b>${esc(p.name)}</b><span class="dot ${p.conn?'on':''}"></span></div>
+   <div class="mini big">${p.grid.map((c,i)=>`<i class="c-${c} ${p.marks[i]?'on':''}">${p.marks[i]?'✕':''}</i>`).join('')}</div>
+   <div class="mut sm">${bestLine(p.marks)}/5${p.pending.length?` · +${p.pending.length}`:''}${ans?' · ✓':''}</div></div>`};
+ const z=k=>`<div class="z z-${k}">${g[k].map(tile).join('')}</div>`;
+ return `<div class="board">${z('top')}${z('left')}<div class="zc">${center}</div>${z('right')}${z('bottom')}</div>`}
+function reqHtml(){const r=H.reqs&&H.reqs[0];if(!r)return'';
+ return `<div class="overlay" style="z-index:60"><div class="card"><h2>✋ ${esc(r.name)} wil een kruisje terugzetten</h2>
+  <p>Het gaat om een vakje met kleur <span class="chip c-${r.color}" style="padding:2px 14px">&nbsp;</span><br>Zijn <b>alle spelers</b> hiermee akkoord?</p>
+  <div class="row"><button class="btn ok" data-act="undook">Akkoord</button><button class="btn bad" data-act="undono">Niet akkoord</button></div></div></div>`}
+A.undook=()=>{const r=H.reqs.shift();if(!r)return;const p=H.players[r.name];
+ if(p&&p.marks[r.i]){p.marks[r.i]=false;p.pending.push(r.color);send(p,{t:'marked',marks:p.marks,pending:p.pending,bingo:false});send(p,{t:'undoResult',ok:true})}renderHost()};
+A.undono=()=>{const r=H.reqs.shift();if(!r)return;const p=H.players[r.name];if(p)send(p,{t:'undoResult',ok:false});renderHost()};
+
+/* Spotify-speler met verborgen titel: één vaste iframe buiten #app, geplaatst boven de plek #spslot */
+let spApi=null,spCtl=null;
+const spbox=document.createElement('div');spbox.id='spbox';
+const spmount=document.createElement('div');spbox.appendChild(spmount);
+const blind=document.createElement('div');blind.className='blind';blind.textContent='🎧 Titel verborgen';spbox.appendChild(blind);
+document.body.appendChild(spbox);
+window.onSpotifyIframeApiReady=api=>{spApi=api;loadSp()};
+function loadSp(){const id=H&&H.card&&H.card.sp;if(!id||!spApi)return;
+ if(!spCtl){spApi.createController(spmount,{width:'100%',height:80,uri:'spotify:track:'+id},c=>{spCtl=c})}
+ else spCtl.loadUri('spotify:track:'+id)}
+const spPlay=()=>{try{spCtl&&spCtl.play()}catch{}};
+const spPause=()=>{try{spCtl&&spCtl.pause()}catch{}};
+function placeSp(){const s=$('#spslot'),on=H&&H.card&&H.card.sp&&['card','listen'].includes(H.phase);
+ if(!s||!on){spbox.style.display='none';if(!on)spPause();return}
+ const r=s.getBoundingClientRect();Object.assign(spbox.style,{display:'block',top:r.top+'px',left:r.left+'px',width:r.width+'px',height:r.height+'px'})}
+addEventListener('resize',placeSp);addEventListener('scroll',placeSp,true);
 
 /* ================== SPELER (telefoon) ================== */
 let P=null,playPeer=null;
@@ -361,14 +416,18 @@ function playerMsg(d){
   case 'welcome':Object.assign(P,{grid:d.grid,marks:d.marks,pending:d.pending,side:d.side,phase:d.phase==='listen'?'round':'wait',cat:d.cat||null});
    if(d.phase==='listen'){P.end=Date.now()+d.left*1000;P.answer=''}renderPlayer();break;
   case 'phase':P.phase='wait';P.msg=d.phase==='spinning'?'Het wiel draait…':'';renderPlayer();break;
-  case 'round':P.phase='round';P.cat=d.cat;P.answer='';P.end=Date.now()+d.dur*1000;renderPlayer();break;
+  case 'round':P.note='';P.phase='round';P.cat=d.cat;P.answer='';P.end=Date.now()+d.dur*1000;renderPlayer();break;
   case 'closed':if(P.phase==='round'){P.phase='closed';renderPlayer()}break;
   case 'result':P.phase='result';P.ok=d.ok;P.exact=d.exact;P.color=d.color;P.pending=d.pending;P.marks=d.marks;P.revealed=d.answer;renderPlayer();break;
   case 'marked':P.marks=d.marks;P.pending=d.pending;if(d.bingo){P.bingo=true;renderPlayer()}else{drawGrid();drawPanel()}break;
   case 'win':P.winner=d.name;renderPlayer();break;
+  case 'undoResult':P.note=d.ok?'✅ Akkoord van de iPad: het kruisje is teruggezet. Kies een nieuw vakje.':'❌ Niet goedgekeurd: het kruisje blijft staan.';drawPanel();break;
  }
 }
 A.mark=d=>{if(P.pending.length&&P.conn)P.conn.send({t:'mark',i:+d.i})};
+A.unmark=d=>{if(P.winner||!P.conn)return;
+ if(confirm('Wil je dit kruisje laten terugzetten? Alle spelers moeten daarvoor akkoord gaan op de iPad.')){
+  P.conn.send({t:'undo',i:+d.i});P.note='⏳ Aanvraag verstuurd naar de iPad…';drawPanel()}};
 A.choose=(d,b)=>{P.answer=d.v;P.conn&&P.conn.send({t:'answer',v:d.v});drawPanel()};
 A.leave=()=>{try{playPeer.destroy()}catch{};P=null;renderHome()};
 A.dismissWin=()=>{P.winner=null;renderPlayer()};
@@ -385,6 +444,9 @@ function drawGrid(){const g=$('#gridbox');if(!g||!P.grid.length)return;
  const tap=P.pending.length>0;g.innerHTML=gridHtml(P.grid,P.marks,P.pending,tap)+
   `<p class="center mut" style="font-size:14px">Kruisjes: ${P.marks.filter(Boolean).length} · beste lijn ${bestLine(P.marks)}/5</p>`}
 function drawPanel(){
+ drawPanel0();
+ if(P&&P.note){const pn=$('#panel');if(pn)pn.insertAdjacentHTML('afterbegin',`<div class="card center" style="margin-bottom:10px">${esc(P.note)}</div>`)}}
+function drawPanel0(){
  clearInterval(ptimer);const pn=$('#panel');if(!pn)return;
  const hint=P.pending.length?`<div class="card center" style="margin-bottom:10px"><b>Zet ${P.pending.length} kruisje${P.pending.length>1?'s':''}</b>: tik een knipperend vakje (${P.pending.map(c=>`<span class="chip c-${c}" style="padding:2px 12px;font-size:14px">&nbsp;</span>`).join(' ')})</div>`:'';
  if(P.phase==='connecting'||P.phase==='error'){pn.innerHTML=`<div class="card center ${P.phase==='error'?'err':'mut'}">${esc(P.msg||'Verbinden met de iPad…')}</div>`;return}
@@ -421,6 +483,8 @@ function renderCards(){
    <div id="scanout" class="mut"></div></div>
   <div class="card" style="margin-top:12px"><h3>Instellingen</h3>
    <label style="display:flex;gap:10px;align-items:center;color:var(--txt)"><input type="checkbox" id="demo" style="width:auto" ${useDemo()?'checked':''}> Voorbeeldkaarten (${DEMO.length}) meespelen</label>
+   <h3 style="margin-top:14px">Welke reeksen spelen mee?</h3>
+   <div id="setlist">${Object.entries(setNames()).sort().map(([s,n])=>`<label style="display:flex;gap:10px;align-items:center;color:var(--txt);margin:6px 0"><input type="checkbox" class="setchk" data-set="${esc(s)}" style="width:auto" ${offSets().includes(s)?'':'checked'}> ${esc(s)} <span class="mut">(${n})</span></label>`).join('')||'<p class="mut">Nog geen reeksen in kaarten.json.</p>'}</div>
    <p class="mut" style="font-size:14px">Centraal (kaarten.json): <b>${CENTRAL.length}</b> · alleen op dit apparaat: <b>${cards.filter(c=>!CENTRAL.some(x=>(x.url||x.id)===(c.url||c.id))).length}</b></p>
    <p class="row" style="justify-content:flex-start"><button class="btn sm pri" data-act="export">⬇ Download kaarten.json (alles)</button>
    <label class="btn sm" style="margin:0">Importeer<input type="file" accept="application/json" id="imp" hidden></label></p>
@@ -430,6 +494,7 @@ function renderCards(){
   ${cards.length?cards.map(c=>`<div class="pl"><div style="flex:1"><b>${esc(c.t)}</b> – ${esc(c.a)}<br><span class="mut">${esc(c.y)} · ${esc(c.g)} · ${esc(c.url||'handmatig')}</span></div>
    <button class="btn sm bad" data-act="del" data-id="${esc(c.id)}">✕</button></div>`).join(''):'<p class="mut">Nog geen eigen kaarten. Scan een QR-code en vul de gegevens in.</p>'}</div></div>`;
  $('#demo').onchange=e=>localStorage.hb_demo=e.target.checked?'1':'0';
+ document.querySelectorAll('.setchk').forEach(b=>b.onchange=()=>{const off=new Set(offSets());b.checked?off.delete(b.dataset.set):off.add(b.dataset.set);setOff([...off])});
  $('#imp').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());setCards([...getCards(),...j.filter(x=>x.t&&x.y)]);renderCards()}catch{alert('Ongeldig bestand')}};
 }
 A.back=()=>H&&MODE==='cards'&&false||renderHome();
@@ -443,7 +508,8 @@ A.scan=async()=>{
  }catch(e){$('#scanout').innerHTML=`<span class="err">Camera niet beschikbaar (${esc(e.name||e)}). Camera werkt alleen via https of localhost; je kunt het adres ook plakken.</span>`}};
 A.useurl=()=>{const u=$('#url').value.trim();if(u)onScan(u)};
 function onScan(url){
- const ex=getCards().find(c=>c.url===url);
+ const mm=url.match(/(aaaa\d+)\/(\d+)/i);const known=mm&&CENTRAL.find(c=>c.id===mm[1]+'-'+mm[2]);
+ const ex=getCards().find(c=>c.url===url)||known;
  const m=url.match(/(?:https?:\/\/)?([^\/]+)\/(.*)$/);
  $('#scanout').innerHTML=`<div class="card" style="background:#0e0820"><div class="mut">Gescand adres:</div><div style="word-break:break-all"><b>${esc(url)}</b></div>
   ${ex?`<p>✅ Al opgeslagen: <b>${esc(ex.t)}</b> – ${esc(ex.a)} (${esc(ex.y)})</p>`:`
@@ -475,5 +541,6 @@ A.export=()=>{const b=new Blob([JSON.stringify(allReal(),null,1)],{type:'applica
 })();
 A.joinhash=d=>{const n=$('#jname').value.trim();if(!n){alert('Vul je naam in.');return}joinGame(d.code,n)};
 </script>
+<script async src="https://open.spotify.com/embed/iframe-api/v1"></script>
 </body>
 </html>
