@@ -39,13 +39,12 @@ label{display:block;margin:10px 0 4px;color:var(--mut);font-size:14px}
 .c-cyan{background:var(--cyan)}.c-pink{background:var(--pink)}.c-green{background:var(--green)}
 .c-yellow{background:var(--yellow)}.c-purple{background:var(--purple)}
 /* wiel */
-.wheelwrap{--w:min(78vw,420px);position:relative;width:var(--w);height:var(--w);margin:10px auto 18px}
-.wheel{position:absolute;inset:0;border-radius:50%;border:6px solid #000;box-shadow:0 0 30px #000a,0 0 0 4px #ffffff22;transition:none}
-.seg{position:absolute;left:50%;top:50%;width:0;height:0}
-.seg span{position:absolute;display:block;font-weight:900;font-size:calc(var(--w)*.1);color:#000;white-space:nowrap}
-.ptr{position:absolute;left:50%;top:-14px;transform:translateX(-50%);width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:30px solid #fff;filter:drop-shadow(0 0 6px #fff);z-index:3}
-.hub{position:absolute;left:50%;top:50%;width:26%;height:26%;transform:translate(-50%,-50%);border-radius:50%;
- background:radial-gradient(circle at 35% 30%,#fff,#888 55%,#333);box-shadow:0 0 20px #0008;z-index:2}
+.wheelwrap{--w:min(78vw,34vh,400px);position:relative;width:var(--w);height:var(--w);margin:22px auto 14px;filter:drop-shadow(0 14px 16px #000a)}
+.wheelwrap.small{--w:min(44vw,22vh,210px);margin:6px auto 12px}
+.wheel{position:absolute;inset:0;border-radius:50%}
+.wheel svg{width:100%;height:100%;display:block}
+.ptr{position:absolute;left:50%;top:-12px;transform:translateX(-50%);width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:28px solid #f4efff;filter:drop-shadow(0 2px 3px #000);z-index:3}
+.ptr:after{content:"";position:absolute;left:-5px;top:-26px;width:10px;height:10px;border-radius:50%;background:#f4efff;box-shadow:0 0 0 2px #0006}
 /* scorekaart */
 .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-width:420px;margin:0 auto}
 .cell{aspect-ratio:1;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:clamp(22px,7vw,40px);font-weight:900;color:#000;border:0;font-family:inherit;padding:0}
@@ -81,13 +80,17 @@ iframe{border:0;border-radius:12px;width:100%;height:80px}
 .board{display:grid;gap:12px;grid-template-columns:auto 1fr auto;grid-template-areas:"t t t" "l c r" "b b b";align-items:start}
 .z{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-content:center}
 .z-top{grid-area:t}.z-bottom{grid-area:b}.z-left{grid-area:l;flex-direction:column;flex-wrap:nowrap}.z-right{grid-area:r;flex-direction:column;flex-wrap:nowrap}.zc{grid-area:c}
-.ptile{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:8px 10px}
-.ptile.ans{border-color:var(--green)}.ptile.win{border-color:var(--yellow);box-shadow:0 0 16px var(--yellow)}
-.pn{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
-.dot{width:10px;height:10px;border-radius:50%;background:#555}.dot.on{background:#4cff7a}
-.sm{font-size:12px}
-.mini.big{width:120px}
-.mini.big i{font-size:11px;color:#000;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900}
+.board{row-gap:6px;column-gap:10px;background:radial-gradient(ellipse at 50% 45%,#0000 45%,#0007 100%),repeating-linear-gradient(92deg,#b4804a 0 13px,#a97641 13px 16px,#bc8650 16px 30px,#a2703b 30px 33px,#b07c47 33px 47px);border-radius:26px;padding:14px;box-shadow:inset 0 0 50px #000a,0 6px 24px #0008}
+.zc .mut,.zc p.mut{color:#fff;text-shadow:0 1px 3px #000}
+.pcard{background:#0d0d12;border:2px solid #000;border-radius:12px;padding:5px;box-shadow:0 8px 14px #0009,inset 0 0 0 1px #ffffff1a;width:128px;position:relative}
+.pcard:nth-child(3n+1){transform:rotate(-1.8deg)}.pcard:nth-child(3n+2){transform:rotate(1.5deg)}.pcard:nth-child(3n){transform:rotate(-.6deg)}
+.pcard.ans{box-shadow:0 8px 14px #0009,0 0 0 3px var(--green)}
+.pcard.win{box-shadow:0 8px 14px #0009,0 0 0 4px var(--yellow),0 0 26px var(--yellow)}
+.pg{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+.pg i{aspect-ratio:1;border-radius:3px;display:flex;align-items:center;justify-content:center;font-style:normal;font-family:"Bradley Hand","Marker Felt","Noteworthy","Segoe Print",cursive;font-weight:900;font-size:18px;line-height:1;color:#101018;box-shadow:inset 0 0 0 1px #0002}
+.pname{margin-top:5px;background:linear-gradient(#fff,#e9e6ee);border-radius:5px;padding:3px 7px;display:flex;align-items:center;justify-content:space-between;gap:6px;color:#232040;font-family:"Bradley Hand","Marker Felt","Noteworthy","Segoe Print",cursive;font-size:15px;font-weight:700;min-height:24px}
+.pname span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pst{color:#c9bfe6;font-size:11px;text-align:center;margin-top:3px}
 @media(max-width:800px){.board{grid-template-columns:1fr;grid-template-areas:"c" "t" "l" "r" "b"}.z-left,.z-right{flex-direction:row;flex-wrap:wrap}}
 </style>
 </head>
@@ -110,11 +113,11 @@ const SIDES={
   {id:'deca',   label:'Decennium',            color:'purple',type:'decade',            icon:"0's"},
   {id:'jaar3',  label:'Jaar, max. 3 ernaast', color:'cyan',  type:'year',  tol:3,    icon:'3'}]},
  A:{name:'Kant A · beginners',cats:[
-  {id:'gs',     label:'Groep of soloartiest', color:'yellow',type:'gs',                icon:'🎤'},
-  {id:'v2000',  label:'Vóór 2000?',           color:'cyan',  type:'yn',                icon:'?'},
-  {id:'jaar4',  label:'Jaar, max. 4 ernaast', color:'green', type:'year',  tol:4,exact:true,icon:'4'},
+  {id:'gs',     label:'Groep of soloartiest', color:'green' ,type:'gs',                icon:'🎤'},
+  {id:'v2000',  label:'Vóór 2000?',           color:'pink',  type:'yn',                icon:'?'},
+  {id:'jaar4',  label:'Jaar, max. 4 ernaast', color:'yellow', type:'year',  tol:4,exact:true,icon:'4'},
   {id:'deca',   label:'Decennium',            color:'purple',type:'decade',            icon:"0's"},
-  {id:'jaar2',  label:'Jaar, max. 2 ernaast', color:'pink',  type:'year',  tol:2,exact:true,icon:'2'}]}
+  {id:'jaar2',  label:'Jaar, max. 2 ernaast', color:'cyan',  type:'year',  tol:2,exact:true,icon:'2'}]}
 };
 const DECADES=[1950,1960,1970,1980,1990,2000,2010,2020];
 const DEMO=[
@@ -306,13 +309,25 @@ A.newround=()=>{if(confirm('Alle kruisjes wissen en nieuwe scorekaarten geven?')
  H.winner=null;H.phase='lobby';H.used.clear();renderHost()}};
 A.home=()=>{if(confirm('Spel stoppen?')){clearInterval(H&&H.timer);if(hostPeer)try{hostPeer.destroy()}catch{}H=null;renderHome()}};
 
-function wheelHtml(){
- const cats=SIDES[H.side].cats;
- const grad=cats.map((c,i)=>`${HEX[c.color]} ${i*72}deg ${(i+1)*72}deg`).join(',');
- const segs=cats.map((c,i)=>{const a=i*72+36;
-  return `<div class="seg" style="transform:rotate(${a}deg) translateY(calc(var(--w) * -0.33))"><span style="transform:translate(-50%,-50%) rotate(${-a}deg)">${esc(c.icon)}</span></div>`}).join('');
- return `<div class="wheelwrap"><div class="ptr"></div><div class="hub"></div>
-  <div class="wheel" id="wheel" style="background:conic-gradient(${grad});transform:rotate(${H.rotShown}deg)">${segs}</div></div>`}
+function wheelHtml(small){
+ const cats=SIDES[H.side].cats,R=95;
+ const pt=(a,r)=>[(r*Math.sin(a*Math.PI/180)).toFixed(2),(-r*Math.cos(a*Math.PI/180)).toFixed(2)];
+ const segs=cats.map((c,i)=>{
+  const a0=i*72,a1=a0+72,col=HEX[c.color],[x0,y0]=pt(a0,R),[x1,y1]=pt(a1,R),[r0,s0]=pt(a0,R-1.6),[r1,s1]=pt(a1,R-1.6),[l0x,l0y]=pt(a0,27);
+  const fs=String(c.icon).length>2?15:20;
+  return `<path d="M0 0 L${x0} ${y0} A${R} ${R} 0 0 1 ${x1} ${y1} Z" fill="${col}" fill-opacity=".14"/>
+   <path d="M${l0x} ${l0y} L${x0} ${y0}" stroke="${col}" stroke-width="1.6" filter="url(#gl)" opacity=".95"/>
+   <path d="M${r0} ${s0} A${R-1.6} ${R-1.6} 0 0 1 ${r1} ${s1}" fill="none" stroke="${col}" stroke-width="3.2" filter="url(#gl)"/>
+   <g transform="rotate(${a0+36}) translate(0 -62)"><text text-anchor="middle" dominant-baseline="central" font-size="${fs}" font-weight="900" fill="${col}" filter="url(#gl)" font-family="-apple-system,Arial Rounded MT Bold,Arial,sans-serif">${esc(c.icon)}</text></g>`}).join('');
+ const svg=`<svg viewBox="-100 -100 200 200" xmlns="http://www.w3.org/2000/svg"><defs>
+  <filter id="gl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <radialGradient id="dk" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#2a2a33"/><stop offset="1" stop-color="#0c0c11"/></radialGradient>
+  <radialGradient id="dm" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#b9bcc6"/><stop offset="1" stop-color="#4b4e5a"/></radialGradient></defs>
+  <circle r="99" fill="#000"/><circle r="97" fill="url(#dk)"/>${segs}
+  <circle r="26" fill="#08080c"/><circle r="22" fill="url(#dm)"/>
+  <g stroke="#0006" stroke-width=".7" fill="none"><path d="M-22 0H22M0 -22V22M-15.5 -15.5L15.5 15.5M15.5 -15.5L-15.5 15.5"/><circle r="11"/></g>
+  <ellipse cx="-7" cy="-9" rx="7" ry="4" fill="#fff" opacity=".45" transform="rotate(-30 -7 -9)"/></svg>`;
+ return `<div class="wheelwrap${small?' small':''}"><div class="ptr"></div><div class="wheel" id="wheel" style="transform:rotate(${H.rotShown}deg)">${svg}</div></div>`}
 
 function renderHost(){
  if(MODE!=='host'||!H)return;
@@ -328,18 +343,18 @@ function renderHost(){
   <div class="code">${H.code}</div></div>`}
  const stage=(()=>{
   switch(H.phase){
-   case 'lobby':case 'spin':return `${wheelHtml()}<div class="center"><button class="btn big pri" data-act="spin">🎡 Draai het wiel</button></div>`;
-   case 'spinning':return wheelHtml()+`<div class="center mut">Het wiel draait…</div>`;
+   case 'lobby':case 'spin':return `${wheelHtml(false)}<div class="center"><button class="btn big pri" data-act="spin">🎡 Draai het wiel</button></div>`;
+   case 'spinning':return wheelHtml(false)+`<div class="center mut">Het wiel draait…</div>`;
    case 'card':{
     const sp=H.card.sp?`<div id="spslot" class="spwrap"></div><p class="mut center" style="font-size:13px">Titel is verborgen. Start de muziek met de knop hieronder; lukt dat niet vanzelf, tik dan op de afspeelknop rechts in de speler.</p>`:
      `<p class="mut center">Speel het nummer af (voorbeeldkaart).<br><a style="color:var(--cyan)" target="_blank" rel="noopener" href="https://open.spotify.com/search/${encodeURIComponent(H.card.t+' '+H.card.a)}">🔍 Zoek op Spotify (toont titel)</a></p>`;
-    return `<div class="center"><span class="chip c-${H.cat.color}">${esc(H.cat.icon)} ${esc(H.cat.label)}</span></div>
+    return `${wheelHtml(true)}<div class="center"><span class="chip c-${H.cat.color}">${esc(H.cat.icon)} ${esc(H.cat.label)}</span></div>
      <h3 class="center" style="margin-top:14px">Kaart getrokken</h3>${sp}
      <div class="center" style="margin-top:12px"><button class="btn big pri" data-act="listen">▶ Start de 25 seconden</button></div>`}
-   case 'listen':return `<div class="center"><span class="chip c-${H.cat.color}">${esc(H.cat.icon)} ${esc(H.cat.label)}</span></div>${H.card.sp?'<div id="spslot" class="spwrap"></div>':''}
+   case 'listen':return `${wheelHtml(true)}<div class="center"><span class="chip c-${H.cat.color}">${esc(H.cat.icon)} ${esc(H.cat.label)}</span></div>${H.card.sp?'<div id="spslot" class="spwrap"></div>':''}
     <div class="big-t" id="tm">${H.left}</div><div class="bar"><i id="tbar" style="width:${H.left/25*100}%"></i></div>
     <p class="center mut" id="ans">${Object.keys(H.answers).length}/${ps.length} antwoorden binnen</p>`;
-   case 'reveal':return `<div class="center"><span class="chip c-${H.cat.color}">${esc(H.cat.icon)} ${esc(H.cat.label)}</span></div>
+   case 'reveal':return `${wheelHtml(true)}<div class="center"><span class="chip c-${H.cat.color}">${esc(H.cat.icon)} ${esc(H.cat.label)}</span></div>
     <div class="card center" style="margin:12px 0"><div class="mut">Het antwoord</div>
      <h2 style="font-size:28px">${esc(H.card.t)}</h2><div style="font-size:20px">${esc(H.card.a)}</div>
      <div style="font-size:34px;font-weight:900">${esc(H.card.y)}</div><div class="mut">${H.card.g==='groep'?'groep':H.card.g==='solo'?'soloartiest':''}${H.card.set?' · '+esc(H.card.set):''}</div>${H.card.chk?'<div class="mut" style="font-size:13px">⚠ jaar komt alleen uit Spotify: controleer op de kaart</div>':''}</div>
@@ -364,9 +379,9 @@ function boardHtml(ps,center){
  const order=['top','bottom','left','right'],g={top:[],bottom:[],left:[],right:[]};
  ps.forEach((p,i)=>g[order[i%4]].push(p));
  const tile=p=>{const ans=H.phase==='listen'&&H.answers[p.name]!=null;
-  return `<div class="ptile ${ans?'ans':''} ${H.winner===p.name?'win':''}"><div class="pn"><b>${esc(p.name)}</b><span class="dot ${p.conn?'on':''}"></span></div>
-   <div class="mini big">${p.grid.map((c,i)=>`<i class="c-${c} ${p.marks[i]?'on':''}">${p.marks[i]?'✕':''}</i>`).join('')}</div>
-   <div class="mut sm">${bestLine(p.marks)}/5${p.pending.length?` · +${p.pending.length}`:''}${ans?' · ✓':''}</div></div>`};
+  return `<div class="pcard ${ans?'ans':''} ${H.winner===p.name?'win':''}"><div class="pg">${p.grid.map((c,i)=>`<i class="c-${c}">${p.marks[i]?'✕':''}</i>`).join('')}</div>
+   <div class="pname"><span>${esc(p.name)}</span><span class="dot ${p.conn?'on':''}"></span></div>
+   <div class="pst">lijn ${bestLine(p.marks)}/5${p.pending.length?` · nog ${p.pending.length} kruisje`:''}${ans?' · ✓ antwoord':''}</div></div>`};
  const z=k=>`<div class="z z-${k}">${g[k].map(tile).join('')}</div>`;
  return `<div class="board">${z('top')}${z('left')}<div class="zc">${center}</div>${z('right')}${z('bottom')}</div>`}
 function reqHtml(){const r=H.reqs&&H.reqs[0];if(!r)return'';
