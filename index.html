@@ -158,6 +158,23 @@ body.wood{background:radial-gradient(ellipse at 50% 40%,#0000 40%,#0008 100%),re
 .startrow{text-align:center;margin-top:12px}
 .startbtn{min-width:min(86vw,360px);font-size:26px!important;box-shadow:0 8px 18px #000a}
 .startbtn:disabled{opacity:.4}
+.spinbtn{appearance:none;border:4px solid #fff;border-radius:22px;background:linear-gradient(135deg,#ff4fd0,#a566ff);color:#fff;font:inherit;font-weight:900;font-size:clamp(24px,4.2vh,34px);letter-spacing:.04em;padding:16px 38px;min-width:min(90%,380px);cursor:pointer;margin-top:clamp(14px,3vh,30px);box-shadow:0 0 0 4px #000,0 10px 0 #5b2a9d,0 18px 26px #000a,0 0 30px #ff4fd0aa;animation:pulsebtn 1.4s ease-in-out infinite;text-shadow:0 2px 0 #0006}
+.spinbtn:active{transform:translateY(6px);box-shadow:0 0 0 4px #000,0 4px 0 #5b2a9d,0 8px 14px #000a}
+.spinbtn.wait{animation:none;background:#2c2147;border-color:#6a5a96;box-shadow:0 0 0 4px #000;font-size:20px;opacity:.9}
+@keyframes pulsebtn{50%{transform:scale(1.04)}}
+.hubbtn{position:absolute;left:50%;top:50%;width:25%;height:25%;transform:translate(-50%,-50%);border-radius:50%;border:0;background:transparent;cursor:pointer;z-index:4;box-shadow:0 0 0 0 #ffe84acc;animation:hubring 1.6s ease-out infinite}
+@keyframes hubring{to{box-shadow:0 0 0 22px #ffe84a00}}
+svg .tw{animation:twk 1.8s ease-in-out infinite alternate}
+@keyframes twk{from{opacity:.55}to{opacity:1;filter:brightness(1.6)}}
+svg .sp{transform-box:fill-box;transform-origin:center;animation:spk 2.2s ease-in-out infinite}
+@keyframes spk{0%,100%{opacity:.2;transform:scale(.5)}50%{opacity:1;transform:scale(1.2)}}
+.stage{padding:6px 14px 22px}
+.stage .qrrow{margin-bottom:clamp(16px,3.4vh,34px)}
+.infob{width:38px;height:38px;border-radius:50%;padding:0;font-family:Georgia,serif;font-style:italic;font-size:20px;display:inline-flex;align-items:center;justify-content:center}
+.infocard{max-width:560px;max-height:88vh;overflow:auto}.infocard ol{padding-left:20px;line-height:1.35}.infocard li{margin:6px 0}.infocard ul{padding-left:18px}
+.adots{display:flex;gap:8px;justify-content:center;margin-top:8px}.adots i{width:16px;height:16px;border-radius:50%;background:#0006;border:2px solid #fff8}.adots i.on{background:var(--green);border-color:#fff}
+.warn{color:var(--yellow);font-size:.6em;vertical-align:middle}
+.pend{display:inline-flex;gap:3px;align-items:center}.pend i{width:12px;height:12px;border-radius:3px;display:inline-block;box-shadow:inset 0 0 0 1px #0005}
 /* host: volledig scherm, zonder scrollen */
 #app.host{max-width:none;height:100vh;height:100dvh;padding:max(8px,env(safe-area-inset-top)) 10px max(8px,env(safe-area-inset-bottom));display:flex;flex-direction:column;overflow:hidden}
 #app.host .topbar{flex:none;margin-bottom:6px}
@@ -284,8 +301,12 @@ const LINES=(()=>{const L=[];for(let r=0;r<5;r++)L.push([0,1,2,3,4].map(c=>r*5+c
  for(let c=0;c<5;c++)L.push([0,1,2,3,4].map(r=>r*5+c));L.push([0,6,12,18,24],[4,8,12,16,20]);return L;})();
 const hasBingo=m=>LINES.some(l=>l.every(i=>m[i]));
 const bestLine=m=>Math.max(...LINES.map(l=>l.filter(i=>m[i]).length));
-function makeGrid(){const a=[];COLOR_ORDER.forEach(c=>{for(let i=0;i<5;i++)a.push(c)});
- for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function makeGrid(){let a;
+ /* eerlijke kaarten: willekeurig, maar in elke rij, kolom en diagonaal minstens 3 verschillende kleuren */
+ for(let t=0;t<500;t++){a=[];COLOR_ORDER.forEach(c=>{for(let i=0;i<5;i++)a.push(c)});
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+  if(LINES.every(l=>new Set(l.map(i=>a[i])).size>=3))break}
+ return a}
 function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\(.*?\)/g,'').replace(/^the /,'').replace(/[^a-z0-9]/g,'')}
 function lev(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;
  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
@@ -445,8 +466,7 @@ function hostMsg(c,d){
  if(d.t==='undo'){const i=d.i;
   if(p.marks[i]&&!H.winner&&!H.reqs.some(r=>r.name===p.name&&r.i===i)){H.reqs.push({name:p.name,i,color:p.grid[i]});if(MODE==='host')renderHost()}}
 }
-function updateAnswered(){const n=Object.keys(H.answers).length,t=Object.keys(H.players).length;
- const e=$('#ans');if(e)e.textContent=`${n}/${t} antwoorden binnen`}
+function updateAnswered(){const n=Object.values(H.answers).filter(v=>v!=null&&v!=='').length;if(n!==H._an){H._an=n;if(MODE==='host')renderHost()}}
 
 A.spin=()=>{
  if(!['lobby','spin'].includes(H.phase))return;
@@ -467,7 +487,7 @@ function drawCard(){
 }
 A.listen=()=>{
  if(H.phase!=='card')return;
- spPlay();H.phase='listen';H.answers={};H.verdicts={};H.endAt=Date.now()+25000;H.left=25;
+ H.phase='listen';H.answers={};H.verdicts={};H.endAt=Date.now()+25000;H.left=25;
  bcast({t:'round',cat:roundInfo(),dur:25});renderHost();
  H.timer=setInterval(()=>{
   H.left=Math.max(0,Math.ceil((H.endAt-Date.now())/1000));
@@ -499,6 +519,24 @@ A.newround=()=>{if(confirm('Alle kruisjes wissen en nieuwe scorekaarten geven?')
  H.winner=null;H.phase='lobby';H.used.clear();renderHost()}};
 A.home=()=>{if(confirm('Spel stoppen?')){clearInterval(H&&H.timer);if(hostPeer)try{hostPeer.destroy()}catch{}H=null;renderHome()}};
 
+function discoSvg(){
+ const R=22,D=Math.PI/180,L=[-.45,-.6,.66],ln=Math.hypot(...L),lx=L[0]/ln,ly=L[1]/ln,lz=L[2]/ln;
+ let seed=7;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+ let out='<circle r="26.5" fill="#050508"/><circle r="22.6" fill="#7b7e8a"/><g clip-path="url(#ballclip)">';
+ const pt=(la,lo)=>[(R*Math.cos(la*D)*Math.sin(lo*D)).toFixed(2),(-R*Math.sin(la*D)).toFixed(2)];
+ for(let la=-90;la<90;la+=15)for(let lo=-90;lo<90;lo+=18){
+  const la2=la+15,lo2=lo+18,mla=(la+la2)/2,mlo=(lo+lo2)/2;
+  const nx=Math.cos(mla*D)*Math.sin(mlo*D),ny=-Math.sin(mla*D),nz=Math.cos(mla*D)*Math.cos(mlo*D);
+  const lit=Math.max(0,nx*lx+ny*ly+nz*lz),j=(rnd()-.5)*16;
+  const Lm=Math.max(12,Math.min(96,18+lit*70+nz*14+j)),tw=rnd()<.16;
+  const p=[pt(la,lo),pt(la,lo2),pt(la2,lo2),pt(la2,lo)].map(a=>a.join(',')).join(' ');
+  out+=`<polygon points="${p}" fill="hsl(225,9%,${Lm.toFixed(0)}%)" stroke="#0b0b12" stroke-width=".45"${tw?` class="tw" style="animation-delay:${(rnd()*2.4).toFixed(2)}s"`:''}/>`}
+ out+='</g><circle r="22" fill="url(#bshade)"/>';
+ const gl=[['#ff4fd0',-12,-6],['#2fd6ff',8,-13],['#ffe84a',13,5],['#4cff7a',-6,12],['#a566ff',3,2]];
+ out+=gl.map((g,i)=>`<circle class="tw" cx="${g[1]}" cy="${g[2]}" r="1.7" fill="${g[0]}" style="animation-delay:${i*.45}s"/>`).join('');
+ out+='<ellipse cx="-8" cy="-11" rx="6.5" ry="3.4" fill="#fff" opacity=".55" transform="rotate(-32 -8 -11)"/>';
+ out+='<path class="sp" d="M13 -15 L14.2 -12 L17.5 -11 L14.2 -10 L13 -7 L11.8 -10 L8.5 -11 L11.8 -12Z" fill="#fff"/>';
+ return out}
 function wheelSvg(cats){
  const R=95;
  const pt=(a,r)=>[(r*Math.sin(a*Math.PI/180)).toFixed(2),(-r*Math.cos(a*Math.PI/180)).toFixed(2)];
@@ -510,16 +548,15 @@ function wheelSvg(cats){
    <path d="M${r0} ${s0} A${R-1.6} ${R-1.6} 0 0 1 ${r1} ${s1}" fill="none" stroke="${col}" stroke-width="3.2" filter="url(#gl)"/>
    <g transform="rotate(${a0+36}) translate(0 -62)"><text text-anchor="middle" dominant-baseline="central" font-size="${fs}" font-weight="900" fill="${col}" filter="url(#gl)" font-family="-apple-system,Arial Rounded MT Bold,Arial,sans-serif">${esc(c.icon)}</text></g>`}).join('');
  const svg=`<svg viewBox="-100 -100 200 200" xmlns="http://www.w3.org/2000/svg"><defs>
-  <filter id="gl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="gl" filterUnits="userSpaceOnUse" x="-100" y="-100" width="200" height="200"><feGaussianBlur stdDeviation="1.1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   <radialGradient id="dk" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#2a2a33"/><stop offset="1" stop-color="#0c0c11"/></radialGradient>
-  <radialGradient id="dm" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#b9bcc6"/><stop offset="1" stop-color="#4b4e5a"/></radialGradient></defs>
+  <radialGradient id="bshade" cx="40%" cy="35%" r="70%"><stop offset=".55" stop-color="#0000"/><stop offset="1" stop-color="#000b"/></radialGradient><clipPath id="ballclip"><circle r="22"/></clipPath></defs>
   <circle r="99" fill="#000"/><circle r="97" fill="url(#dk)"/>${segs}
-  <circle r="26" fill="#08080c"/><circle r="22" fill="url(#dm)"/>
-  <g stroke="#0006" stroke-width=".7" fill="none"><path d="M-22 0H22M0 -22V22M-15.5 -15.5L15.5 15.5M15.5 -15.5L-15.5 15.5"/><circle r="11"/></g>
-  <ellipse cx="-7" cy="-9" rx="7" ry="4" fill="#fff" opacity=".45" transform="rotate(-30 -7 -9)"/></svg>`;
+  ${discoSvg()}</svg>`;
  return svg}
 function wheelHtml(small){
- return `<div class="wheelwrap${small?' small':''}"><div class="ptr"></div><div class="wheel" id="wheel" style="transform:rotate(${H.rotShown}deg)">${wheelSvg(SIDES[H.side].cats)}</div></div>`}
+ const canSpin=!small&&['lobby','spin'].includes(H.phase)&&Object.keys(H.players).length>0;
+ return `<div class="wheelwrap${small?' small':''}"><div class="ptr"></div>${canSpin?'<button class="hubbtn" data-act="spin" aria-label="Draai het wiel"></button>':''}<div class="wheel" id="wheel" style="transform:rotate(${H.rotShown}deg)">${wheelSvg(SIDES[H.side].cats)}</div></div>`}
 
 function renderHost(){
  if(MODE!=='host'||!H)return;
@@ -531,33 +568,31 @@ function renderHost(){
  if(H.err)top=`<div class="card err">Verbindingsfout met de koppelserver (${esc(H.err)}). Controleer het internet en probeer opnieuw.</div>`;
  else if(H.phase==='lobby'&&!H.ready)top=`<div class="card center mut">Verbinden…</div>`;
  else if(H.phase==='lobby'&&!H.rounds)top=`<div class="qrrow"><div class="qr">${qrSvg(joinUrl)}</div>
-   <div><div style="font-weight:800;font-size:18px">Spelers aanmelden</div><div class="mut" style="font-size:13px">Scan met de telefoon of typ de code op de site:</div><div class="code" style="text-align:left">${H.code}</div></div></div>`;
+   <div><div style="font-weight:800;font-size:18px">Spelers aanmelden</div><div class="code" style="text-align:left">${H.code}</div></div></div>`;
  const stage=(()=>{
   switch(H.phase){
-   case 'lobby':case 'spin':return `<button class="btn big pri" data-act="spin">🎡 Draai het wiel</button>`;
-   case 'spinning':return `<div class="mut" style="font-weight:700">Het wiel draait…</div>`;
+   case 'lobby':case 'spin':return `<button class="spinbtn ${ps.length?'':'wait'}" data-act="spin">${ps.length?'🎡 DRAAI HET WIEL':'Wacht op spelers…'}</button>`;
+   case 'spinning':return ``;
    case 'card':{
     const info=CATINFO[H.cat.id]||{};
-    const qb=`<div class="qbox"><div class="q">${esc(info.q||H.cat.label)}</div><div class="tip">${esc(info.tip||'')}</div></div>`;
-    if(!H.card.sp)return `${chip}${qb}<div class="mut">Speel het nummer af (voorbeeldkaart). <a style="color:var(--cyan)" target="_blank" rel="noopener" href="https://open.spotify.com/search/${encodeURIComponent(H.card.t+' '+H.card.a)}">🔍 Zoek op Spotify</a></div>
+    const qb=`<div class="qbox"><div class="q">${esc(info.q||H.cat.label)}</div></div>`;
+    if(!H.card.sp)return `${chip}${qb}<a class="linkbtn" target="_blank" rel="noopener" href="https://open.spotify.com/search/${encodeURIComponent(H.card.t+' '+H.card.a)}">🔍 Zoek op Spotify</a>
       <div style="margin-top:8px"><button class="btn big pri" data-act="listen">▶ Start de 25 seconden</button></div>`;
     return `${chip}${qb}<div id="spslot" class="spwrap"></div>
      ${H.musicHelp?`<div class="helpmsg">👆 Tik zelf op de ▶ rechts in de speler. De 25 seconden starten vanzelf zodra je muziek hoort.</div>`
-       :`<div class="mut" style="font-size:13px">${H.musicTried?'Even geduld…':'Tik op de knop: de muziek en de 25 seconden starten dan.'}</div>`}
+       :''}
      <div style="margin-top:6px"><button class="btn big pri" data-act="music">🎵 Start de muziek</button></div>
      <div style="margin-top:6px"><button class="btn sm" data-act="listen">Muziek speelt al? Start de tijd</button></div>`}
    case 'listen':{const info=CATINFO[H.cat.id]||{};
-    return `${chip}<div class="qline">🎧 Luister goed! ${esc(info.q||'')}</div>${H.card.sp?'<div id="spslot" class="spwrap"></div>':''}
+    return `${chip}${H.card.sp?'<div id="spslot" class="spwrap"></div>':''}
     <div class="big-t" id="tm">${H.left}</div><div class="bar"><i id="tbar" style="width:${H.left/25*100}%"></i></div>
-    <div class="mut" id="ans" style="margin-top:4px">${Object.keys(H.answers).length}/${ps.length} antwoorden binnen · typ je antwoord op je telefoon</div>`}
+    <div class="adots">${ps.map(p=>`<i class="${H.answers[p.name]!=null&&H.answers[p.name]!==''?'on':''}"></i>`).join('')}</div>`}
    case 'reveal':return `${chip}
     <div class="card"><div style="font-size:clamp(18px,3.4vh,28px);font-weight:900">${esc(H.card.t)}</div>
      <div style="font-size:clamp(14px,2.4vh,19px)">${esc(H.card.a)}</div>
-     <div style="font-size:clamp(24px,5vh,40px);font-weight:900;line-height:1.1">${esc(H.card.y)}</div>
-     <div class="mut" style="font-size:13px">${H.card.g==='groep'?'groep':H.card.g==='solo'?'soloartiest':''}${H.card.set?' · '+esc(H.card.set):''}${H.card.chk?' · ⚠ jaar alleen uit Spotify, controleer':''}</div></div>
+     <div style="font-size:clamp(24px,5vh,40px);font-weight:900;line-height:1.1">${esc(H.card.y)}${H.card.chk?' <span class="warn">⚠</span>':''}</div></div>
     <div class="vchips">${ps.map(p=>{const v=H.verdicts[p.name]||{};const a=H.answers[p.name];
       return `<button class="btn ${v.ok?'ok':'bad'}" data-act="flip" data-n="${esc(p.name)}">${esc(p.name)}: ${a==null?'—':esc(a)}${v.exact?' ⭐':''} ${v.ok?'✓':'✗'}</button>`}).join('')}</div>
-    <div class="mut" style="font-size:12px">Tik op een naam om ✓/✗ te wisselen.${H.side==='A'?' ⭐ = exact jaar.':''}</div>
     <div style="margin-top:6px"><button class="btn big pri" data-act="confirm">Uitslag bevestigen</button></div>`;
   }})();
  const small=!['lobby','spin','spinning'].includes(H.phase);
@@ -568,18 +603,33 @@ function renderHost(){
  const stepK={lobby:0,spin:0,spinning:0,card:1,listen:2,reveal:3}[H.phase]||0;
  const steps=['Draai het wiel','Categorie','Luisteren','Uitslag'].map((l,i)=>`<span class="st ${i===stepK?'on':i<stepK?'done':''}"><b>${i+1}</b><span>${l}</span></span>`).join('');
  app.innerHTML=`<div class="topbar"><div><b>${esc(SIDES[H.side].name)}</b> <span class="tag">code ${H.code}</span></div><div class="steps">${steps}</div>
-  <div class="row"><button class="btn sm" data-act="home">Stop</button></div></div>
-  ${boardHtml(ps,center)}${win}${reqHtml()}`;
+  <div class="row"><button class="btn sm infob" data-act="info" aria-label="Uitleg">i</button><button class="btn sm" data-act="home">Stop</button></div></div>
+  ${boardHtml(ps,center)}${win}${reqHtml()}${H.info?infoHtml(ps):''}`;
  placeSp();
 }
+function infoHtml(ps){
+ const info=H.cat?CATINFO[H.cat.id]||{}:{};
+ const rows=ps.map(p=>`<li><b>${esc(p.name)}</b>: beste lijn ${bestLine(p.marks)} van 5${p.pending.length?`, nog ${p.pending.length} kruisje te zetten`:''}${p.conn?'':' (offline)'}</li>`).join('');
+ return `<div class="overlay" style="z-index:70" data-act="info"><div class="card infocard" data-act="noop" style="text-align:left">
+  <h2>Uitleg</h2>
+  <ol><li><b>Draai het wiel</b>: de kleur en de vraag bepalen wat spelers moeten raden.</li>
+   <li><b>Categorie</b>: lees de vraag voor. Tik op 🎵 om de muziek te starten; de 25 seconden beginnen vanzelf zodra je muziek hoort.</li>
+   <li><b>Luisteren</b>: iedereen typt het antwoord op de telefoon. Een groene rand om een kaart betekent dat die speler heeft geantwoord.</li>
+   <li><b>Uitslag</b>: tik op een naam om goed (✓) of fout (✗) te wisselen en bevestig. Wie goed heeft, zet op de telefoon een kruisje op een vakje met de kleur van het wiel.</li></ol>
+  ${info.tip?`<p><b>Deze vraag:</b> ${esc(info.tip)}</p>`:''}
+  ${H.side==='A'?'<p>⭐ Op kant A: wie het jaar exact weet, mag een kruisje van een tegenstander weghalen.</p>':''}
+  <p>De gekleurde blokjes bij een naam zijn kruisjes die nog gezet moeten worden. Het ⚠ bij een jaartal betekent dat het jaar alleen uit Spotify komt: controleer het op de kaart.</p>
+  ${rows?`<h3>Stand</h3><ul>${rows}</ul>`:''}
+  <p class="center"><button class="btn pri" data-act="info">Sluiten</button></p></div></div>`}
+A.noop=()=>{};
+A.info=()=>{if(!H)return;H.info=!H.info;renderHost()};
 function boardHtml(ps,center){
  const land=matchMedia('(orientation:landscape) and (min-width:700px)').matches,g={top:[],bottom:[],left:[],right:[]};
  if(land){ps.forEach((p,i)=>{if(i<8)g[i%2?'right':'left'].push(p);else g[i%2?'bottom':'top'].push(p)})}
  else{const order=['top','bottom','left','right'];ps.forEach((p,i)=>g[order[i%4]].push(p))}
  const tile=p=>{const ans=H.phase==='listen'&&H.answers[p.name]!=null;
   return `<div class="pcard ${ans?'ans':''} ${H.winner===p.name?'win':''}"><div class="pg">${p.grid.map((c,i)=>`<i class="c-${c}">${p.marks[i]?xmark(i):''}</i>`).join('')}</div>
-   <div class="pname"><span>${esc(p.name)}</span><span class="dot ${p.conn?'on':''}"></span></div>
-   <div class="pst">lijn ${bestLine(p.marks)}/5${p.pending.length?` · nog ${p.pending.length} kruisje`:''}${ans?' · ✓ antwoord':''}</div></div>`};
+   <div class="pname"><span>${esc(p.name)}</span><span class="pend">${p.pending.map(c=>`<i class="c-${c}"></i>`).join('')}<span class="dot ${p.conn?'on':''}"></span></span></div></div>`};
  const z=k=>`<div class="z z-${k}">${g[k].map(tile).join('')}</div>`;
  const n=Math.max(1,g.left.length,g.right.length),cwv=land?Math.round(Math.max(74,Math.min(150,innerWidth*.115,(innerHeight-100)/n/1.45-10))):0;
  return `<div class="board"${land?` style="--cw:${cwv}px"`:''}>${z('top')}${z('left')}<div class="zc">${center}</div>${z('right')}${z('bottom')}</div>`}
