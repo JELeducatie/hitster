@@ -178,6 +178,14 @@ svg .sp{transform-box:fill-box;transform-origin:center;animation:spk 2.2s ease-i
 @keyframes spk{0%,100%{opacity:.2;transform:scale(.5)}50%{opacity:1;transform:scale(1.2)}}
 .stage{padding:6px 14px 22px}
 .stage .qrrow{margin-bottom:clamp(16px,3.4vh,34px)}
+.stand{list-style:none;padding:0;margin:10px 0;text-align:left}.stand li{display:flex;align-items:center;gap:10px;padding:7px 4px;border-bottom:1px solid #ffffff22;font-size:19px}
+.stand .md{font-size:26px;min-width:40px;text-align:center}.stand em{margin-left:auto;font-style:normal;color:var(--mut);font-size:14px}.stand .rest{opacity:.8}.winc{min-width:min(86vw,420px)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:80;background:#150d26;color:#fff;border:3px solid var(--yellow);border-radius:99px;padding:12px 26px;font-size:20px;font-weight:800;box-shadow:0 8px 24px #000b;animation:toastin .3s ease-out}
+@keyframes toastin{from{opacity:0;transform:translate(-50%,20px)}}
+.ostl{margin:10px 0;text-align:left}.ostl b{font-family:var(--hand);font-size:22px}
+.steal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;max-width:260px;margin-top:4px}
+.steal button{aspect-ratio:1;border:0;border-radius:4px;padding:0;display:flex;align-items:center;justify-content:center;opacity:.32;cursor:default}
+.steal button:not(:disabled){opacity:1;cursor:pointer;box-shadow:0 0 0 2px #fff}
 .infob{width:38px;height:38px;border-radius:50%;padding:0;font-family:Georgia,serif;font-style:italic;font-size:20px;display:inline-flex;align-items:center;justify-content:center}
 .infocard{max-width:560px;max-height:88vh;overflow:auto}.infocard ol{padding-left:20px;line-height:1.35}.infocard li{margin:6px 0}.infocard ul{padding-left:18px}
 .adots{display:flex;gap:8px;justify-content:center;margin-top:8px}.adots i{width:16px;height:16px;border-radius:50%;background:#0006;border:2px solid #fff8}.adots i.on{background:var(--green);border-color:#fff}
@@ -452,7 +460,7 @@ A.join=()=>{const c=$('#jcode').value.trim(),n=$('#jname').value.trim();
 let H=null,hostPeer=null;
 function newGame(side){
  if(hostPeer)try{hostPeer.destroy()}catch{}
- H={side,players:{},phase:'lobby',cat:null,card:null,used:new Set(),answers:{},verdicts:{},winner:null,code:null,
+ H={side,players:{},phase:'lobby',cat:null,card:null,used:new Set(),answers:{},verdicts:{},winner:null,ranks:[],final:false,code:null,
     left:25,rotShown:0,rot:0,err:null,timer:null,reqs:[]};
  MODE='host';startHostPeer();renderHost();
 }
@@ -487,12 +495,19 @@ function hostMsg(c,d){
   if(i>=0&&i<25&&!p.marks[i]&&k>-1){p.marks[i]=true;p.pending.splice(k,1);
    const b=hasBingo(p.marks);
    send(p,{t:'marked',marks:p.marks,pending:p.pending,bingo:b});
-   if(b&&!H.winner){H.winner=p.name;bcast({t:'win',name:p.name})}
+   if(b&&!H.ranks.includes(p.name)){H.ranks.push(p.name);H.winner=p.name;bcast({t:'win',name:p.name,place:H.ranks.length,ranks:H.ranks})}
    if(MODE==='host')renderHost()}
   else send(p,{t:'marked',marks:p.marks,pending:p.pending,bingo:false})}
+ if(d.t==='steal'){const q=H.players[d.target],i=+d.i;
+  if((p.bonus||0)>0&&q&&q!==p&&i>=0&&i<25&&q.marks[i]&&!H.winner&&!H.final){q.marks[i]=false;p.bonus--;
+   send(q,{t:'marked',marks:q.marks,pending:q.pending,bingo:false});send(p,{t:'stealok',bonus:p.bonus,others:othersFor(p)});
+   const tt=Date.now();H.toast={text:`✂️ ${p.name} haalt een kruisje van ${q.name} weg`,t:tt};setTimeout(()=>{if(H&&H.toast&&H.toast.t===tt){H.toast=null;if(MODE==='host')renderHost()}},4500);if(MODE==='host')renderHost()}
+  else send(p,{t:'stealfail'})}
+ if(d.t==='skipsteal')p.bonus=0;
  if(d.t==='undo'){const i=d.i;
   if(p.marks[i]&&!H.winner&&!H.reqs.some(r=>r.name===p.name&&r.i===i)){H.reqs.push({name:p.name,i,color:p.grid[i]});if(MODE==='host')renderHost()}}
 }
+const othersFor=p=>Object.values(H.players).filter(q=>q!==p&&q.marks.some(Boolean)).map(q=>({name:q.name,grid:q.grid,marks:q.marks}));
 function updateAnswered(){const n=Object.values(H.answers).filter(v=>v!=null&&v!=='').length;if(n!==H._an){H._an=n;if(MODE==='host')renderHost()}}
 
 A.spin=()=>{
@@ -533,17 +548,20 @@ A.confirm=()=>{
  for(const p of Object.values(H.players)){
   const v=H.verdicts[p.name]||{ok:false};
   if(v.ok)p.pending.push(H.cat.color);
+  if(v.ok&&v.exact)p.bonus=(p.bonus||0)+1;
   send(p,{t:'result',ok:v.ok,exact:!!v.exact,color:H.cat.color,pending:p.pending,marks:p.marks,
-          answer:cardText(H.card)});
+          answer:cardText(H.card),bonus:p.bonus||0,others:p.bonus?othersFor(p):[]});
  }
  H.phase='spin';renderHost();
 };
 const cardText=c=>`${c.t} – ${c.a} (${c.y})`;
+A.finish=()=>{H.winner=null;H.final=true;bcast({t:'final',ranks:H.ranks,stand:Object.values(H.players).filter(p=>!H.ranks.includes(p.name)).sort((a,b)=>bestLine(b.marks)-bestLine(a.marks)).map(p=>p.name)});renderHost()};
+A.unfinal=()=>{H.final=false;bcast({t:'phase',phase:'spin'});renderHost()};
 A.keepplaying=()=>{H.winner=null;bcast({t:'phase',phase:'spin'});renderHost()};
 A.newround=()=>{if(confirm('Alle kruisjes wissen en nieuwe scorekaarten geven?')){
  for(const p of Object.values(H.players)){p.grid=makeGrid();p.marks=Array(25).fill(false);p.pending=[];
   send(p,{t:'welcome',name:p.name,grid:p.grid,marks:p.marks,pending:[],side:SIDES[H.side].name,phase:'spin'})}
- H.winner=null;H.phase='lobby';H.used.clear();renderHost()}};
+ H.winner=null;H.ranks=[];H.final=false;H.phase='lobby';H.used.clear();bcast({t:'newgame'});renderHost()}};
 A.home=()=>{if(confirm('Spel stoppen?')){clearInterval(H&&H.timer);if(hostPeer)try{hostPeer.destroy()}catch{}H=null;renderHome()}};
 
 function discoSvg(){
@@ -624,16 +642,25 @@ function renderHost(){
   }})();
  const small=!['lobby','spin','spinning'].includes(H.phase);
  const center=H.err||(H.phase==='lobby'&&!H.ready)?top:`${wheelHtml(small)}<div class="stage">${top}${stage}</div>`;
- const win=H.winner?`<div class="overlay"><div class="card"><div class="logo" style="font-size:60px">BINGO!</div>
-   <h2>🎉 ${esc(H.winner)} wint!</h2><div class="row"><button class="btn" data-act="keepplaying">Verder spelen</button>
-   <button class="btn pri" data-act="newround">Nieuw spel</button></div></div></div>`:'';
+ const rk=H.ranks||[],unranked=ps.length-rk.length;
+ const win=H.final?`<div class="overlay" style="z-index:65"><div class="card winc"><div class="logo" style="font-size:44px">EINDSTAND</div>${standHtml(ps)}
+   <div class="row"><button class="btn" data-act="unfinal">← Terug naar het spel</button><button class="btn pri" data-act="newround">Nieuw spel</button></div></div></div>`
+  :H.winner?`<div class="overlay"><div class="card winc"><div class="logo" style="font-size:54px">BINGO!</div>
+   <h2>${MEDAL(rk.indexOf(H.winner))} ${esc(H.winner)} wordt ${rk.indexOf(H.winner)+1}e</h2>
+   ${rk.length>1?standHtml(ps):''}
+   <div class="row">${unranked>1?`<button class="btn" data-act="keepplaying">Verder spelen voor plek ${rk.length+1}</button>`:''}<button class="btn" data-act="finish">Eindstand</button><button class="btn pri" data-act="newround">Nieuw spel</button></div></div></div>`:'';
  const stepK={lobby:0,spin:0,spinning:0,card:1,listen:2,reveal:3}[H.phase]||0;
  const steps=['Draai het wiel','Categorie','Luisteren','Uitslag'].map((l,i)=>`<span class="st ${i===stepK?'on':i<stepK?'done':''}"><b>${i+1}</b><span>${l}</span></span>`).join('');
  app.innerHTML=`<div class="topbar"><div><b>${esc(SIDES[H.side].name)}</b> <span class="tag">code ${H.code}</span></div><div class="steps">${steps}</div>
   <div class="row"><button class="btn sm infob" data-act="info" aria-label="Uitleg">i</button><button class="btn sm" data-act="home">Stop</button></div></div>
-  ${boardHtml(ps,center)}${win}${reqHtml()}${H.info?infoHtml(ps):''}`;
+  ${boardHtml(ps,center)}${win}${reqHtml()}${H.info?infoHtml(ps):''}${H.toast?`<div class="toast">${esc(H.toast.text)}</div>`:''}`;
  placeSp();
 }
+const MEDAL=n=>['🥇','🥈','🥉'][n]||(n+1)+'e';
+function standHtml(ps){
+ const rk=H.ranks||[];
+ const rest=ps.filter(p=>!rk.includes(p.name)).sort((a,b)=>bestLine(b.marks)-bestLine(a.marks));
+ return `<ol class="stand">${rk.map((n,i)=>`<li><span class="md">${MEDAL(i)}</span><b>${esc(n)}</b><em>bingo</em></li>`).join('')}${rest.map((p,i)=>`<li class="rest"><span class="md">${rk.length+i+1}e</span><b>${esc(p.name)}</b><em>beste lijn ${bestLine(p.marks)} van 5</em></li>`).join('')}</ol>`}
 function infoHtml(ps){
  const info=H.cat?CATINFO[H.cat.id]||{}:{};
  const rows=ps.map(p=>`<li><b>${esc(p.name)}</b>: beste lijn ${bestLine(p.marks)} van 5${p.pending.length?`, nog ${p.pending.length} kruisje te zetten`:''}${p.conn?'':' (offline)'}</li>`).join('');
@@ -644,7 +671,7 @@ function infoHtml(ps){
    <li><b>Luisteren</b>: iedereen typt het antwoord op de telefoon. Een groene rand om een kaart betekent dat die speler heeft geantwoord.</li>
    <li><b>Uitslag</b>: tik op een naam om goed (✓) of fout (✗) te wisselen en bevestig. Wie goed heeft, zet op de telefoon een kruisje op een vakje met de kleur van het wiel.</li></ol>
   ${info.tip?`<p><b>Deze vraag:</b> ${esc(info.tip)}</p>`:''}
-  ${H.side==='A'?'<p>⭐ Op kant A: wie het jaar exact weet, mag een kruisje van een tegenstander weghalen.</p>':''}
+  ${H.side==='A'?'<p>⭐ Op kant A: wie het jaar exact weet, kiest op zijn telefoon een kruisje van een tegenstander om weg te halen. Op het bord zie je kort wie van wie een kruisje afpakt.</p>':''}
   <p>De gekleurde blokjes bij een naam zijn kruisjes die nog gezet moeten worden. Het ⚠ bij een jaartal betekent dat het jaar alleen uit Spotify komt: controleer het op de kaart.</p>
   ${rows?`<h3>Stand</h3><ul>${rows}</ul>`:''}
   <p class="center"><button class="btn pri" data-act="info">Sluiten</button></p></div></div>`}
@@ -656,7 +683,7 @@ function boardHtml(ps,center){
  else{const order=['top','bottom','left','right'];ps.forEach((p,i)=>g[order[i%4]].push(p))}
  const tile=p=>{const ans=H.phase==='listen'&&H.answers[p.name]!=null;
   return `<div class="pcard ${ans?'ans':''} ${H.winner===p.name?'win':''}"><div class="pg">${p.grid.map((c,i)=>`<i class="c-${c}">${p.marks[i]?xmark(i):''}</i>`).join('')}</div>
-   <div class="pname"><span>${esc(p.name)}</span><span class="pend">${p.pending.map(c=>`<i class="c-${c}"></i>`).join('')}<span class="dot ${p.conn?'on':''}"></span></span></div></div>`};
+   <div class="pname"><span>${H.ranks.includes(p.name)?MEDAL(H.ranks.indexOf(p.name))+' ':''}${esc(p.name)}</span><span class="pend">${p.pending.map(c=>`<i class="c-${c}"></i>`).join('')}<span class="dot ${p.conn?'on':''}"></span></span></div></div>`};
  const z=k=>`<div class="z z-${k}">${g[k].map(tile).join('')}</div>`;
  const n=Math.max(1,g.left.length,g.right.length),cwv=land?Math.round(Math.max(74,Math.min(150,innerWidth*.115,(innerHeight-100)/n/1.45-10))):0;
  return `<div class="board"${land?` style="--cw:${cwv}px"`:''}>${z('top')}${z('left')}<div class="zc">${center}</div>${z('right')}${z('bottom')}</div>`}
@@ -712,12 +739,18 @@ function playerMsg(d){
   case 'phase':P.phase='wait';P.pre=d.cat||null;P.msg=d.phase==='spinning'?'🎡 Het wiel draait… Welke categorie wordt het?':d.phase==='spin'?'Wacht tot de iPad het wiel draait…':'';renderPlayer();break;
   case 'round':P.note='';P.pre=null;P.phase='round';P.cat=d.cat;P.answer='';P.end=Date.now()+d.dur*1000;renderPlayer();break;
   case 'closed':if(P.phase==='round'){P.phase='closed';renderPlayer()}break;
-  case 'result':P.phase='result';P.ok=d.ok;P.exact=d.exact;P.color=d.color;P.pending=d.pending;P.marks=d.marks;P.revealed=d.answer;renderPlayer();break;
+  case 'result':P.bonus=d.bonus||0;P.others=d.others||[];P.steal=P.bonus>0;P.phase='result';P.ok=d.ok;P.exact=d.exact;P.color=d.color;P.pending=d.pending;P.marks=d.marks;P.revealed=d.answer;renderPlayer();break;
   case 'marked':P.marks=d.marks;P.pending=d.pending;if(d.bingo){P.bingo=true;renderPlayer()}else{drawGrid();drawPanel()}break;
-  case 'win':P.winner=d.name;renderPlayer();break;
+  case 'win':P.winner=d.name;P.place=d.place;P.ranks=d.ranks||[];if(d.name===P.name)P.rank=d.place;P.final=null;renderPlayer();break;
+  case 'stealok':P.bonus=d.bonus;P.others=d.others||[];P.steal=P.bonus>0;P.note='✂️ Kruisje weggehaald!';renderPlayer();break;
+  case 'stealfail':P.note='Dat kruisje kon niet worden weggehaald.';renderPlayer();break;
+  case 'final':P.final={ranks:d.ranks,stand:d.stand};P.winner=null;renderPlayer();break;
+  case 'newgame':P.rank=0;P.final=null;P.winner=null;renderPlayer();break;
   case 'undoResult':P.note=d.ok?'✅ Akkoord van de iPad: het kruisje is teruggezet. Kies een nieuw vakje.':'❌ Niet goedgekeurd: het kruisje blijft staan.';drawPanel();break;
  }
 }
+A.steal=d=>{if(P.conn)P.conn.send({t:'steal',target:d.t,i:+d.i})};
+A.skipsteal=()=>{P.steal=false;P.bonus=0;P.conn&&P.conn.send({t:'skipsteal'});renderPlayer()};
 A.mark=d=>{if(P.pending.length&&P.conn)P.conn.send({t:'mark',i:+d.i})};
 A.unmark=d=>{if(P.winner||!P.conn)return;
  if(confirm('Wil je dit kruisje laten terugzetten? Alle spelers moeten daarvoor akkoord gaan op de iPad.')){
@@ -732,11 +765,15 @@ function renderPlayer(){
  document.body.classList.add('wood');
  app.innerHTML=`<div class="topbar"><div class="who"><span class="tag">${esc(P.side||'verbinden…')}</span></div><button class="btn sm" data-act="leave">Verlaat spel</button></div>
   <div id="panel"></div>
-  <div class="bcard"><div class="bhead"><span class="hl">HITSTER</span><span class="hn">${esc(P.name)}</span></div><div id="gridbox"></div><div id="writebox" class="wbox"></div><div id="quick" class="quick"></div><div class="bstat" id="bstat"></div></div>`;
+  <div class="bcard"><div class="bhead"><span class="hl">HITSTER</span><span class="hn">${P.rank?(['🥇','🥈','🥉'][P.rank-1]||P.rank+'e')+' ':''}${esc(P.name)}</span></div><div id="gridbox"></div><div id="writebox" class="wbox"></div><div id="quick" class="quick"></div><div class="bstat" id="bstat"></div></div>`;
  drawPanel();drawGrid();
- if(P.winner)document.body.insertAdjacentHTML('beforeend',`<div class="overlay" id="winov"><div class="card"><div class="logo" style="font-size:54px">${P.winner===P.name?'BINGO!':'Einde'}</div><h2>${P.winner===P.name?'🎉 Jij wint!':'🎉 '+esc(P.winner)+' heeft bingo'}</h2><button class="btn pri" data-act="dismissWin2">OK</button></div></div>`);
+ document.querySelectorAll('#stealov,#winov').forEach(e=>e.remove());
+ const MD=n=>['🥇','🥈','🥉'][n]||(n+1)+'e';
+ if(P.steal&&P.bonus>0)document.body.insertAdjacentHTML('beforeend',`<div class="overlay" id="stealov"><div class="card winc" style="max-height:92vh;overflow:auto"><h2>⭐ Exact goed!</h2><p>Haal een kruisje bij een tegenstander weg: tik op een ✕.</p>${(P.others||[]).map(o=>`<div class="ostl"><b>${esc(o.name)}</b><div class="steal">${o.grid.map((c,i)=>`<button class="c-${c}" ${o.marks[i]?`data-act="steal" data-t="${esc(o.name)}" data-i="${i}"`:'disabled'}>${o.marks[i]?xmark(i):''}</button>`).join('')}</div></div>`).join('')||'<p class="mut">Niemand heeft nog een kruisje.</p>'}<p><button class="btn" data-act="skipsteal">Overslaan</button></p></div></div>`);
+ if(P.final)document.body.insertAdjacentHTML('beforeend',`<div class="overlay" id="winov"><div class="card winc"><div class="logo" style="font-size:36px">EINDSTAND</div><ol class="stand">${P.final.ranks.map((n,i)=>`<li><span class="md">${MD(i)}</span><b>${esc(n)}</b></li>`).join('')}${P.final.stand.map((n,i)=>`<li class="rest"><span class="md">${P.final.ranks.length+i+1}e</span><b>${esc(n)}</b></li>`).join('')}</ol><button class="btn pri" data-act="dismissWin2">OK</button></div></div>`);
+ else if(P.winner)document.body.insertAdjacentHTML('beforeend',`<div class="overlay" id="winov"><div class="card winc"><div class="logo" style="font-size:48px">${P.winner===P.name?'BINGO!':'Bingo!'}</div><h2>${P.winner===P.name?MD((P.place||1)-1)+' Jij wordt '+(P.place||1)+'e!':MD((P.place||1)-1)+' '+esc(P.winner)+' wordt '+(P.place||1)+'e'}</h2><button class="btn pri" data-act="dismissWin2">OK</button></div></div>`);
 }
-A.dismissWin2=()=>{P.winner=null;const o=$('#winov');if(o)o.remove()};
+A.dismissWin2=()=>{P.winner=null;P.final=null;const o=$('#winov');if(o)o.remove()};
 function drawGrid(){const g=$('#gridbox');if(!g||!P.grid.length)return;
  const tap=P.pending.length>0;g.innerHTML=gridHtml(P.grid,P.marks,P.pending,tap);
  const st=$('#bstat');if(st)st.textContent=`${P.marks.filter(Boolean).length} kruisjes · beste lijn ${bestLine(P.marks)} van 5`}
