@@ -125,6 +125,7 @@ body.wood{background:radial-gradient(ellipse at 50% 40%,#0000 40%,#0008 100%),re
 .doors{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
 .door{appearance:none;border:3px solid #000;border-radius:22px;background:#0d0818;color:#fff;font:inherit;cursor:pointer;padding:16px 26px;width:min(78vw,300px);display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 8px 18px #000a,inset 0 0 0 2px #ffffff14}
 .door span{font-size:38px}.door b{font-size:24px}.door small{color:var(--mut);font-size:14px}
+.door.resume{background:linear-gradient(145deg,#2fd6ff,#4cff7a);color:#06121c}.door.resume small{color:#06121c}
 .door.pri{background:linear-gradient(145deg,var(--pink),var(--purple))}.door.pri small{color:#fff}
 .door:active{transform:scale(.97)}
 .linkbtn{appearance:none;background:#0d0818aa;border:0;color:#fff;font:inherit;padding:8px 16px;border-radius:99px;cursor:pointer;font-size:14px}
@@ -167,6 +168,10 @@ body.wood{background:radial-gradient(ellipse at 50% 40%,#0000 40%,#0008 100%),re
 @keyframes pulsebtn{50%{transform:scale(1.04)}}
 .hubbtn{position:absolute;left:50%;top:50%;width:25%;height:25%;transform:translate(-50%,-50%);border-radius:50%;border:0;background:transparent;cursor:pointer;z-index:4;box-shadow:0 0 0 0 #ffe84acc;animation:hubring 1.6s ease-out infinite}
 @keyframes hubring{to{box-shadow:0 0 0 22px #ffe84a00}}
+svg .tint{mix-blend-mode:color;opacity:.8;animation:tintc 10s linear infinite}
+svg .bglow{animation:glowc 10s linear infinite;opacity:.85}
+@keyframes tintc{0%,100%{fill:#ff4fd0}20%{fill:#a566ff}40%{fill:#2fd6ff}60%{fill:#4cff7a}80%{fill:#ffe84a}}
+@keyframes glowc{0%,100%{stroke:#ff4fd0}20%{stroke:#a566ff}40%{stroke:#2fd6ff}60%{stroke:#4cff7a}80%{stroke:#ffe84a}}
 svg .tw{animation:twk 1.8s ease-in-out infinite alternate}
 @keyframes twk{from{opacity:.55}to{opacity:1;filter:brightness(1.6)}}
 svg .sp{transform-box:fill-box;transform-origin:center;animation:spk 2.2s ease-in-out infinite}
@@ -380,6 +385,7 @@ function renderHome(){
   <div class="plaque"><div class="logo">HITSTER BINGO</div><div class="tag-line">het bordspel, nu met je telefoon als antwoordkaart</div></div>
   <div class="herowheel"><div class="ptr"></div>${wheelSvg(SIDES.B.cats)}</div>
   <div class="doors">
+   ${(()=>{try{const l=JSON.parse(localStorage.hb_last||'null');if(l&&Date.now()-l.t<8*36e5)return `<button class="door resume" data-act="resume"><span>↩</span><b>Terug naar je spel</b><small>${esc(l.name)} · spel ${esc(l.code)}</small></button>`}catch{}return''})()}
    <button class="door pri" data-act="setup"><span>🎲</span><b>Nieuw spel</b><small>Zet de iPad in het midden van de tafel</small></button>
    <button class="door" data-act="joinscreen"><span>📱</span><b>Meedoen</b><small>Ik heb een code van de iPad</small></button>
   </div>
@@ -416,6 +422,7 @@ function renderSetup(){
  <div class="startrow"><button class="btn big pri startbtn" data-act="newgame" data-side="${side}" ${cur?'':'disabled'}>▶ Start het spel</button>${cur?'':'<div class="err">Kies minstens één soort muziek.</div>'}</div>`;
 }
 A.setup=()=>renderSetup();
+A.resume=()=>{try{const l=JSON.parse(localStorage.hb_last);document.body.classList.remove('wood');joinGame(l.code,l.name)}catch{renderHome()}};
 A.home2=()=>renderHome();
 A.pickside=d=>{localStorage.hb_side=d.side;renderSetup()};
 A.tab=d=>{SETUP.tab=d.tab;renderSetup()};
@@ -432,7 +439,11 @@ function renderJoin(code){
    ${code?'':'<p><button class="linkbtn" data-act="home2">← Terug</button></p>'}</div></div>`;
 }
 A.joinscreen=()=>renderJoin();
-A.newgame=d=>{document.body.classList.remove('wood');newGame(d.side)};
+/* scherm aan houden tijdens het spel (voorkomt sluimerstand) */
+let wakeLock=null;
+async function keepAwake(){try{if('wakeLock' in navigator&&!wakeLock){wakeLock=await navigator.wakeLock.request('screen');wakeLock.addEventListener('release',()=>{wakeLock=null})}}catch{}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&(MODE==='host'||MODE==='player'))keepAwake()});
+A.newgame=d=>{document.body.classList.remove('wood');keepAwake();newGame(d.side)};
 A.cards=()=>renderCards();
 A.join=()=>{const c=$('#jcode').value.trim(),n=$('#jname').value.trim();
  if(!/^\d{4}$/.test(c)||!n){alert('Vul de 4-cijferige code en je naam in.');return}document.body.classList.remove('wood');joinGame(c,n)};
@@ -547,7 +558,7 @@ function discoSvg(){
   const Lm=Math.max(12,Math.min(96,18+lit*70+nz*14+j)),tw=rnd()<.16;
   const p=[pt(la,lo),pt(la,lo2),pt(la2,lo2),pt(la2,lo)].map(a=>a.join(',')).join(' ');
   out+=`<polygon points="${p}" fill="hsl(225,9%,${Lm.toFixed(0)}%)" stroke="#0b0b12" stroke-width=".45"${tw?` class="tw" style="animation-delay:${(rnd()*2.4).toFixed(2)}s"`:''}/>`}
- out+='</g><circle r="22" fill="url(#bshade)"/>';
+ out+='</g><circle class="tint" r="22"/><circle r="22" fill="url(#bshade)"/><circle class="bglow" r="24.6" fill="none" stroke-width="2.6"/>';
  const gl=[['#ff4fd0',-12,-6],['#2fd6ff',8,-13],['#ffe84a',13,5],['#4cff7a',-6,12],['#a566ff',3,2]];
  out+=gl.map((g,i)=>`<circle class="tw" cx="${g[1]}" cy="${g[2]}" r="1.7" fill="${g[0]}" style="animation-delay:${i*.45}s"/>`).join('');
  out+='<ellipse cx="-8" cy="-11" rx="6.5" ry="3.4" fill="#fff" opacity=".55" transform="rotate(-32 -8 -11)"/>';
@@ -680,7 +691,7 @@ addEventListener('resize',placeSp);addEventListener('scroll',placeSp,true);
 /* ================== SPELER (telefoon) ================== */
 let P=null,playPeer=null;
 function joinGame(code,name){
- localStorage.hb_name=name;MODE='player';
+ keepAwake();localStorage.hb_name=name;localStorage.hb_last=JSON.stringify({code,name,t:Date.now()});MODE='player';
  P={code,name,grid:[],marks:[],pending:[],phase:'connecting',cat:null,answer:'',conn:null,side:'',msg:'',end:0};
  renderPlayer();
  if(playPeer)try{playPeer.destroy()}catch{}
@@ -712,14 +723,14 @@ A.unmark=d=>{if(P.winner||!P.conn)return;
  if(confirm('Wil je dit kruisje laten terugzetten? Alle spelers moeten daarvoor akkoord gaan op de iPad.')){
   P.conn.send({t:'undo',i:+d.i});P.note='⏳ Aanvraag verstuurd naar de iPad…';drawPanel()}};
 A.choose=(d,b)=>{P.answer=d.v;P.conn&&P.conn.send({t:'answer',v:d.v});drawPanel()};
-A.leave=()=>{try{playPeer.destroy()}catch{};P=null;renderHome()};
+A.leave=()=>{if(!confirm('Het spel verlaten?\n\nJe kaart blijft bewaard. Via het beginscherm (“Terug naar je spel”) kom je terug met dezelfde naam.'))return;try{playPeer.destroy()}catch{};P=null;renderHome()};
 A.dismissWin=()=>{P.winner=null;renderPlayer()};
 let ptimer=null;
 function renderPlayer(){
  if(MODE!=='player'||!P)return;
  app.className='play';
  document.body.classList.add('wood');
- app.innerHTML=`<div class="topbar"><div class="who"><span class="tag">${esc(P.side||'verbinden…')}</span></div><button class="btn sm" data-act="leave">Weg</button></div>
+ app.innerHTML=`<div class="topbar"><div class="who"><span class="tag">${esc(P.side||'verbinden…')}</span></div><button class="btn sm" data-act="leave">Verlaat spel</button></div>
   <div id="panel"></div>
   <div class="bcard"><div class="bhead"><span class="hl">HITSTER</span><span class="hn">${esc(P.name)}</span></div><div id="gridbox"></div><div id="writebox" class="wbox"></div><div id="quick" class="quick"></div><div class="bstat" id="bstat"></div></div>`;
  drawPanel();drawGrid();
