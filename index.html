@@ -185,24 +185,37 @@ body.wood{background:radial-gradient(ellipse at 50% 40%,#0000 40%,#0008 100%),re
  #app.host .zc .stage{flex:0 1 460px;min-width:0;max-height:100%;overflow:hidden}
  .z-left,.z-right{align-self:center}
 }
-/* telefoon: ook zonder scrollen */
-#app.play{max-width:520px;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;padding:max(8px,env(safe-area-inset-top)) 12px max(8px,env(safe-area-inset-bottom))}
+/* telefoon: kartonnen bingokaart, zonder scrollen */
+#app.play{--gw:max(200px,min(calc(100vw - 48px),calc(100dvh - 455px),420px));max-width:520px;height:100vh;height:100dvh;display:flex;flex-direction:column;align-items:stretch;overflow:hidden;padding:max(8px,env(safe-area-inset-top)) 12px max(8px,env(safe-area-inset-bottom))}
 #app.play .topbar{flex:none;margin-bottom:6px}
-#app.play #panel{flex:none}
-#app.play #gridbox{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;margin-top:8px!important}
-#app.play #gridbox .grid{width:min(100%,calc(100dvh - 400px));max-width:420px;min-width:180px;gap:4px}
-#app.play #gridbox .cell{font-size:clamp(16px,5vw,30px);border-radius:7px}
-#app.play .card{padding:10px 12px;border-radius:16px}
+#app.play #panel{flex:none;margin-bottom:8px}
+#app.play #panel .card{padding:8px 12px;border-radius:16px;margin-bottom:6px;background:#150d26f0;border:2px solid #000;box-shadow:0 6px 14px #0008}
 #app.play .opts .btn{padding:10px 8px;font-size:16px}
+.bcard{background:repeating-linear-gradient(45deg,#ffffff05 0 2px,#0000 2px 4px),linear-gradient(#1a1a22,#0c0c12);border:2px solid #000;border-radius:18px;padding:10px 10px 8px;box-shadow:0 12px 24px #000b,inset 0 0 0 1px #ffffff1c,inset 0 0 36px #0009;width:calc(var(--gw) + 22px);max-width:100%;margin:0 auto;flex:none}
+.bhead{display:flex;justify-content:space-between;align-items:baseline;margin:0 4px 6px}
+.bhead .hl{font-weight:900;letter-spacing:.16em;color:#fff;font-size:14px;text-shadow:0 0 6px var(--pink),0 0 14px var(--purple)}
+.bhead .hn{font-family:var(--hand);color:#e6dff8;font-size:18px}
+.bcard #gridbox .grid{width:100%;max-width:none;gap:4px}
+.bcard .cell{border-radius:5px;font-size:0;box-shadow:inset 0 0 0 1px #0002}
+.bcard .cell.on{filter:none}
+.x{width:84%;height:84%;fill:none;stroke:#14141c;stroke-width:4.4;stroke-linecap:round;pointer-events:none;opacity:.93}
+.wbox{margin-top:9px;background:linear-gradient(#fffdf8,#ece8df);border-radius:10px;min-height:78px;display:flex;align-items:center;justify-content:center;padding:4px 10px;box-shadow:inset 0 2px 6px #0004}
+.wbox input,.wbox input:focus{background:transparent;border:0;border-radius:0;color:#1d1a33;text-align:center;width:100%;padding:6px 0;outline:none;box-shadow:none}
+.wbox #ans{font-size:32px}
+.wbox input::placeholder{color:#a8a2b8}
+.wtxt{font-family:var(--hand);color:#1d1a33;font-size:30px;text-align:center;line-height:1.1;word-break:break-word}.wtxt.sm{font-size:20px}
+.wph{font-family:var(--hand);color:#aaa3bb;font-size:19px;text-align:center}
+.bstat{color:#9d90bd;font-size:12px;text-align:center;margin-top:6px}
+.bcard .quick{margin-top:8px;flex-wrap:nowrap;gap:4px}
+.bcard .quick .btn{flex:1 1 0;min-width:0;padding:6px 2px;font-size:14px;min-height:38px;border-radius:10px}
 .quick{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
 .quick .btn{padding:6px 12px;min-height:36px;font-size:15px;border-radius:12px}
-/* telefoon liggend: antwoord links, kaart rechts */
+/* telefoon liggend: tekst links, kaart rechts */
 @media(orientation:landscape) and (max-height:560px){
- #app.play{max-width:none;flex-direction:row;flex-wrap:wrap;align-content:flex-start;column-gap:14px}
+ #app.play{--gw:max(150px,min(calc(100dvh - 215px),46vw,330px));max-width:none;flex-direction:row;flex-wrap:wrap;align-content:flex-start;column-gap:14px}
  #app.play .topbar{flex:0 0 100%}
- #app.play #panel{flex:1 1 50%;min-width:0;max-height:calc(100dvh - 54px);overflow:auto}
- #app.play #gridbox{flex:1 1 40%;margin-top:0!important}
- #app.play #gridbox .grid{width:min(100%,calc(100dvh - 120px));min-width:150px;max-width:360px}
+ #app.play #panel{flex:1 1 45%;min-width:0;max-height:calc(100dvh - 54px);overflow:auto}
+ .bcard{margin:0}.wbox{min-height:54px}.wbox #ans{font-size:26px}.bhead{display:none}
 }
 @media(max-width:600px){#app.host{height:auto;overflow:auto}#app.host .board{--cw:clamp(74px,22vw,128px)}.zc{height:auto}}
 @media(max-width:600px){.board{grid-template-columns:1fr;grid-template-areas:"c" "t" "l" "r" "b"}.z-left,.z-right{flex-direction:row;flex-wrap:wrap}}
@@ -311,10 +324,12 @@ function facet(k){const m={},all=allReal();all.forEach(c=>{m[DIMS[k].of(c)]=0});
 const GENRES=[['Pop','🎤'],['Rock','🎸'],['Hiphop & R&B','🎧'],['Dance','🪩'],['Disco, Soul & Funk','🕺'],['Country & Folk','🤠'],['Jazz & Blues','🎷'],['Latin & Wereld','🌍'],['Levenslied & Schlager','🍻'],['Soundtrack','🎬'],['Kerst','🎄'],['Overig','🎵']];
 const SETICON={'Original':'📀','Original Refresh':'🔄','100% NL':'🇳🇱','Top 40 NL':'🏆','Battle of the Generations':'⚔️','Hip Hop':'🎧','Celebration':'🎉','Kerst':'🎄','Rock':'🎸','Soundtracks':'🎬','Summer Party':'🏖️','Guilty Pleasures':'🙈','Bingo':'🎱'};
 function qrSvg(text){const q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({scalable:true,margin:0})}
+function xmark(i){const r=((i*37)%15)-7,k=(i*11)%5-2;
+ return `<svg class="x" viewBox="0 0 40 40" style="transform:rotate(${r}deg)"><path d="M${8+k*.4} 9 Q${19+k} ${19-k} ${32-k*.3} 32"/><path d="M32 ${8-k*.3} Q${21-k} ${20+k} 9 ${33+k*.3}"/></svg>`}
 function gridHtml(grid,marks,hintColors,tappable){
  return `<div class="grid" id="grid">${grid.map((c,i)=>{
   const hint=tappable&&!marks[i]&&hintColors&&hintColors.includes(c);
-  return `<button class="cell c-${c} ${marks[i]?'on':''} ${hint?'hint':''}" ${marks[i]?`data-act="unmark" data-i="${i}"`:tappable?`data-act="mark" data-i="${i}"`:'disabled'}>${marks[i]?'✕':''}</button>`}).join('')}</div>`}
+  return `<button class="cell c-${c} ${marks[i]?'on':''} ${hint?'hint':''}" ${marks[i]?`data-act="unmark" data-i="${i}"`:tappable?`data-act="mark" data-i="${i}"`:'disabled'}>${marks[i]?xmark(i):''}</button>`}).join('')}</div>`}
 
 /* klikken afhandelen */
 const A={};
@@ -562,7 +577,7 @@ function boardHtml(ps,center){
  if(land){ps.forEach((p,i)=>{if(i<8)g[i%2?'right':'left'].push(p);else g[i%2?'bottom':'top'].push(p)})}
  else{const order=['top','bottom','left','right'];ps.forEach((p,i)=>g[order[i%4]].push(p))}
  const tile=p=>{const ans=H.phase==='listen'&&H.answers[p.name]!=null;
-  return `<div class="pcard ${ans?'ans':''} ${H.winner===p.name?'win':''}"><div class="pg">${p.grid.map((c,i)=>`<i class="c-${c}">${p.marks[i]?'✕':''}</i>`).join('')}</div>
+  return `<div class="pcard ${ans?'ans':''} ${H.winner===p.name?'win':''}"><div class="pg">${p.grid.map((c,i)=>`<i class="c-${c}">${p.marks[i]?xmark(i):''}</i>`).join('')}</div>
    <div class="pname"><span>${esc(p.name)}</span><span class="dot ${p.conn?'on':''}"></span></div>
    <div class="pst">lijn ${bestLine(p.marks)}/5${p.pending.length?` · nog ${p.pending.length} kruisje`:''}${ans?' · ✓ antwoord':''}</div></div>`};
  const z=k=>`<div class="z z-${k}">${g[k].map(tile).join('')}</div>`;
@@ -637,39 +652,44 @@ let ptimer=null;
 function renderPlayer(){
  if(MODE!=='player'||!P)return;
  app.className='play';
- app.innerHTML=`<div class="topbar"><div><b>${esc(P.name)}</b> <span class="tag">${esc(P.side||'verbinden…')}</span></div><button class="btn sm" data-act="leave">Weg</button></div>
-  <div id="panel"></div><div style="margin-top:14px" id="gridbox"></div>`;
+ document.body.classList.add('wood');
+ app.innerHTML=`<div class="topbar"><div class="who"><span class="tag">${esc(P.side||'verbinden…')}</span></div><button class="btn sm" data-act="leave">Weg</button></div>
+  <div id="panel"></div>
+  <div class="bcard"><div class="bhead"><span class="hl">HITSTER</span><span class="hn">${esc(P.name)}</span></div><div id="gridbox"></div><div id="writebox" class="wbox"></div><div id="quick" class="quick"></div><div class="bstat" id="bstat"></div></div>`;
  drawPanel();drawGrid();
  if(P.winner)document.body.insertAdjacentHTML('beforeend',`<div class="overlay" id="winov"><div class="card"><div class="logo" style="font-size:54px">${P.winner===P.name?'BINGO!':'Einde'}</div><h2>${P.winner===P.name?'🎉 Jij wint!':'🎉 '+esc(P.winner)+' heeft bingo'}</h2><button class="btn pri" data-act="dismissWin2">OK</button></div></div>`);
 }
 A.dismissWin2=()=>{P.winner=null;const o=$('#winov');if(o)o.remove()};
 function drawGrid(){const g=$('#gridbox');if(!g||!P.grid.length)return;
- const tap=P.pending.length>0;g.innerHTML=gridHtml(P.grid,P.marks,P.pending,tap)+
-  `<p class="center mut" style="font-size:14px">Kruisjes: ${P.marks.filter(Boolean).length} · beste lijn ${bestLine(P.marks)}/5</p>`}
+ const tap=P.pending.length>0;g.innerHTML=gridHtml(P.grid,P.marks,P.pending,tap);
+ const st=$('#bstat');if(st)st.textContent=`${P.marks.filter(Boolean).length} kruisjes · beste lijn ${bestLine(P.marks)} van 5`}
 function drawPanel(){
  drawPanel0();
  if(P&&P.note){const pn=$('#panel');if(pn)pn.insertAdjacentHTML('afterbegin',`<div class="card center" style="margin-bottom:10px">${esc(P.note)}</div>`)}}
 function drawPanel0(){
  clearInterval(ptimer);const pn=$('#panel');if(!pn)return;
+ const wb=$('#writebox'),qk=$('#quick');const W=(h,cls)=>{if(wb){wb.className='wbox'+(cls?' '+cls:'');wb.innerHTML=h}};if(qk)qk.innerHTML='';
  const hint=P.pending.length?`<div class="card center" style="margin-bottom:10px"><b>Zet ${P.pending.length} kruisje${P.pending.length>1?'s':''}</b>: tik een knipperend vakje (${P.pending.map(c=>`<span class="chip c-${c}" style="padding:2px 12px;font-size:14px">&nbsp;</span>`).join(' ')})</div>`:'';
- if(P.phase==='connecting'||P.phase==='error'){pn.innerHTML=`<div class="card center ${P.phase==='error'?'err':'mut'}">${esc(P.msg||'Verbinden met de iPad…')}</div>`;return}
+ if(P.phase==='connecting'||P.phase==='error'){W('');pn.innerHTML=`<div class="card center ${P.phase==='error'?'err':'mut'}">${esc(P.msg||'Verbinden met de iPad…')}</div>`;return}
  if(P.phase==='wait'){
+  W('<span class="wph">Hier schrijf je straks je antwoord…</span>');
   if(P.pre){const c=P.pre;pn.innerHTML=hint+`<div class="card center"><span class="chip c-${c.color}">${esc(c.icon)} ${esc(c.label)}</span>
     <div class="ptxt">${esc(c.q||'')}</div><div class="ptip">${esc(c.tip||'')}</div>
     <div style="margin-top:10px;font-weight:800">🎵 Maak je klaar! De muziek start zo…</div></div>`;return}
   pn.innerHTML=hint+`<div class="card center"><div style="font-size:20px;font-weight:800">${esc(P.msg||'Wacht op de volgende ronde…')}</div></div>`;return}
- if(P.phase==='closed'){pn.innerHTML=`<div class="card center"><h2>Tijd is om!</h2><div class="mut">Jouw antwoord: <b style="color:#fff">${esc(P.answer||'—')}</b><br>Wachten op de uitslag…</div></div>`;return}
- if(P.phase==='result'){pn.innerHTML=hint+`<div class="card center"><h2>${P.ok?'✅ Goed!'+(P.exact?' ⭐ exact':''):'❌ Helaas'}</h2>
+ if(P.phase==='closed'){W(`<div class="wtxt">${esc(P.answer||'—')}</div>`);pn.innerHTML=`<div class="card center"><h2>⏰ Tijd is om!</h2><div class="mut">Wachten op de uitslag…</div></div>`;return}
+ if(P.phase==='result'){W(`<div class="wtxt sm">${esc(P.revealed||'')}</div>`);pn.innerHTML=hint+`<div class="card center"><h2>${P.ok?'✅ Goed!'+(P.exact?' ⭐ exact':''):'❌ Helaas'}</h2>
    <div class="mut">${esc(P.revealed||'')}</div>${P.ok&&P.pending.length?'<p>Kies hieronder een vakje.</p>':''}</div>`;return}
  if(P.phase==='round'){
   const c=P.cat;let inp='';
   const ph={year:'Jaartal (bijv. 1987)',text:'Jouw antwoord',decade:'Decennium (bijv. 1980 of 80)',gs:'Typ: groep of solo',yn:'Typ: ja of nee'}[c.type]||'Antwoord';
   const numeric=c.type==='year'||c.type==='decade';
-  inp=`<input id="ans" ${numeric?'type="text" inputmode="numeric" pattern="[0-9]*"':'type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"'} placeholder="${ph}" value="${esc(P.answer)}" style="text-align:center">`;
+  inp=`<input id="ans" ${numeric?'type="text" inputmode="numeric" pattern="[0-9]*"':'type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"'} placeholder="${ph}" value="${esc(P.answer)}">`;
   const quick=c.type==='decade'?DECADES.map(y=>[y,String(y).slice(2)+"'s"]):c.type==='gs'?[['groep','👥 Groep'],['solo','🎤 Solo']]:c.type==='yn'?[['ja','Ja, vóór 2000'],['nee','Nee, 2000 of later']]:[];
-  if(quick.length)inp+=`<div class="quick">${quick.map(([v,l])=>`<button class="btn ${String(P.answer)===String(v)?'sel':''}" data-act="choose" data-v="${v}">${l}</button>`).join('')}</div>`;
-  pn.innerHTML=hint+`<div class="card"><div class="center"><span class="chip c-${c.color}">${esc(c.icon)} ${esc(c.label)}</span><div class="ptxt">${esc(c.q||'')}</div><div class="ptip">${esc(c.tip||'')}</div></div>
-   <div class="bar" style="margin:8px 0"><i id="pbar" style="width:100%"></i></div><div class="center mut" id="pt"></div><div style="margin-top:6px">${inp}</div></div>`;
+  W(inp);
+  if(qk&&quick.length)qk.innerHTML=quick.map(([v,l])=>`<button class="btn ${String(P.answer)===String(v)?'sel':''}" data-act="choose" data-v="${v}">${l}</button>`).join('');
+  pn.innerHTML=hint+`<div class="card pbanner"><div class="center"><span class="chip c-${c.color}">${esc(c.icon)} ${esc(c.label)}</span><div class="ptxt">${esc(c.q||'')}</div><div class="ptip">${esc(c.tip||'')}</div></div>
+   <div class="bar" style="margin:8px 0 2px"><i id="pbar" style="width:100%"></i></div><div class="center mut" id="pt" style="font-size:13px"></div></div>`;
   const i=$('#ans');if(i){i.addEventListener('input',()=>{P.answer=i.value;P.conn&&P.conn.send({t:'answer',v:i.value})});if(!i.value)setTimeout(()=>{try{i.focus({preventScroll:true})}catch{}},60)}
   const tick=()=>{const l=Math.max(0,(P.end-Date.now())/1000);const b=$('#pbar');if(b)b.style.width=(l/25*100)+'%';const t=$('#pt');if(t)t.textContent=Math.ceil(l)+' s';};
   tick();ptimer=setInterval(tick,200);
