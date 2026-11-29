@@ -74,7 +74,7 @@ iframe{border:0;border-radius:12px;width:100%;height:80px}
 /* Spotify-speler: titel verborgen */
 .spwrap{height:80px;margin:10px 0}
 #spbox{position:fixed;z-index:5;display:none;border-radius:12px;overflow:hidden;background:#000}
-#spbox .blind{position:absolute;left:0;top:0;bottom:0;width:72%;background:linear-gradient(135deg,#2c2147,#0e0820);display:flex;align-items:center;justify-content:center;z-index:2;font-weight:700;color:var(--mut)}
+#spbox .blind{position:absolute;left:0;top:0;bottom:0;width:calc(100% - 78px);background:linear-gradient(135deg,#2c2147,#0e0820);display:flex;align-items:center;justify-content:center;z-index:2;font-weight:700;color:var(--mut)}
 /* speelveld met spelers langs de rand */
 .board{display:grid;gap:12px;grid-template-columns:auto 1fr auto;grid-template-areas:"t t t" "l c r" "b b b";align-items:start}
 .z{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-content:center}
@@ -207,7 +207,12 @@ svg .sp{transform-box:fill-box;transform-origin:center;animation:spk 2.2s ease-i
 .stage .spwrap{margin:6px 0}
 .stage .btn.big{font-size:20px;padding:12px 26px;min-height:46px}
 .vchips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0}
-.vchips .btn{padding:6px 12px;min-height:34px;font-size:15px;border-radius:12px}
+.vchips{gap:10px}
+.vchips .btn{padding:8px 14px;min-height:64px;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:2px;border-width:3px;line-height:1.15;max-width:48%}
+.vchips .vn{font-size:13px;opacity:.8;font-weight:700}
+.vchips .va{font-size:clamp(20px,3.6vh,30px);font-weight:900;word-break:break-word}
+.vchips .vm{font-size:13px;font-weight:800}
+.chk-note{background:#ffe84a;color:#2a1a00;border-radius:12px;padding:8px 14px;font-weight:800;font-size:clamp(14px,2.2vh,18px);margin:6px 0;box-shadow:0 3px 0 #a66d00}
 .qrrow{display:flex;gap:14px;align-items:center;justify-content:center;background:#150d26e6;border:1px solid var(--line);border-radius:16px;padding:8px 12px;margin-top:6px}
 .qrrow .qr{width:min(20vh,150px);padding:6px;margin:0;border-radius:10px;flex:none}
 .qrrow .code{font-size:clamp(28px,6vh,48px)}
@@ -281,10 +286,10 @@ const HEX={cyan:'#2fd6ff',pink:'#ff4fd0',green:'#4cff7a',yellow:'#ffe84a',purple
 const SIDES={
  B:{name:'Kant B · experts',cats:[
   {id:'titel',  label:'Songtitel',            color:'green', type:'text',  field:'t',icon:'♫'},
-  {id:'jaar0',  label:'Exact jaar',           color:'pink',  type:'year',  tol:0,    icon:'◎'},
+  {id:'jaar0',  label:'Exact jaar',           color:'pink',  type:'year',  tol:0,exact:true,    icon:'◎'},
   {id:'artiest',label:'Groep of zanger(es)',  color:'yellow',type:'text',  field:'a',icon:'🎤'},
   {id:'deca',   label:'Decennium',            color:'purple',type:'decade',            icon:"0's"},
-  {id:'jaar3',  label:'Jaar, max. 3 ernaast', color:'cyan',  type:'year',  tol:3,    icon:'3'}]},
+  {id:'jaar3',  label:'Jaar, max. 3 ernaast', color:'cyan',  type:'year',  tol:3,exact:true,    icon:'3'}]},
  A:{name:'Kant A · beginners',cats:[
   {id:'gs',     label:'Groep of soloartiest', color:'green' ,type:'gs',                icon:'🎤'},
   {id:'v2000',  label:'Vóór 2000?',           color:'pink',  type:'yn',                icon:'?'},
@@ -383,7 +388,7 @@ function gridHtml(grid,marks,hintColors,tappable){
 
 /* klikken afhandelen */
 const A={};
-app.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&A[b.dataset.act])A[b.dataset.act](b.dataset,b)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&A[b.dataset.act])A[b.dataset.act](b.dataset,b)});
 
 /* ================== Startscherm ================== */
 let MODE='home';
@@ -549,7 +554,7 @@ A.confirm=()=>{
   const v=H.verdicts[p.name]||{ok:false};
   if(v.ok)p.pending.push(H.cat.color);
   if(v.ok&&v.exact)p.bonus=(p.bonus||0)+1;
-  send(p,{t:'result',ok:v.ok,exact:!!v.exact,color:H.cat.color,pending:p.pending,marks:p.marks,
+  send(p,{t:'result',ok:v.ok,exact:!!v.exact,yr:!!H.cat.exact,color:H.cat.color,pending:p.pending,marks:p.marks,
           answer:cardText(H.card),bonus:p.bonus||0,others:p.bonus?othersFor(p):[]});
  }
  H.phase='spin';renderHost();
@@ -616,7 +621,7 @@ function renderHost(){
    <div><div style="font-weight:800;font-size:18px">Spelers aanmelden</div><div class="code" style="text-align:left">${H.code}</div></div></div>`;
  const stage=(()=>{
   switch(H.phase){
-   case 'lobby':case 'spin':return `<button class="spinbtn ${ps.length?'':'wait'}" data-act="spin">${ps.length?'🎡 DRAAI HET WIEL':'Wacht op spelers…'}</button>`;
+   case 'lobby':case 'spin':return `${(()=>{const b=ps.filter(p=>p.pending.length||(p.bonus||0)>0);return b.length?`<div class="chk-note">⏳ Nog even wachten: ${b.map(p=>esc(p.name)).join(', ')} ${b.length>1?'zijn':'is'} nog bezig met aankruisen</div>`:''})()}<button class="spinbtn ${ps.length?'':'wait'}" data-act="spin">${ps.length?'🎡 DRAAI HET WIEL':'Wacht op spelers…'}</button>`;
    case 'spinning':return ``;
    case 'card':{
     const info=CATINFO[H.cat.id]||{};
@@ -636,8 +641,9 @@ function renderHost(){
     <div class="card"><div style="font-size:clamp(18px,3.4vh,28px);font-weight:900">${esc(H.card.t)}</div>
      <div style="font-size:clamp(14px,2.4vh,19px)">${esc(H.card.a)}</div>
      <div style="font-size:clamp(24px,5vh,40px);font-weight:900;line-height:1.1">${esc(H.card.y)}${H.card.chk?' <span class="warn">⚠</span>':''}</div></div>
+    <div class="chk-note">✋ Controleer de antwoorden · tik een naam om ✓/✗ te wijzigen</div>
     <div class="vchips">${ps.map(p=>{const v=H.verdicts[p.name]||{};const a=H.answers[p.name];
-      return `<button class="btn ${v.ok?'ok':'bad'}" data-act="flip" data-n="${esc(p.name)}">${esc(p.name)}: ${a==null?'—':esc(a)}${v.exact?' ⭐':''} ${v.ok?'✓':'✗'}</button>`}).join('')}</div>
+      return `<button class="btn ${v.ok?'ok':'bad'}" data-act="flip" data-n="${esc(p.name)}"><span class="vn">${esc(p.name)}</span><span class="va">${a==null||a===''?'—':esc(a)}</span><span class="vm">${v.ok?'✓ goed':'✗ fout'}${v.exact?' ⭐ exact':''}</span></button>`}).join('')}</div>
     <button class="spinbtn ok" data-act="confirm">✔ UITSLAG BEVESTIGEN</button>`;
   }})();
  const small=!['lobby','spin','spinning'].includes(H.phase);
@@ -652,8 +658,8 @@ function renderHost(){
  const stepK={lobby:0,spin:0,spinning:0,card:1,listen:2,reveal:3}[H.phase]||0;
  const steps=['Draai het wiel','Categorie','Luisteren','Uitslag'].map((l,i)=>`<span class="st ${i===stepK?'on':i<stepK?'done':''}"><b>${i+1}</b><span>${l}</span></span>`).join('');
  app.innerHTML=`<div class="topbar"><div><b>${esc(SIDES[H.side].name)}</b> <span class="tag">code ${H.code}</span></div><div class="steps">${steps}</div>
-  <div class="row"><button class="btn sm infob" data-act="info" aria-label="Uitleg">i</button><button class="btn sm" data-act="home">Stop</button></div></div>
-  ${boardHtml(ps,center)}${win}${reqHtml()}${H.info?infoHtml(ps):''}${H.toast?`<div class="toast">${esc(H.toast.text)}</div>`:''}`;
+  <div class="row"><button class="btn sm" data-act="join">👥 Spelers</button><button class="btn sm infob" data-act="info" aria-label="Uitleg">i</button><button class="btn sm" data-act="home">Stop</button></div></div>
+  ${boardHtml(ps,center)}${win}${reqHtml()}${H.info?infoHtml(ps):''}${H.joinov?joinHtml(ps,joinUrl):''}${H.toast?`<div class="toast">${esc(H.toast.text)}</div>`:''}`;
  placeSp();
 }
 const MEDAL=n=>['🥇','🥈','🥉'][n]||(n+1)+'e';
@@ -671,11 +677,20 @@ function infoHtml(ps){
    <li><b>Luisteren</b>: iedereen typt het antwoord op de telefoon. Een groene rand om een kaart betekent dat die speler heeft geantwoord.</li>
    <li><b>Uitslag</b>: tik op een naam om goed (✓) of fout (✗) te wisselen en bevestig. Wie goed heeft, zet op de telefoon een kruisje op een vakje met de kleur van het wiel.</li></ol>
   ${info.tip?`<p><b>Deze vraag:</b> ${esc(info.tip)}</p>`:''}
-  ${H.side==='A'?'<p>⭐ Op kant A: wie het jaar exact weet, kiest op zijn telefoon een kruisje van een tegenstander om weg te halen. Op het bord zie je kort wie van wie een kruisje afpakt.</p>':''}
+  <p>⭐ Wie het jaar exact weet, kiest op zijn telefoon een kruisje van een tegenstander om weg te halen. Op het bord zie je kort wie van wie een kruisje afpakt.</p>
   <p>De gekleurde blokjes bij een naam zijn kruisjes die nog gezet moeten worden. Het ⚠ bij een jaartal betekent dat het jaar alleen uit Spotify komt: controleer het op de kaart.</p>
   ${rows?`<h3>Stand</h3><ul>${rows}</ul>`:''}
   <p class="center"><button class="btn pri" data-act="info">Sluiten</button></p></div></div>`}
 A.noop=()=>{};
+A.join=()=>{if(!H)return;H.joinov=!H.joinov;renderHost()};
+function joinHtml(ps,joinUrl){
+ return `<div class="overlay" style="z-index:70" data-act="join"><div class="card infocard" data-act="noop" style="text-align:center">
+  <h2>Meedoen of terugkomen</h2>
+  <div class="qr" style="margin:0 auto 8px;max-width:240px">${qrSvg(joinUrl)}</div>
+  <div class="code">${H.code}</div>
+  <p>Scan de QR-code met de telefoon, of ga naar de spelpagina en kies <b>Meedoen</b> met deze code.<br>Wie weg was, typt <b>dezelfde naam</b> en krijgt de eigen kaart terug.</p>
+  <ul style="text-align:left">${ps.map(p=>`<li><b>${esc(p.name)}</b> ${p.conn&&p.conn.open?'🟢 online':'🔴 offline'}</li>`).join('')}</ul>
+  <p><button class="btn pri" data-act="join">Sluiten</button></p></div></div>`}
 A.info=()=>{if(!H)return;H.info=!H.info;renderHost()};
 function boardHtml(ps,center){
  const land=matchMedia('(orientation:landscape) and (min-width:700px)').matches,g={top:[],bottom:[],left:[],right:[]};
@@ -739,7 +754,7 @@ function playerMsg(d){
   case 'phase':P.phase='wait';P.pre=d.cat||null;P.msg=d.phase==='spinning'?'🎡 Het wiel draait… Welke categorie wordt het?':d.phase==='spin'?'Wacht tot de iPad het wiel draait…':'';renderPlayer();break;
   case 'round':P.note='';P.pre=null;P.phase='round';P.cat=d.cat;P.answer='';P.end=Date.now()+d.dur*1000;renderPlayer();break;
   case 'closed':if(P.phase==='round'){P.phase='closed';renderPlayer()}break;
-  case 'result':P.bonus=d.bonus||0;P.others=d.others||[];P.steal=P.bonus>0;P.phase='result';P.ok=d.ok;P.exact=d.exact;P.color=d.color;P.pending=d.pending;P.marks=d.marks;P.revealed=d.answer;renderPlayer();break;
+  case 'result':P.yr=!!d.yr;P.bonus=d.bonus||0;P.others=d.others||[];P.steal=P.bonus>0;P.phase='result';P.ok=d.ok;P.exact=d.exact;P.color=d.color;P.pending=d.pending;P.marks=d.marks;P.revealed=d.answer;renderPlayer();break;
   case 'marked':P.marks=d.marks;P.pending=d.pending;if(d.bingo){P.bingo=true;renderPlayer()}else{drawGrid();drawPanel()}break;
   case 'win':P.winner=d.name;P.place=d.place;P.ranks=d.ranks||[];if(d.name===P.name)P.rank=d.place;P.final=null;renderPlayer();break;
   case 'stealok':P.bonus=d.bonus;P.others=d.others||[];P.steal=P.bonus>0;P.note='✂️ Kruisje weggehaald!';renderPlayer();break;
@@ -793,7 +808,7 @@ function drawPanel0(){
   pn.innerHTML=hint+`<div class="card center"><div style="font-size:20px;font-weight:800">${esc(P.msg||'Wacht op de volgende ronde…')}</div></div>`;return}
  if(P.phase==='closed'){W(`<div class="wtxt">${esc(P.answer||'—')}</div>`);pn.innerHTML=`<div class="card center"><h2>⏰ Tijd is om!</h2><div class="mut">Wachten op de uitslag…</div></div>`;return}
  if(P.phase==='result'){W(`<div class="wtxt sm">${esc(P.revealed||'')}</div>`);pn.innerHTML=hint+`<div class="card center"><h2>${P.ok?'✅ Goed!'+(P.exact?' ⭐ exact':''):'❌ Helaas'}</h2>
-   <div class="mut">${esc(P.revealed||'')}</div>${P.ok&&P.pending.length?'<p>Kies hieronder een vakje.</p>':''}</div>`;return}
+   <div class="mut">${esc(P.revealed||'')}</div>${P.ok&&P.yr&&!P.exact?'<p class="mut">Net niet het exacte jaar, dus geen kruisje van een tegenstander te pakken.</p>':''}${P.ok&&P.pending.length?'<p>Kies hieronder een vakje.</p>':''}</div>`;return}
  if(P.phase==='round'){
   const c=P.cat;let inp='';
   const ph={year:'Jaartal (bijv. 1987)',text:'Jouw antwoord',decade:'Decennium (bijv. 1980 of 80)',gs:'Typ: groep of solo',yn:'Typ: ja of nee'}[c.type]||'Antwoord';
