@@ -743,9 +743,10 @@ function joinGame(code,name){
 }
 function connectHost(){
  const c=P.conn=playPeer.connect('hbingo-'+P.code,{reliable:true});
- c.on('open',()=>c.send({t:'hello',name:P.name}));
+ const to=setTimeout(()=>{if(MODE==='player'&&P&&P.conn===c&&!c.open&&!c._dead){P.phase='error';P.msg='Geen verbinding gekregen. Zit iedereen op hetzelfde wifi? Op mobiel internet (4G/5G) lukt het vaak niet. Controleer de code en probeer het opnieuw.';P.retry=true;renderPlayer()}},12000);
+ c.on('open',()=>{clearTimeout(to);P.retry=false;c.send({t:'hello',name:P.name})});
  c.on('data',playerMsg);
- c.on('close',()=>{if(MODE!=='player')return;P.phase='error';P.msg='Verbinding weg. Opnieuw proberen…';renderPlayer();setTimeout(()=>{if(MODE==='player')connectHost()},2500)});
+ c.on('close',()=>{if(MODE!=='player'||c._dead)return;P.phase='error';P.msg='Verbinding weg. Opnieuw proberen…';renderPlayer();setTimeout(()=>{if(MODE==='player')connectHost()},2500)});
 }
 function playerMsg(d){
  switch(d.t){
@@ -764,6 +765,7 @@ function playerMsg(d){
   case 'undoResult':P.note=d.ok?'✅ Akkoord van de iPad: het kruisje is teruggezet. Kies een nieuw vakje.':'❌ Niet goedgekeurd: het kruisje blijft staan.';drawPanel();break;
  }
 }
+A.retry=()=>{if(!P)return;if(P.conn)P.conn._dead=true;try{P.conn&&P.conn.close()}catch{};P.phase='connecting';P.msg='';P.retry=false;renderPlayer();connectHost()};
 A.steal=d=>{if(P.conn)P.conn.send({t:'steal',target:d.t,i:+d.i})};
 A.skipsteal=()=>{P.steal=false;P.bonus=0;P.conn&&P.conn.send({t:'skipsteal'});renderPlayer()};
 A.mark=d=>{if(P.pending.length&&P.conn)P.conn.send({t:'mark',i:+d.i})};
@@ -799,7 +801,7 @@ function drawPanel0(){
  clearInterval(ptimer);const pn=$('#panel');if(!pn)return;
  const wb=$('#writebox'),qk=$('#quick');const W=(h,cls)=>{if(wb){wb.className='wbox'+(cls?' '+cls:'');wb.innerHTML=h}};if(qk)qk.innerHTML='';
  const hint=P.pending.length?`<div class="card center" style="margin-bottom:10px"><b>Zet ${P.pending.length} kruisje${P.pending.length>1?'s':''}</b>: tik een knipperend vakje (${P.pending.map(c=>`<span class="chip c-${c}" style="padding:2px 12px;font-size:14px">&nbsp;</span>`).join(' ')})</div>`:'';
- if(P.phase==='connecting'||P.phase==='error'){W('');pn.innerHTML=`<div class="card center ${P.phase==='error'?'err':'mut'}">${esc(P.msg||'Verbinden met de iPad…')}</div>`;return}
+ if(P.phase==='connecting'||P.phase==='error'){W('');pn.innerHTML=`<div class="card center ${P.phase==='error'?'err':'mut'}">${esc(P.msg||'Verbinden met de iPad…')}${P.retry?'<p><button class="btn pri" data-act="retry">↻ Opnieuw proberen</button></p>':''}</div>`;return}
  if(P.phase==='wait'){
   W('<span class="wph">Hier schrijf je straks je antwoord…</span>');
   if(P.pre){const c=P.pre;pn.innerHTML=hint+`<div class="card center"><span class="chip c-${c.color}">${esc(c.icon)} ${esc(c.label)}</span>
