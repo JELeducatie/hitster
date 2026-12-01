@@ -402,7 +402,8 @@ function renderHome(){
    <button class="door pri" data-act="setup"><span>🎲</span><b>Nieuw spel</b><small>Zet de iPad in het midden van de tafel</small></button>
    <button class="door" data-act="joinscreen"><span>📱</span><b>Meedoen</b><small>Ik heb een code van de iPad</small></button>
   </div>
-  <button class="linkbtn" data-act="cards">📷 Eigen kaarten scannen &amp; beheren</button></div>`;
+  <button class="linkbtn" data-act="cards">📷 Eigen kaarten scannen &amp; beheren</button>
+  <button class="linkbtn" data-act="test">🔧 Verbindingstest (voor school)</button></div>`;
 }
 let SETUP={tab:'dec'};
 function renderSetup(){
@@ -887,11 +888,92 @@ A.del=d=>{setCards(getCards().filter(c=>c.id!==d.id));renderCards()};
 A.export=()=>{const b=new Blob([JSON.stringify(allReal(),null,1)],{type:'application/json'});
  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='hitster-kaarten.json';a.click()};
 
+/* ================== Verbindingstest (voor school) ================== */
+let T=null,tPeer=null;
+const tIcon=ok=>ok===true?'✅':ok===false?'❌':'⏳';
+const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('time')),ms))]);
+function tCheck(key,fn){T.ck[key]=null;withTimeout(fn(),8000).then(()=>{if(T)T.ck[key]=true},()=>{if(T)T.ck[key]=false}).finally(()=>{if(MODE==='test')renderTest()})}
+function tRunChecks(){
+ tCheck('sp',()=>fetch('https://open.spotify.com/embed/iframe-api/v1',{mode:'no-cors',cache:'no-store'}));
+ tCheck('kr',()=>fetch('kaarten.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0}));
+}
+async function tRoute(c){try{const st=await c.peerConnection.getStats(),cand={};let pair=null;
+ st.forEach(r=>{if(/candidate$/.test(r.type))cand[r.id]=r;if(r.type==='candidate-pair'&&r.state==='succeeded'&&(r.nominated||r.selected))pair=pair||r});
+ if(!pair)return'?';const l=cand[pair.localCandidateId],m=cand[pair.remoteCandidateId];
+ return(l&&l.candidateType==='relay')||(m&&m.candidateType==='relay')?'omweg':'direct'}catch{return'?'}}
+function tStop(){try{tPeer&&tPeer.destroy()}catch{};tPeer=null}
+function startTest(role,code){
+ stopScan();tStop();MODE='test';T={role,ck:{kp:null,sp:null,kr:null},phones:{},code:code||'',st:'',res:null};
+ if(role==='screen'){T.code=String(1000+Math.floor(Math.random()*9000));tScreenPeer()}
+ tRunChecks();renderTest();
+ if(role==='phone'&&code)tPhoneGo()}
+function tScreenPeer(){
+ const to=setTimeout(()=>{if(T&&T.ck.kp===null){T.ck.kp=false;renderTest()}},10000);
+ const p=tPeer=new Peer('hbtest-'+T.code);
+ p.on('open',()=>{clearTimeout(to);if(T)T.ck.kp=true;renderTest()});
+ p.on('error',e=>{if(e.type==='unavailable-id'){T.code=String(1000+Math.floor(Math.random()*9000));tStop();tScreenPeer();return}clearTimeout(to);if(T)T.ck.kp=false;renderTest()});
+ p.on('connection',c=>{
+  c.on('data',d=>{
+   if(d.t==='ping')c.send({t:'pong',s:d.s});
+   if(d.t==='res'){T.phones[c.peer]=d;renderTest()}});
+  c.on('open',()=>{T.phones[c.peer]=T.phones[c.peer]||{name:'telefoon…',pending:true};renderTest()});
+  c.on('close',()=>{if(T&&T.phones[c.peer]){T.phones[c.peer].gone=true;renderTest()}})})}
+function tPhoneGo(){
+ T.st='Verbinden met de koppelserver…';renderTest();
+ const to=setTimeout(()=>{if(T&&T.ck.kp===null){T.ck.kp=false;T.st='';renderTest()}},10000);
+ tPeer=new Peer();
+ tPeer.on('error',e=>{clearTimeout(to);if(!T)return;T.ck.kp=false;T.res={ok:false,msg:e.type==='peer-unavailable'?'Het scherm met deze code is niet gevonden. Staat de test open op het scherm en klopt de code?':'Koppelserver niet bereikbaar.'};renderTest()});
+ tPeer.on('open',()=>{clearTimeout(to);T.ck.kp=true;T.st='Verbinden met het scherm…';renderTest();
+  const c=tPeer.connect('hbtest-'+T.code,{reliable:true});
+  const to2=setTimeout(()=>{if(T&&!c.open){T.res={ok:false,msg:'Geen verbinding met het scherm gekregen. Zitten het scherm en deze telefoon op hetzelfde wifi? Op 4G/5G lukt het vaak niet.'};renderTest()}},12000);
+  let n=0,tot=0;const rtts=[];
+  c.on('open',async()=>{clearTimeout(to2);T.st='Verbonden! Snelheid meten…';renderTest();
+   c.send({t:'ping',s:Date.now()});});
+  c.on('data',async d=>{
+   if(d.t==='pong'){rtts.push(Date.now()-d.s);if(rtts.length<5){c.send({t:'ping',s:Date.now()});return}
+    const ms=Math.round(rtts.reduce((a,b)=>a+b,0)/rtts.length),route=await tRoute(c);
+    T.res={ok:true,ms,route};T.st='';
+    c.send({t:'res',name:localStorage.hb_name||'telefoon',ms,route,ck:T.ck});renderTest()}})})}
+A.test=()=>{tStop();T=null;MODE='test';renderTest()};
+A.testscreen=()=>startTest('screen');
+A.testphone=()=>startTest('phone');
+A.testgo=()=>{const v=($('#tcode').value||'').replace(/\D/g,'');if(v.length!==4){alert('Vul de code van 4 cijfers in.');return}startTest('phone',v)};
+A.testend=()=>{tStop();T=null;renderHome()};
+function renderTest(){
+ if(MODE!=='test')return;app.className='home';document.body.classList.add('wood');
+ const hdr=`<div class="plaque"><div class="logo" style="font-size:clamp(26px,5vw,46px)">VERBINDINGSTEST</div></div>`;
+ const back=`<p><button class="linkbtn" data-act="testend">← Terug naar het begin</button></p>`;
+ if(!T||!T.role){app.innerHTML=`<div class="hero">${hdr}<div class="box joinbox"><h2>Werkt het spel op deze plek?</h2>
+  <p>Doe de test vóór de les, met dezelfde apparaten en hetzelfde wifi als tijdens het spel.</p>
+  <div class="doors"><button class="door pri" data-act="testscreen"><span>🖥️</span><b>Dit is het scherm</b><small>iPad of cTouch</small></button>
+  <button class="door" data-act="testphone"><span>📱</span><b>Dit is een telefoon</b><small>Ik heb een code van het scherm</small></button></div>${back}</div></div>`;return}
+ const row=(k,txt,bad)=>`<li>${tIcon(T.ck[k])} ${txt}${T.ck[k]===false?`<br><small class="mut">${bad}</small>`:''}</li>`;
+ const rows=`<ul class="ttl" style="text-align:left;list-style:none;padding:0;line-height:1.6">
+  ${row('kp','Koppelserver bereikbaar','Zonder dit kan het spel niet starten. Vraag de ICT-beheerder om peerjs.com en WebRTC toe te staan.')}
+  ${row('sp','Spotify bereikbaar','Zonder Spotify geen muziek. Is Spotify of open.spotify.com geblokkeerd?')}
+  ${row('kr','Kaartenlijst laden','De spelpagina of kaartenlijst is niet goed geladen. Ververs de pagina.')}</ul>`;
+ if(T.role==='screen'){
+  const url=location.href.split('#')[0].split('?')[0]+'#t='+T.code;
+  const ph=Object.values(T.phones).map(p=>`<li>${p.gone?'🔴':p.pending?'⏳':p.route==='omweg'?'🟡':'🟢'} <b>${esc(p.name||'telefoon')}</b>${p.pending?' · bezig met testen…':p.gone?' · verbinding weg':p.route==='omweg'?` · werkt, via omweg (${p.ms} ms)`:` · rechtstreeks, ${p.ms} ms`}</li>`).join('');
+  app.innerHTML=`<div class="hero">${hdr}<div class="box joinbox"><h2>Test op het scherm</h2>${rows}
+   ${T.ck.kp?`<div class="qr" style="margin:6px auto;max-width:200px">${qrSvg(url)}</div><div class="code">${T.code}</div>
+   <p>Laat elke telefoon deze QR-code scannen, of kies <b>Dit is een telefoon</b> en typ de code.</p>`:''}
+   <h3>Telefoons</h3><ul style="text-align:left;list-style:none;padding:0;line-height:1.7">${ph||'<li class="mut">Nog geen telefoon verbonden…</li>'}</ul>
+   <p class="mut"><small>🟢 rechtstreeks = best · 🟡 via omweg = werkt, maar kan trager zijn · 🔴 = mislukt</small></p>${back}</div></div>`;return}
+ /* telefoon */
+ if(!T.code){app.innerHTML=`<div class="hero">${hdr}<div class="box joinbox"><h2>Test op de telefoon</h2><label>De code staat op het scherm</label>
+  <input id="tcode" class="bigcode" inputmode="numeric" maxlength="4" placeholder="• • • •" autocomplete="off">
+  <p><button class="btn big pri" data-act="testgo">Start de test</button></p>${rows}${back}</div></div>`;return}
+ const r=T.res;
+ const verdict=!r?`<p>⏳ ${esc(T.st||'Bezig…')}</p>`:r.ok?(r.route==='omweg'?`<h2>🟡 Het werkt, maar via een omweg</h2><p>Het spel werkt, maar kan wat trager zijn (${r.ms} ms).</p>`:`<h2>🟢 Het werkt!</h2><p>Rechtstreeks verbonden met het scherm (${r.ms} ms).</p>`):`<h2>🔴 Het werkt niet</h2><p>${esc(r.msg)}</p><p><button class="btn pri" data-act="testgo2">↻ Opnieuw proberen</button></p>`;
+ app.innerHTML=`<div class="hero">${hdr}<div class="box joinbox"><h2 style="font-size:16px" class="mut">Test met code ${esc(T.code)}</h2>${verdict}${rows}${back}</div></div>`}
+A.testgo2=()=>{const c=T&&T.code;if(c)startTest('phone',c)};
+
 /* ================== Start ================== */
 (async function init(){
  await loadCentral();
- const m=location.hash.match(/j=(\d{4})/);
- if(m){renderJoin(m[1]); }else renderHome();
+ const m=location.hash.match(/j=(\d{4})/),tm=location.hash.match(/t=(\d{4})/);
+ if(tm)startTest('phone',tm[1]);else if(m){renderJoin(m[1]); }else renderHome();
 })();
 A.joinhash=d=>{const n=$('#jname').value.trim();if(!n){alert('Vul je naam in.');return}document.body.classList.remove('wood');joinGame(d.code,n)};
 </script>
