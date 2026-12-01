@@ -680,7 +680,7 @@ function renderHost(){
    <div class="row">${unranked>1?`<button class="btn" data-act="keepplaying">Verder spelen voor plek ${rk.length+1}</button>`:''}<button class="btn" data-act="finish">Eindstand</button><button class="btn pri" data-act="newround">Nieuw spel</button></div></div></div>`:'';
  const stepK={lobby:0,spin:0,spinning:0,card:1,listen:2,reveal:3}[H.phase]||0;
  const steps=['Draai het wiel','Categorie','Luisteren','Uitslag'].map((l,i)=>`<span class="st ${i===stepK?'on':i<stepK?'done':''}"><b>${i+1}</b><span>${l}</span></span>`).join('');
- app.innerHTML=`<div class="topbar"><div><b>${esc(SIDES[H.side].name)}</b> ${H.paper?`<span class="tag" style="white-space:nowrap">🎯 Doel: ${H.stage<3?esc(STAGES[H.stage]):'alles verdeeld'}</span>`:`<span class="tag">code ${H.code}</span>`}</div><div class="steps">${steps}</div>
+ app.innerHTML=`<div class="topbar"><div><b>${esc(SIDES[H.side].name)}</b> ${H.paper?`<span class="tag" style="white-space:nowrap">🎯 Doel: ${H.stage<STAGES.length?esc(STAGES[H.stage]):'alles verdeeld'}</span>`:`<span class="tag">code ${H.code}</span>`}</div><div class="steps">${steps}</div>
   <div class="row">${H.paper?`<button class="btn sm" data-act="pbingo">🏆 Bingo!</button><button class="btn sm" data-act="plogtoggle">📋 Antwoorden</button>`:`<button class="btn sm" data-act="join">👥 Spelers</button>`}<button class="btn sm infob" data-act="info" aria-label="Uitleg">i</button><button class="btn sm" data-act="home">Stop</button></div></div>
   ${boardHtml(ps,center)}${win}${reqHtml()}${H.info?infoHtml(ps):''}${H.joinov?joinHtml(ps,joinUrl):''}${H.logov?`<div class="overlay" style="z-index:70" data-act="plogtoggle"><div class="card infocard" id="logsheet" data-act="noop" style="text-align:left;max-width:760px">${logBody({log:H.log,wins:H.wins})}<p class="center noprint"><button class="btn" data-act="printlog">🖨 Afdrukken</button> <button class="btn pri" data-act="plogtoggle">Sluiten</button></p></div></div>`:''}${H.toast?`<div class="toast">${esc(H.toast.text)}</div>`:''}`;
  placeSp();
@@ -993,7 +993,7 @@ A.testgo2=()=>{const c=T&&T.code;if(c)startTest('phone',c)};
 
 
 /* ================== Papieren spel ================== */
-const STAGES=['Bingo! (1 rij vol)','2 rijen vol','Hele kaart vol'];
+const STAGES=['Bingo! (1 rij vol)','2 rijen vol','3 rijen vol','Hele kaart vol'];
 function ansText(c,cd){
  switch(c.type){
   case 'gs':return cd.g==='groep'?'GROEP':'SOLO';
@@ -1010,7 +1010,7 @@ function logBody(d){
 A.plogtoggle=()=>{if(!H)return;H.logov=!H.logov;renderHost()};
 A.printlog=()=>window.print();
 A.pbingo=()=>{if(!H||!H.paper)return;
- if(H.stage>2){alert('Alle prijzen zijn al verdeeld.');return}
+ if(H.stage>=STAGES.length){alert('Alle fases zijn al gespeeld.');return}
  const n=prompt('Bingo! Welk kaartnummer heeft de winnaar?\n('+STAGES[H.stage]+')\n\nControleer: de aangekruiste vakjes, het rondenummer in elk vakje en het antwoord op de regel van die ronde.');
  if(n===null)return;
  const card=String(n).trim()||'?';
