@@ -270,6 +270,19 @@ svg .sp{transform-box:fill-box;transform-origin:center;animation:spk 2.2s ease-i
 }
 @media(max-width:600px){#app.host{height:auto;overflow:auto}#app.host .board{--cw:clamp(74px,22vw,128px)}.zc{height:auto}}
 @media(max-width:600px){.board{grid-template-columns:1fr;grid-template-areas:"c" "t" "l" "r" "b"}.z-left,.z-right{flex-direction:row;flex-wrap:wrap}}
+
+.papertog{display:flex;align-items:center;gap:10px;justify-content:center;margin:0 0 12px;font-weight:800;font-size:17px;cursor:pointer}
+.papertog input{width:26px;height:26px;accent-color:#ffe84a}
+.paperans{padding:18px 22px;text-align:center}
+.paperans .pa-l{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:800}
+.paperans .pa-a{font-size:clamp(34px,9vh,84px);font-weight:900;line-height:1.05;margin:4px 0 8px;color:#fff;text-shadow:0 0 18px var(--pink)}
+.paperans .pa-r{font-size:clamp(16px,3vh,26px);font-weight:800;color:var(--yellow);margin:-2px 0 8px}
+.paperans .pa-s{font-size:clamp(15px,2.6vh,22px)}
+.logt{width:100%;border-collapse:collapse;text-align:left}
+.logt th{font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;padding:4px 6px}
+.logt td{padding:6px;border-top:1px solid var(--line);vertical-align:top}
+.logt .chip{padding:1px 10px;margin-right:4px}
+@media print{body *{visibility:hidden}#logsheet,#logsheet *{visibility:visible}#logsheet{position:absolute;left:0;top:0;width:100%;max-height:none!important;overflow:visible!important;background:#fff!important;color:#000!important;border:0!important}#logsheet .logt td,#logsheet .logt th{border-top:1px solid #999;color:#000!important}.noprint{display:none!important}}
 </style>
 </head>
 <body>
@@ -403,7 +416,8 @@ function renderHome(){
    <button class="door" data-act="joinscreen"><span>📱</span><b>Meedoen</b><small>Ik heb een code van de iPad</small></button>
   </div>
   <button class="linkbtn" data-act="cards">📷 Eigen kaarten scannen &amp; beheren</button>
-  <button class="linkbtn" data-act="test">🔧 Verbindingstest (voor school)</button></div>`;
+  <button class="linkbtn" data-act="test">🔧 Verbindingstest (voor school)</button>
+  ${localStorage.hb_plog?'<button class="linkbtn" data-act="plog">📋 Rondes van het laatste papieren spel</button>':''}</div>`;
 }
 let SETUP={tab:'dec'};
 function renderSetup(){
@@ -433,7 +447,7 @@ function renderSetup(){
    <div class="trow"><button class="btn sm" data-act="allon">Alles aan</button><button class="btn sm" data-act="alloff">Alles uit</button>
     <span class="count"><b>${cur}</b> van ${tot} nummers</span></div></section>
  </div>
- <div class="startrow"><button class="btn big pri startbtn" data-act="newgame" data-side="${side}" ${cur?'':'disabled'}>▶ Start het spel</button>${cur?'':'<div class="err">Kies minstens één soort muziek.</div>'}</div>`;
+ <div class="startrow"><label class="papertog"><input type="checkbox" id="paper" data-act="papersave" ${localStorage.hb_paper==='1'?'checked':''}> 📄 Papieren spel: leerlingen spelen op een A4-kaart, zonder telefoon</label><button class="btn big pri startbtn" data-act="newgame" data-side="${side}" ${cur?'':'disabled'}>▶ Start het spel</button>${cur?'':'<div class="err">Kies minstens één soort muziek.</div>'}</div>`;
 }
 A.setup=()=>renderSetup();
 A.resume=()=>{try{const l=JSON.parse(localStorage.hb_last);document.body.classList.remove('wood');joinGame(l.code,l.name)}catch{renderHome()}};
@@ -457,18 +471,21 @@ A.joinscreen=()=>renderJoin();
 let wakeLock=null;
 async function keepAwake(){try{if('wakeLock' in navigator&&!wakeLock){wakeLock=await navigator.wakeLock.request('screen');wakeLock.addEventListener('release',()=>{wakeLock=null})}}catch{}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&(MODE==='host'||MODE==='player'))keepAwake()});
-A.newgame=d=>{document.body.classList.remove('wood');keepAwake();newGame(d.side)};
+A.papersave=()=>{localStorage.hb_paper=$('#paper').checked?'1':'0'};
+A.newgame=d=>{const pp=$('#paper');const paper=pp?pp.checked:false;localStorage.hb_paper=paper?'1':'0';document.body.classList.remove('wood');keepAwake();newGame(d.side,paper)};
 A.cards=()=>renderCards();
 A.join=()=>{const c=$('#jcode').value.trim(),n=$('#jname').value.trim();
  if(!/^\d{4}$/.test(c)||!n){alert('Vul de 4-cijferige code en je naam in.');return}document.body.classList.remove('wood');joinGame(c,n)};
 
 /* ================== HOST ================== */
 let H=null,hostPeer=null;
-function newGame(side){
+function newGame(side,paper){
  if(hostPeer)try{hostPeer.destroy()}catch{}
  H={side,players:{},phase:'lobby',cat:null,card:null,used:new Set(),answers:{},verdicts:{},winner:null,ranks:[],final:false,code:null,
-    left:25,rotShown:0,rot:0,err:null,timer:null,reqs:[]};
- MODE='host';startHostPeer();renderHost();
+    left:25,rotShown:0,rot:0,err:null,timer:null,reqs:[],paper:!!paper,log:[],wins:[],stage:0};
+ MODE='host';
+ if(paper){H.ready=true;H.phase='spin';H.code='papier'}else startHostPeer();
+ renderHost();
 }
 function startHostPeer(){
  if(hostPeer)try{hostPeer.destroy()}catch{}
@@ -518,7 +535,7 @@ function updateAnswered(){const n=Object.values(H.answers).filter(v=>v!=null&&v!
 
 A.spin=()=>{
  if(!['lobby','spin'].includes(H.phase))return;
- if(!Object.keys(H.players).length){alert('Er zijn nog geen spelers verbonden.');return}
+ if(!H.paper&&!Object.keys(H.players).length){alert('Er zijn nog geen spelers verbonden.');return}
  const k=Math.floor(Math.random()*5);H.cat=SIDES[H.side].cats[k];
  const prev=H.rot;H.rotShown=prev;
  H.rot=Math.ceil(prev/360)*360+360*4+(360-(k*72+36));
@@ -544,6 +561,7 @@ A.listen=()=>{
 };
 function closeRound(){
  H.phase='reveal';spPause();bcast({t:'closed'});
+ if(H.paper){const c=H.cat,cd=H.card;H.log.push({n:H.log.length+1,label:c.label,color:c.color,icon:c.icon,ans:ansText(c,cd),song:cd.t+' – '+cd.a,year:cd.y,chk:!!cd.chk});plogSave()}
  for(const p of Object.values(H.players)){const a=H.answers[p.name];H.verdicts[p.name]=judge(H.cat,H.card,a)}
  renderHost();
 }
@@ -606,7 +624,7 @@ function wheelSvg(cats){
   ${discoSvg()}</svg>`;
  return svg}
 function wheelHtml(small){
- const canSpin=!small&&['lobby','spin'].includes(H.phase)&&Object.keys(H.players).length>0;
+ const canSpin=!small&&['lobby','spin'].includes(H.phase)&&(H.paper||Object.keys(H.players).length>0);
  return `<div class="wheelwrap${small?' small':''}"><div class="ptr"></div>${canSpin?'<button class="hubbtn" data-act="spin" aria-label="Draai het wiel"></button>':''}<div class="wheel" id="wheel" style="transform:rotate(${H.rotShown}deg)">${wheelSvg(SIDES[H.side].cats)}</div></div>`}
 
 function renderHost(){
@@ -614,7 +632,8 @@ function renderHost(){
  app.className='host';
  const ps=Object.values(H.players);
  const joinUrl=location.href.split('#')[0].split('?')[0]+'#j='+H.code;
- const chip=`<span class="chip c-${H.cat?H.cat.color:''}" style="padding:6px 14px;font-size:17px">${H.cat?esc(H.cat.icon)+' '+esc(H.cat.label):''}</span>`;
+ const rn=H.paper&&['card','listen','reveal'].includes(H.phase)?(H.phase==='reveal'?H.log.length:H.log.length+1):0;
+ const chip=`${rn?`<span class="tag" style="font-size:17px;margin-right:8px">Ronde ${rn}</span>`:''}<span class="chip c-${H.cat?H.cat.color:''}" style="padding:6px 14px;font-size:17px">${H.cat?esc(H.cat.icon)+' '+esc(H.cat.label):''}</span>`;
  let top='';
  if(H.err)top=`<div class="card err">Verbindingsfout met de koppelserver (${esc(H.err)}). Controleer het internet en probeer opnieuw.</div>`;
  else if(H.phase==='lobby'&&!H.ready)top=`<div class="card center mut">Verbinden…</div>`;
@@ -622,7 +641,7 @@ function renderHost(){
    <div><div style="font-weight:800;font-size:18px">Spelers aanmelden</div><div class="code" style="text-align:left">${H.code}</div></div></div>`;
  const stage=(()=>{
   switch(H.phase){
-   case 'lobby':case 'spin':return `${(()=>{const b=ps.filter(p=>p.pending.length||(p.bonus||0)>0);return b.length?`<div class="chk-note">⏳ Nog even wachten: ${b.map(p=>esc(p.name)).join(', ')} ${b.length>1?'zijn':'is'} nog bezig met aankruisen</div>`:''})()}<button class="spinbtn ${ps.length?'':'wait'}" data-act="spin">${ps.length?'🎡 DRAAI HET WIEL':'Wacht op spelers…'}</button>`;
+   case 'lobby':case 'spin':return `${(()=>{const b=ps.filter(p=>p.pending.length||(p.bonus||0)>0);return b.length?`<div class="chk-note">⏳ Nog even wachten: ${b.map(p=>esc(p.name)).join(', ')} ${b.length>1?'zijn':'is'} nog bezig met aankruisen</div>`:''})()}<button class="spinbtn ${ps.length||H.paper?'':'wait'}" data-act="spin">${ps.length||H.paper?'🎡 DRAAI HET WIEL':'Wacht op spelers…'}</button>`;
    case 'spinning':return ``;
    case 'card':{
     const info=CATINFO[H.cat.id]||{};
@@ -637,8 +656,11 @@ function renderHost(){
    case 'listen':{const info=CATINFO[H.cat.id]||{};
     return `${chip}${H.card.sp?'<div id="spslot" class="spwrap"></div>':''}
     <div class="big-t" id="tm">${H.left}</div><div class="bar"><i id="tbar" style="width:${H.left/25*100}%"></i></div>
-    <div class="adots">${ps.map(p=>`<i class="${H.answers[p.name]!=null&&H.answers[p.name]!==''?'on':''}"></i>`).join('')}</div>`}
-   case 'reveal':return `${chip}
+    <div class="adots">${ps.map(p=>`<i class="${H.answers[p.name]!=null&&H.answers[p.name]!==''?'on':''}"></i>`).join('')}</div>${H.paper?`<div class="chk-note">✏️ Schrijf je antwoord op bij ronde ${rn}</div>`:''}`}
+   case 'reveal':if(H.paper){const L=H.log[H.log.length-1]||{};return `${chip}<div class="card paperans"><div class="pa-l">Antwoord</div><div class="pa-a">${esc(String(L.ans).split(/ (?=\()/)[0])}</div>${String(L.ans).includes(' (')?`<div class="pa-r">${esc(String(L.ans).split(/ (?=\()/)[1]||'')}</div>`:''}<div class="pa-s">${esc(L.song)} · <b>${esc(L.year)}</b>${L.chk?' <span class="warn">⚠</span>':''}</div></div>
+    <div class="chk-note">✏️ Goed? Kruis een vakje van deze kleur aan en schrijf <b>${L.n}</b> in het vakje.</div>
+    <button class="spinbtn ok" data-act="confirm">▶ VOLGENDE RONDE</button>`}
+    return `${chip}
     <div class="card"><div style="font-size:clamp(18px,3.4vh,28px);font-weight:900">${esc(H.card.t)}</div>
      <div style="font-size:clamp(14px,2.4vh,19px)">${esc(H.card.a)}</div>
      <div style="font-size:clamp(24px,5vh,40px);font-weight:900;line-height:1.1">${esc(H.card.y)}${H.card.chk?' <span class="warn">⚠</span>':''}</div></div>
@@ -658,9 +680,9 @@ function renderHost(){
    <div class="row">${unranked>1?`<button class="btn" data-act="keepplaying">Verder spelen voor plek ${rk.length+1}</button>`:''}<button class="btn" data-act="finish">Eindstand</button><button class="btn pri" data-act="newround">Nieuw spel</button></div></div></div>`:'';
  const stepK={lobby:0,spin:0,spinning:0,card:1,listen:2,reveal:3}[H.phase]||0;
  const steps=['Draai het wiel','Categorie','Luisteren','Uitslag'].map((l,i)=>`<span class="st ${i===stepK?'on':i<stepK?'done':''}"><b>${i+1}</b><span>${l}</span></span>`).join('');
- app.innerHTML=`<div class="topbar"><div><b>${esc(SIDES[H.side].name)}</b> <span class="tag">code ${H.code}</span></div><div class="steps">${steps}</div>
-  <div class="row"><button class="btn sm" data-act="join">👥 Spelers</button><button class="btn sm infob" data-act="info" aria-label="Uitleg">i</button><button class="btn sm" data-act="home">Stop</button></div></div>
-  ${boardHtml(ps,center)}${win}${reqHtml()}${H.info?infoHtml(ps):''}${H.joinov?joinHtml(ps,joinUrl):''}${H.toast?`<div class="toast">${esc(H.toast.text)}</div>`:''}`;
+ app.innerHTML=`<div class="topbar"><div><b>${esc(SIDES[H.side].name)}</b> ${H.paper?`<span class="tag" style="white-space:nowrap">🎯 Doel: ${H.stage<3?esc(STAGES[H.stage]):'alles verdeeld'}</span>`:`<span class="tag">code ${H.code}</span>`}</div><div class="steps">${steps}</div>
+  <div class="row">${H.paper?`<button class="btn sm" data-act="pbingo">🏆 Bingo!</button><button class="btn sm" data-act="plogtoggle">📋 Antwoorden</button>`:`<button class="btn sm" data-act="join">👥 Spelers</button>`}<button class="btn sm infob" data-act="info" aria-label="Uitleg">i</button><button class="btn sm" data-act="home">Stop</button></div></div>
+  ${boardHtml(ps,center)}${win}${reqHtml()}${H.info?infoHtml(ps):''}${H.joinov?joinHtml(ps,joinUrl):''}${H.logov?`<div class="overlay" style="z-index:70" data-act="plogtoggle"><div class="card infocard" id="logsheet" data-act="noop" style="text-align:left;max-width:760px">${logBody({log:H.log,wins:H.wins})}<p class="center noprint"><button class="btn" data-act="printlog">🖨 Afdrukken</button> <button class="btn pri" data-act="plogtoggle">Sluiten</button></p></div></div>`:''}${H.toast?`<div class="toast">${esc(H.toast.text)}</div>`:''}`;
  placeSp();
 }
 const MEDAL=n=>['🥇','🥈','🥉'][n]||(n+1)+'e';
@@ -968,6 +990,39 @@ function renderTest(){
  const verdict=!r?`<p>⏳ ${esc(T.st||'Bezig…')}</p>`:r.ok?(r.route==='omweg'?`<h2>🟡 Het werkt, maar via een omweg</h2><p>Het spel werkt, maar kan wat trager zijn (${r.ms} ms).</p>`:`<h2>🟢 Het werkt!</h2><p>Rechtstreeks verbonden met het scherm (${r.ms} ms).</p>`):`<h2>🔴 Het werkt niet</h2><p>${esc(r.msg)}</p><p><button class="btn pri" data-act="testgo2">↻ Opnieuw proberen</button></p>`;
  app.innerHTML=`<div class="hero">${hdr}<div class="box joinbox"><h2 style="font-size:16px" class="mut">Test met code ${esc(T.code)}</h2>${verdict}${rows}${back}</div></div>`}
 A.testgo2=()=>{const c=T&&T.code;if(c)startTest('phone',c)};
+
+
+/* ================== Papieren spel ================== */
+const STAGES=['Bingo! (1 rij vol)','2 rijen vol','Hele kaart vol'];
+function ansText(c,cd){
+ switch(c.type){
+  case 'gs':return cd.g==='groep'?'GROEP':'SOLO';
+  case 'yn':return cd.y<2000?'JA · vóór 2000':'NEE · 2000 of later';
+  case 'decade':{const d=Math.floor(cd.y/10)*10;return d+"'s ("+d+'–'+(d+9)+')'}
+  case 'year':return c.tol?cd.y+' (goed: '+(cd.y-c.tol)+'–'+(cd.y+c.tol)+')':String(cd.y);
+  case 'text':return String(cd[c.field]);
+ }return String(cd.y)}
+function plogSave(){try{localStorage.hb_plog=JSON.stringify({t:Date.now(),side:H.side,log:H.log,wins:H.wins})}catch{}}
+function logBody(d){
+ const L=d.log||[],W=d.wins||[];
+ const wins=W.length?`<p>${W.map(w=>`🏆 <b>${esc(STAGES[w.stage])}</b>: kaart <b>${esc(w.card)}</b> (na ronde ${w.round})`).join('<br>')}</p>`:'';
+ return `<h2>Antwoordenblad</h2>${wins}<table class="logt"><tr><th>#</th><th>Vraag</th><th>Antwoord</th><th>Nummer</th></tr>${L.map(r=>`<tr><td><b>${r.n}</b></td><td><span class="chip c-${r.color}">${esc(r.icon)}</span> ${esc(r.label)}</td><td><b>${esc(r.ans)}</b></td><td>${esc(r.song)} (${esc(r.year)})${r.chk?' ⚠':''}</td></tr>`).join('')||'<tr><td colspan="4" class="mut">Nog geen rondes.</td></tr>'}</table>`}
+A.plogtoggle=()=>{if(!H)return;H.logov=!H.logov;renderHost()};
+A.printlog=()=>window.print();
+A.pbingo=()=>{if(!H||!H.paper)return;
+ if(H.stage>2){alert('Alle prijzen zijn al verdeeld.');return}
+ const n=prompt('Bingo! Welk kaartnummer heeft de winnaar?\n('+STAGES[H.stage]+')\n\nControleer: de aangekruiste vakjes, het rondenummer in elk vakje en het antwoord op de regel van die ronde.');
+ if(n===null)return;
+ const card=String(n).trim()||'?';
+ H.wins.push({stage:H.stage,card,round:H.log.length});
+ const tt=Date.now();H.toast={text:'🏆 Kaart '+card+': '+STAGES[H.stage],t:tt};H.stage++;plogSave();
+ setTimeout(()=>{if(H&&H.toast&&H.toast.t===tt){H.toast=null;if(MODE==='host')renderHost()}},6000);renderHost()};
+A.plog=()=>{let d=null;try{d=JSON.parse(localStorage.hb_plog)}catch{}
+ if(!d){renderHome();return}
+ stopScan();MODE='home';app.className='home';document.body.classList.add('wood');
+ app.innerHTML=`<div class="hero"><div class="plaque"><div class="logo" style="font-size:clamp(26px,5vw,46px)">PAPIEREN SPEL</div></div>
+  <div class="box joinbox" id="logsheet" style="text-align:left;max-width:760px"><p class="mut">${new Date(d.t).toLocaleString('nl-NL')} · kant ${esc(d.side)}</p>${logBody(d)}
+  <p class="center noprint"><button class="btn" data-act="printlog">🖨 Afdrukken</button> <button class="btn pri" data-act="home2">← Terug</button></p></div></div>`};
 
 /* ================== Start ================== */
 (async function init(){
