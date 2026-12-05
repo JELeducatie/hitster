@@ -371,40 +371,54 @@ svg .sp{transform-box:fill-box;transform-origin:center;animation:spk 2.2s ease-i
 .tlrev{font-size:16px;margin:6px 0 4px}
 
 /* ---------- 📺 beeldbuis-tv voor de videoclip ---------- */
-.tvbtn{margin:10px auto 0;display:inline-flex;gap:8px;align-items:center;font-weight:800;background:linear-gradient(135deg,#6b3f1d,#3d220d);border-color:#a8743f;color:#ffe9c7}
-.tvov{position:fixed;inset:0;z-index:90;background:radial-gradient(ellipse at 50% 40%,#2a1b10 0%,#0a0604 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3vh 2vw;animation:tvfade .35s ease}
+.songrow{display:flex;gap:14px;align-items:stretch;justify-content:center;max-width:100%}
+.songrow>.card{flex:0 1 auto;min-width:0;margin:0}
+.tvicon{flex:0 0 auto;width:clamp(130px,19vh,190px);border:0;padding:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;animation:tvpulse 2.2s ease-in-out infinite}
+.tvicon .ti-box{position:relative;width:100%;aspect-ratio:5/4;border-radius:16px;padding:9%;background:repeating-linear-gradient(92deg,#7a4a22 0 6px,#6a3d1a 6px 9px,#84532a 9px 15px);box-shadow:0 0 0 3px #ffd36b,0 0 22px rgba(255,200,90,.75),inset 0 2px 0 rgba(255,255,255,.3)}
+.tvicon .ti-scr{width:100%;height:100%;border-radius:18% / 22%;background:radial-gradient(ellipse at 35% 30%,#9ee7ff,#1b6f9a 55%,#0b2d40);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 14px rgba(0,0,0,.7)}
+.tvicon .ti-scr b{width:0;height:0;border-style:solid;border-width:20px 0 20px 32px;border-color:transparent transparent transparent #fff;filter:drop-shadow(0 0 6px #fff);margin-left:6px}
+.tvicon .ti-ant{position:absolute;left:50%;top:-16px;width:0;height:0}.tvicon .ti-ant i{position:absolute;bottom:0;width:3px;height:20px;background:#ddd;transform-origin:bottom}.tvicon .ti-ant i:first-child{transform:rotate(-30deg)}.tvicon .ti-ant i:last-child{transform:rotate(30deg)}
+.tvicon .ti-l{font-weight:900;font-size:clamp(14px,2.1vh,19px);color:#3b2208;background:linear-gradient(#ffe39a,#ffc23d);padding:6px 14px;border-radius:999px;box-shadow:0 0 14px rgba(255,200,90,.6);white-space:nowrap}
+.tvicon:active{transform:scale(.95)}
+@keyframes tvpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@media (max-width:640px){.songrow{flex-direction:column;align-items:center}.tvicon{width:120px}}
+.tvov{position:fixed;inset:0;z-index:90;background:radial-gradient(ellipse at 50% 40%,#2a1b10 0%,#0a0604 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2vh;padding:1.5vh 1vw;animation:tvfade .35s ease;overflow:hidden}
 @keyframes tvfade{from{opacity:0}to{opacity:1}}
-.tvov .wall{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,230,180,.025) 0 40px,rgba(0,0,0,.05) 40px 80px);pointer-events:none}
-.tvset{position:relative;width:min(92vw,100vh);margin-top:11vh}
+.tvset{position:relative;width:min(98vw,calc((100vh - 14vh) * 1.9));margin-top:6vh}
 .tv-ant{position:absolute;left:50%;top:0;width:0;height:0}
-.tv-ant i{position:absolute;bottom:0;width:3px;height:10vh;background:linear-gradient(#ddd,#777);border-radius:2px;transform-origin:bottom center}
+.tv-ant i{position:absolute;bottom:0;width:3px;height:7vh;background:linear-gradient(#ddd,#777);border-radius:2px;transform-origin:bottom center}
 .tv-ant i:nth-child(1){transform:rotate(-32deg)}.tv-ant i:nth-child(2){transform:rotate(28deg)}
 .tv-ant i::after{content:"";position:absolute;top:-6px;left:-4px;width:11px;height:11px;border-radius:50%;background:#ccc}
-.tv-ant b{position:absolute;left:-28px;top:-16px;width:56px;height:20px;border-radius:28px 28px 6px 6px;background:linear-gradient(#3a3a3a,#111)}
-.tvbox{position:relative;display:flex;gap:2.2%;padding:3.2% 3%;border-radius:28px;
+.tv-ant b{position:absolute;left:-28px;top:-14px;width:56px;height:18px;border-radius:28px 28px 6px 6px;background:linear-gradient(#3a3a3a,#111)}
+.tvbox{position:relative;display:flex;gap:1.4%;padding:1.6%;border-radius:22px;
  background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(0,0,0,.25)),repeating-linear-gradient(92deg,#7a4a22 0 7px,#6a3d1a 7px 11px,#84532a 11px 19px,#5e3515 19px 23px);
  box-shadow:0 30px 60px rgba(0,0,0,.7),inset 0 2px 0 rgba(255,255,255,.25),inset 0 -6px 12px rgba(0,0,0,.45)}
-.tvscreenwrap{flex:1 1 auto;background:linear-gradient(145deg,#2b2b2b,#0d0d0d);border-radius:22px;padding:3.2%;box-shadow:inset 0 0 0 3px #444,inset 0 6px 14px rgba(0,0,0,.8)}
-.tvscreen{position:relative;aspect-ratio:4/3;border-radius:14% / 18%;overflow:hidden;background:#000;box-shadow:inset 0 0 40px rgba(0,0,0,.9)}
+.tvscreenwrap{flex:1 1 auto;min-width:0;background:linear-gradient(145deg,#2b2b2b,#0d0d0d);border-radius:18px;padding:1.4%;box-shadow:inset 0 0 0 3px #444,inset 0 6px 14px rgba(0,0,0,.8)}
+.tvscreen{position:relative;aspect-ratio:16/9;border-radius:7% / 11%;overflow:hidden;background:#000;box-shadow:inset 0 0 40px rgba(0,0,0,.9)}
 .tvscreen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;animation:crton .7s cubic-bezier(.2,.8,.2,1)}
-.tvscreen::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+.tvscreen::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
 .tvscreen::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;
- background:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.13),transparent 45%),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%)}
+ background:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.10),transparent 45%),radial-gradient(ellipse at center,transparent 62%,rgba(0,0,0,.5) 100%)}
 .tvscreen.off iframe{animation:crtoff .45s ease-in forwards}
+.tvscreen.paused::before{background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 1px,transparent 1px 3px)}
 @keyframes crton{0%{transform:scale(1,.004);filter:brightness(6)}45%{transform:scale(1,.004);filter:brightness(6)}100%{transform:scale(1,1);filter:brightness(1)}}
 @keyframes crtoff{0%{transform:scale(1,1)}60%{transform:scale(1,.004);filter:brightness(5)}100%{transform:scale(0,0);filter:brightness(8)}}
-.tvside{flex:0 0 17%;display:flex;flex-direction:column;align-items:center;gap:6%;padding:2% 0;border-radius:14px;background:linear-gradient(180deg,#d9c7a3,#b49c72);box-shadow:inset 0 2px 4px rgba(0,0,0,.4)}
-.tvbrand{font:900 clamp(10px,1.6vh,15px)/1 Georgia,serif;letter-spacing:.18em;color:#3b2a14;margin-top:6%}
-.tvknob{width:58%;aspect-ratio:1;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#7a7a7a,#1c1c1c 70%);box-shadow:0 4px 8px rgba(0,0,0,.6),inset 0 0 0 4px #2c2c2c;position:relative}
-.tvknob::after{content:"";position:absolute;left:50%;top:10%;width:8%;height:35%;background:#ddd;border-radius:3px;transform:translateX(-50%) rotate(var(--r,20deg));transform-origin:50% 115%}
-.tvlab{font:700 clamp(9px,1.3vh,12px)/1 system-ui;color:#4a3519;text-transform:uppercase;letter-spacing:.1em;margin-top:-4%}
-.tvgrill{flex:1;width:72%;border-radius:8px;background:radial-gradient(circle,#3a2a15 30%,transparent 34%) 0 0/9px 9px,#c9b38a;box-shadow:inset 0 1px 3px rgba(0,0,0,.5)}
-.tvled{width:9px;height:9px;border-radius:50%;background:#ff3b2f;box-shadow:0 0 8px #ff3b2f}
-.tvlegs{display:flex;justify-content:space-between;padding:0 12%}.tvlegs i{width:5%;height:4vh;background:linear-gradient(90deg,#3a210c,#5a3517);transform:skewX(-8deg)}.tvlegs i:last-child{transform:skewX(8deg)}
-.tvcap{margin-top:1.6vh;display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center;color:#ffe9c7;font-weight:800;font-size:clamp(14px,2.4vh,20px);text-align:center}
+.tvside{flex:0 0 clamp(78px,9%,120px);display:flex;flex-direction:column;align-items:center;justify-content:space-around;padding:2% 0;border-radius:12px;background:linear-gradient(180deg,#d9c7a3,#b49c72);box-shadow:inset 0 2px 4px rgba(0,0,0,.4)}
+.tvbrand{font:900 clamp(9px,1.5vh,14px)/1 Georgia,serif;letter-spacing:.16em;color:#3b2a14}
+.tvctl{display:flex;flex-direction:column;align-items:center;gap:5px;border:0;background:none;padding:0;cursor:pointer;font:inherit}
+.tvknob{display:block;width:clamp(44px,7vh,70px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7a7a7a,#1c1c1c 70%);box-shadow:0 4px 8px rgba(0,0,0,.6),inset 0 0 0 4px #2c2c2c;position:relative;transition:transform .25s}
+.tvknob::after{content:"";position:absolute;left:50%;top:10%;width:8%;height:35%;background:#ffd36b;border-radius:3px;transform:translateX(-50%) rotate(var(--r,0deg));transform-origin:50% 115%;transition:transform .25s}
+.tvctl:active .tvknob{transform:scale(.92)}
+.tvlab{font:800 clamp(9px,1.4vh,12px)/1.1 system-ui;color:#4a3519;text-transform:uppercase;letter-spacing:.06em;text-align:center}
+.tvlab small{display:block;font-weight:700;color:#7a5a2c;letter-spacing:0;text-transform:none;font-size:clamp(9px,1.3vh,12px)}
+.tvled{width:9px;height:9px;border-radius:50%;background:#ff3b2f;box-shadow:0 0 8px #ff3b2f;animation:tvblink 1.6s ease-in-out infinite}
+.tvscreen.paused~.tvled,.tvbox.paused .tvled{animation:none;opacity:.35}
+@keyframes tvblink{50%{opacity:.4}}
+.tvlegs{display:flex;justify-content:space-between;padding:0 12%}.tvlegs i{width:4%;height:2.4vh;background:linear-gradient(90deg,#3a210c,#5a3517);transform:skewX(-8deg)}.tvlegs i:last-child{transform:skewX(8deg)}
+.tvcap{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center;color:#ffe9c7;font-weight:800;font-size:clamp(14px,2.2vh,20px);text-align:center}
 .tvcap small{color:#c9a77a;font-weight:600}
-.tvoff{background:#2a1b10;border:2px solid #a8743f;color:#ffe9c7;border-radius:999px;padding:10px 22px;font-weight:900;cursor:pointer}
-@media (orientation:portrait){.tvside{display:none}}
+.tvoff{background:#2a1b10;border:2px solid #a8743f;color:#ffe9c7;border-radius:999px;padding:9px 20px;font-weight:900;cursor:pointer}
+@media (orientation:portrait){.tvset{width:96vw;margin-top:8vh}.tvbox{flex-direction:column}.tvside{flex-direction:row;padding:2% 3%}.tvside .tvbrand{display:none}}
 </style>
 </head>
 <body>
@@ -807,17 +821,17 @@ function renderHost(){
     return `${chip}${H.card.sp?'<div id="spslot" class="spwrap"></div>':''}
     <div class="big-t" id="tm">${H.left}</div><div class="bar"><i id="tbar" style="width:${H.left/25*100}%"></i></div>
     <div class="adots">${ps.map(p=>`<i class="${H.answers[p.name]!=null&&H.answers[p.name]!==''?'on':''}"></i>`).join('')}</div>${H.paper?`<div class="chk-note">✏️ Schrijf je antwoord op bij ronde ${rn}</div>`:''}`}
-   case 'reveal':if(H.paper){const L=H.log[H.log.length-1]||{};return `${chip}<div class="card paperans"><div class="pa-l">Antwoord</div><div class="pa-a">${esc(String(L.ans).split(/ (?=\()/)[0])}</div>${String(L.ans).includes(' (')?`<div class="pa-r">${esc(String(L.ans).split(/ (?=\()/)[1]||'')}</div>`:''}<div class="pa-s">${esc(L.song)} · <b>${esc(L.year)}</b>${L.chk?' <span class="warn">⚠</span>':''}</div></div>
-    <div class="chk-note">✏️ Goed? Kruis een vakje van deze kleur aan en schrijf <b>${L.n}</b> in het vakje.</div>
-    ${clipBtn()}<button class="spinbtn ok" data-act="confirm">▶ VOLGENDE RONDE</button>`}
+   case 'reveal':if(H.paper){const L=H.log[H.log.length-1]||{};return `${chip}<div class="songrow"><div class="card paperans"><div class="pa-l">Antwoord</div><div class="pa-a">${esc(String(L.ans).split(/ (?=\()/)[0])}</div>${String(L.ans).includes(' (')?`<div class="pa-r">${esc(String(L.ans).split(/ (?=\()/)[1]||'')}</div>`:''}<div class="pa-s">${esc(L.song)} · <b>${esc(L.year)}</b>${L.chk?' <span class="warn">⚠</span>':''}</div></div>
+    ${tvIcon()}</div><div class="chk-note">✏️ Goed? Kruis een vakje van deze kleur aan en schrijf <b>${L.n}</b> in het vakje.</div>
+    <button class="spinbtn ok" data-act="confirm">▶ VOLGENDE RONDE</button>`}
     return `${chip}
-    <div class="card"><div style="font-size:clamp(18px,3.4vh,28px);font-weight:900">${esc(H.card.t)}</div>
+    <div class="songrow"><div class="card"><div style="font-size:clamp(18px,3.4vh,28px);font-weight:900">${esc(H.card.t)}</div>
      <div style="font-size:clamp(14px,2.4vh,19px)">${esc(H.card.a)}</div>
      <div style="font-size:clamp(24px,5vh,40px);font-weight:900;line-height:1.1">${esc(H.card.y)}${H.card.chk?' <span class="warn">⚠</span>':''}</div></div>
-    <div class="chk-note">✋ Controleer de antwoorden · tik een naam om ✓/✗ te wijzigen</div>
+    ${tvIcon()}</div><div class="chk-note">✋ Controleer de antwoorden · tik een naam om ✓/✗ te wijzigen</div>
     <div class="vchips">${ps.map(p=>{const v=H.verdicts[p.name]||{};const a=H.answers[p.name];
       return `<button class="btn ${v.ok?'ok':'bad'}" data-act="flip" data-n="${esc(p.name)}"><span class="vn">${esc(p.name)}</span><span class="va">${a==null||a===''?'—':esc(a)}</span><span class="vm">${v.ok?'✓ goed':'✗ fout'}${v.exact?' ⭐ exact':''}</span></button>`}).join('')}</div>
-    ${clipBtn()}<button class="spinbtn ok" data-act="confirm">✔ UITSLAG BEVESTIGEN</button>`;
+    <button class="spinbtn ok" data-act="confirm">✔ UITSLAG BEVESTIGEN</button>`;
   }})();
  const small=!['lobby','spin','spinning'].includes(H.phase);
  const center=H.err||(H.phase==='lobby'&&!H.ready)?top:`${wheelHtml(small)}<div class="stage">${top}${stage}</div>`;
@@ -1183,16 +1197,32 @@ const QDUR=30;
 const qShuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- 📺 videoclip in de beeldbuis-tv ---------- */
-const clipBtn=()=>H&&H.card&&H.card.yt?`<div><button class="btn tvbtn" data-act="clip">📺 Bekijk de videoclip</button></div>`:'';
-A.clip=()=>{if(!H||!H.card||!H.card.yt)return;spPause();document.querySelector('.tvov')?.remove();const c=H.card;
+const tvIcon=()=>H&&H.card&&H.card.yt?`<button class="tvicon" data-act="clip" aria-label="Bekijk de videoclip"><div class="ti-box"><div class="ti-ant"><i></i><i></i></div><div class="ti-scr"><b></b></div></div><span class="ti-l">📺 Bekijk de clip</span></button>`:'';
+const TV={vol:100,paused:false};
+const VOLS=[100,60,30,0];
+function tvCmd(func,args){const f=document.querySelector('.tvscreen iframe');try{f&&f.contentWindow.postMessage(JSON.stringify({event:'command',func,args:args||[]}),'*')}catch{}}
+function tvSync(){const d=document.querySelector('.tvov');if(!d)return;
+ const v=d.querySelector('[data-k=vol]');if(v){v.querySelector('.tvknob').style.setProperty('--r',(-120+TV.vol*2.4)+'deg');v.querySelector('small').textContent=TV.vol?TV.vol+'%':'stil'}
+ const p=d.querySelector('[data-k=pause]');if(p){p.querySelector('.tvknob').style.setProperty('--r',TV.paused?'90deg':'0deg');p.querySelector('small').textContent=TV.paused?'gepauzeerd':'speelt'}
+ d.querySelector('.tvscreen')?.classList.toggle('paused',TV.paused);d.querySelector('.tvbox')?.classList.toggle('paused',TV.paused)}
+A.clip=()=>{if(!H||!H.card||!H.card.yt)return;spPause();document.querySelector('.tvov')?.remove();const c=H.card;TV.vol=100;TV.paused=false;
  const d=document.createElement('div');d.className='tvov';
- d.innerHTML=`<div class="wall"></div><div class="tvset"><div class="tv-ant"><i></i><i></i><b></b></div>
-  <div class="tvbox"><div class="tvscreenwrap"><div class="tvscreen"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(c.yt)}?autoplay=1&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="Videoclip"></iframe></div></div>
-  <div class="tvside"><div class="tvbrand">HITSTER</div><button class="tvknob" style="--r:${-40+Math.random()*80|0}deg" data-act="clipoff" aria-label="Zet de tv uit"></button><div class="tvlab">aan / uit</div>
-   <div class="tvknob" style="--r:${-60+Math.random()*120|0}deg"></div><div class="tvlab">kanaal</div><div class="tvgrill"></div><div class="tvled"></div></div></div>
+ const src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(c.yt)}?autoplay=1&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+ d.innerHTML=`<div class="tvset"><div class="tv-ant"><i></i><i></i><b></b></div>
+  <div class="tvbox"><div class="tvscreenwrap"><div class="tvscreen"><iframe src="${src}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="Videoclip"></iframe></div></div>
+  <div class="tvside"><div class="tvbrand">HITSTER</div>
+   <button class="tvctl" data-act="clipoff"><span class="tvknob" style="--r:-40deg"></span><span class="tvlab">Aan / uit<small>tv uit</small></span></button>
+   <button class="tvctl" data-act="clipvol" data-k="vol"><span class="tvknob"></span><span class="tvlab">Volume<small>100%</small></span></button>
+   <button class="tvctl" data-act="clippause" data-k="pause"><span class="tvknob"></span><span class="tvlab">Pauze<small>speelt</small></span></button>
+   <div class="tvled"></div></div></div>
   <div class="tvlegs"><i></i><i></i></div></div>
   <div class="tvcap"><span>${esc(cleanT(c.t))} <small>· ${esc(c.a)} · ${esc(c.y)}</small></span><button class="tvoff" data-act="clipoff">⏻ Tv uit</button></div>`;
- document.body.appendChild(d)};
+ document.body.appendChild(d);tvSync();
+ const f=d.querySelector('iframe');f.addEventListener('load',()=>{try{f.contentWindow.postMessage(JSON.stringify({event:'listening'}),'*')}catch{}})};
+A.clipvol=()=>{TV.vol=VOLS[(VOLS.indexOf(TV.vol)+1)%VOLS.length];if(TV.vol){tvCmd('unMute');tvCmd('setVolume',[TV.vol])}else tvCmd('mute');tvSync()};
+A.clippause=()=>{TV.paused=!TV.paused;tvCmd(TV.paused?'pauseVideo':'playVideo');tvSync()};
+window.addEventListener('message',e=>{if(!/youtube/.test(e.origin||''))return;let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data}catch{return}
+ const st=d&&d.info&&d.info.playerState;if(st===1||st===2){TV.paused=st===2;tvSync()}});
 A.clipoff=()=>{const d=document.querySelector('.tvov');if(!d)return;d.querySelector('.tvscreen')?.classList.add('off');setTimeout(()=>d.remove(),450)};
 function cleanT(t){return String(t||'').replace(/\s*[\(\[].*?[\)\]]/g,'').replace(/\s+-\s+.*$/,'').trim()||String(t||'')}
 function qSrc(){const p=pool(),r=allReal();return p.length>=12?p:(r.length>=12?r:[...p,...r,...DEMO])}
@@ -1313,11 +1343,11 @@ function renderQuizHost(){
    <div class="big-t" id="tm">${H.left}</div><div class="bar"><i id="tbar" style="width:${H.left/QDUR*100}%"></i></div>
    <div class="qrules">⚡ Tik zo snel mogelijk op je telefoon!</div>`;
  else if(H.phase==='reveal'||H.phase==='final')stage=`<div class="qround">Ronde ${H.qn} van ${H.qmax}</div>
-   <div class="card qsong"><div class="qs-t">${esc(cleanT(H.card.t))}</div><div class="qs-a">${esc(H.card.a)}</div><div class="qs-y">${esc(H.card.y)}${H.card.chk?' <span class="warn">⚠</span>':''}</div>
-   ${H.card.g?`<div class="qs-g">${H.card.g==='groep'?'👥 Groep':'🎤 Solo'}</div>`:''}</div>
+   <div class="songrow"><div class="card qsong"><div class="qs-t">${esc(cleanT(H.card.t))}</div><div class="qs-a">${esc(H.card.a)}</div><div class="qs-y">${esc(H.card.y)}${H.card.chk?' <span class="warn">⚠</span>':''}</div>
+   ${H.card.g?`<div class="qs-g">${H.card.g==='groep'?'👥 Groep':'🎤 Solo'}</div>`:''}</div>${tvIcon()}</div>
    ${H.rstat?`<div class="rstat">${H.rstat.map(r=>`<div class="rs"><div class="rs-l">${esc(r.label)}</div><div class="rs-v">${r.right}<small>/${Object.keys(H.players).length}</small></div><div class="rs-b"><i style="width:${Object.keys(H.players).length?r.right/Object.keys(H.players).length*100:0}%"></i></div></div>`).join('')}</div>
    ${H.rfast?`<div class="rfast">⚡ Snelste goede antwoord: <b>${esc(H.rfast.name)}</b> in ${sec(H.rfast.t)}</div>`:''}`:''}
-   ${clipBtn()}<button class="spinbtn ok" data-act="qnext">${H.qn>=H.qmax?'🏆 EINDSTAND':'▶ VOLGENDE NUMMER'}</button>`;
+   <button class="spinbtn ok" data-act="qnext">${H.qn>=H.qmax?'🏆 EINDSTAND':'▶ VOLGENDE NUMMER'}</button>`;
  const fin=H.phase==='final'?`<div class="overlay" style="z-index:65"><div class="card winc"><div class="logo" style="font-size:44px">EINDSTAND</div>
    <div class="podium">${[1,0,2].filter(i=>ps[i]).map(i=>`<div class="pd pd${i}"><div class="pd-n">${esc(ps[i].name)}</div><div class="pd-s">${ps[i].score||0}</div><div class="pd-b">${MD(i)}</div></div>`).join('')}</div>
    ${ps.length>3?`<ol class="stand" start="4">${ps.slice(3).map((p,i)=>`<li class="rest"><span class="md">${i+4}e</span><b>${esc(p.name)}</b><em>${p.score||0} punten</em></li>`).join('')}</ol>`:''}
@@ -1450,10 +1480,10 @@ function renderTLHost(){
  else if(H.phase==='reveal'||H.phase==='final'){const n=Object.keys(H.players).length,ok=Object.values(H.res||{}).filter(r=>r.ok).length;
   const fast=Object.entries(H.res||{}).filter(([,r])=>r.ok).sort((a,b)=>a[1].t-b[1].t)[0];
   stage=`<div class="qround">Ronde ${H.qn}</div>
-   <div class="card qsong"><div class="qs-y">${esc(H.card.y)}${H.card.chk?' <span class="warn">⚠</span>':''}</div><div class="qs-t">${esc(cleanT(H.card.t))}</div><div class="qs-a">${esc(H.card.a)}</div></div>
+   <div class="songrow"><div class="card qsong"><div class="qs-y">${esc(H.card.y)}${H.card.chk?' <span class="warn">⚠</span>':''}</div><div class="qs-t">${esc(cleanT(H.card.t))}</div><div class="qs-a">${esc(H.card.a)}</div></div>${tvIcon()}</div>
    <div class="rstat"><div class="rs"><div class="rs-l">Goed gelegd</div><div class="rs-v">${ok}<small>/${n}</small></div><div class="rs-b"><i style="width:${n?ok/n*100:0}%"></i></div></div></div>
    ${fast?`<div class="rfast">⚡ Snelste goede plek: <b>${esc(fast[0])}</b> in ${sec(fast[1].t)}</div>`:''}
-   ${clipBtn()}<button class="spinbtn ok" data-act="tlnext">${tlDone()?'🏆 EINDSTAND':'▶ VOLGENDE NUMMER'}</button>`}
+   <button class="spinbtn ok" data-act="tlnext">${tlDone()?'🏆 EINDSTAND':'▶ VOLGENDE NUMMER'}</button>`}
  const fin=H.phase==='final'?`<div class="overlay" style="z-index:65"><div class="card winc"><div class="logo" style="font-size:44px">EINDSTAND</div>
    <div class="podium">${[1,0,2].filter(i=>ps[i]).map(i=>`<div class="pd pd${i}"><div class="pd-n">${esc(ps[i].name)}</div><div class="pd-s">${(ps[i].tl||[]).length} kaarten</div><div class="pd-b">${MD(i)}</div></div>`).join('')}</div>
    ${ps.length>3?`<ol class="stand">${ps.slice(3).map((p,i)=>`<li class="rest"><span class="md">${i+4}e</span><b>${esc(p.name)}</b><em>${(p.tl||[]).length} kaarten</em></li>`).join('')}</ol>`:''}
