@@ -283,6 +283,46 @@ svg .sp{transform-box:fill-box;transform-origin:center;animation:spk 2.2s ease-i
 .logt td{padding:6px;border-top:1px solid var(--line);vertical-align:top}
 .logt .chip{padding:1px 10px;margin-right:4px}
 @media print{body *{visibility:hidden}#logsheet,#logsheet *{visibility:visible}#logsheet{position:absolute;left:0;top:0;width:100%;max-height:none!important;overflow:visible!important;background:#fff!important;color:#000!important;border:0!important}#logsheet .logt td,#logsheet .logt th{border-top:1px solid #999;color:#000!important}.noprint{display:none!important}}
+
+.modepick{display:flex;gap:10px;justify-content:center;margin:0 auto 12px;flex-wrap:wrap}
+.modepick button{appearance:none;font:inherit;font-weight:900;font-size:19px;padding:12px 22px;border-radius:16px;border:3px solid #0008;background:#1a1626;color:#fff;cursor:pointer}
+.modepick button.sel{background:linear-gradient(135deg,#ffe84a,#ffb02e);color:#2a1a00;border-color:#000}
+.rpick{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.rpick button{appearance:none;font:inherit;font-weight:900;font-size:20px;min-width:62px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--panel);color:#fff;cursor:pointer}
+.rpick button.sel{outline:3px solid #ffe84a;background:#3a2f10}
+.qboard{display:flex!important;gap:16px;padding:16px!important;align-items:stretch}
+.qboard .qstage{flex:1 1 auto;width:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0}
+.qscore{flex:0 0 min(34%,340px);background:#120e1ccc;border:2px solid #000;border-radius:18px;padding:12px 14px;overflow:auto}
+.qscore h3{margin:0 0 6px;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.qscore ol{list-style:none;margin:0;padding:0}
+.qscore li{display:flex;align-items:center;gap:8px;padding:8px 4px;border-top:1px solid #ffffff14;font-size:clamp(16px,2.4vh,22px)}
+.qscore li b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qscore li.lead{background:#ffe84a22;border-radius:10px}
+.qr1{width:34px;text-align:center}
+.qsc{font-weight:900;min-width:52px;text-align:right}
+.qdelta{font-weight:900;color:#4cff7a}.qdelta.neg{color:#ff4d6d}
+.qdots{display:flex;gap:3px}.qdots i{width:10px;height:10px;border-radius:50%;background:#ffffff22}.qdots i.on{background:#4cff7a}
+.qround{font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#ffe84a;margin-bottom:8px}
+.qrules{margin:10px auto;max-width:460px;color:#fff;font-size:15px;line-height:1.45;background:#0006;border-radius:12px;padding:8px 12px}
+.qsong{text-align:center;padding:16px 22px}
+.qsong .qs-t{font-size:clamp(24px,5vh,44px);font-weight:900;line-height:1.1}
+.qsong .qs-a{font-size:clamp(18px,3.2vh,28px);margin-top:4px}
+.qsong .qs-y{font-size:clamp(34px,7vh,64px);font-weight:900;color:#ffe84a;line-height:1.1}
+.qsong .qs-g{font-size:18px;font-weight:800;margin-top:2px}
+@media(max-width:700px){.qboard{flex-direction:column}.qscore{flex:none}}
+.qplay{display:flex;flex-direction:column;gap:8px;padding-bottom:20px}
+.qpbar{height:10px;border-radius:6px;background:#0008;overflow:hidden}.qpbar i{display:block;height:100%;background:linear-gradient(90deg,#4cff7a,#ffe84a,#ff4d6d)}
+.qblk{background:#14101fee;border:2px solid #000;border-radius:14px;padding:8px}
+.qlab{font-weight:900;font-size:15px;margin:0 2px 6px;display:flex;justify-content:space-between}
+.qopts{display:grid;gap:6px;grid-template-columns:1fr 1fr}
+.qopts.n4:first-child{}
+.qopt{appearance:none;font:inherit;font-weight:800;font-size:15px;line-height:1.15;min-height:48px;padding:6px 8px;border-radius:12px;border:2px solid #ffffff30;background:#2a2340;color:#fff;cursor:pointer;word-break:break-word}
+.qopt.pick{background:linear-gradient(135deg,#ffe84a,#ffb02e);color:#2a1a00;border-color:#000}
+.qopt.dim{opacity:.4}
+.qopt.right{background:#16602f;border-color:#4cff7a;opacity:1}
+.qopt.wrong{background:#6d1426;border-color:#ff4d6d;opacity:1}
+.qpts{color:#4cff7a}.qpts.neg{color:#ff4d6d}.qpts.mut{color:var(--mut)}
+.qbig{font-size:52px;font-weight:900;color:#4cff7a;line-height:1}.qbig.neg{color:#ff4d6d}
 </style>
 </head>
 <body>
@@ -437,17 +477,22 @@ function renderSetup(){
   return `<button class="tile t-${k} ${on?'on':''}" data-act="tog" data-dim="${k}" data-val="${esc(v)}"><span class="ti">${k==='dec'?'':ic}</span><b>${esc(l)}</b><small>${fac[k][v]} nummers</small></button>`}).join('');
  const board=b=>`<button class="boardpick ${side===b?'sel':''}" data-act="pickside" data-side="${b}"><div class="mw">${wheelSvg(SIDES[b].cats)}</div>
    <b>Kant ${b}</b><small>${b==='A'?'Beginners · makkelijker':'Experts · titel &amp; artiest raden'}</small></button>`;
+ const gm=localStorage.hb_mode||'bingo',qn=+(localStorage.hb_qn||10);
  app.innerHTML=`<div class="sbar"><button class="btn sm" data-act="home2">← Terug</button><div class="plaque tiny"><span class="logo">HITSTER BINGO</span></div><span style="width:72px"></span></div>
+ <div class="modepick"><button class="${gm==='bingo'?'sel':''}" data-act="pickmode" data-m="bingo">🎡 Bingo</button><button class="${gm==='quiz'?'sel':''}" data-act="pickmode" data-m="quiz">⚡ Snelle feiten</button></div>
  <div class="scols">
-  <section class="box"><h3><i>1</i> Kies je bord</h3><div class="boards">${board('A')}${board('B')}</div>
-   <p class="mut small">Welke kant ligt bovenop bij jullie bord?</p></section>
+  ${gm==='quiz'?`<section class="box"><h3><i>1</i> Hoeveel rondes?</h3><div class="rpick">${[5,10,15,20,30].map(n=>`<button class="${n===qn?'sel':''}" data-act="pickqn" data-n="${n}">${n}</button>`).join('')}</div>
+   <p class="small">Elke ronde beantwoordt iedereen op de telefoon <b>4 vragen</b> over het nummer: jaar, artiest, titel en groep of solo. Elke vraag heeft meerkeuze-opties.</p>
+   <p class="small">Goed: <b>100 punten</b> + tot <b>50 bonus</b> voor snelheid. Fout: <b>−25</b>. Niets gekozen: 0. Je hebt 30 seconden.</p></section>`
+  :`<section class="box"><h3><i>1</i> Kies je bord</h3><div class="boards">${board('A')}${board('B')}</div>
+   <p class="mut small">Welke kant ligt bovenop bij jullie bord?</p></section>`}
   <section class="box"><h3><i>2</i> Welke muziek speelt mee?</h3>
    <div class="tabs">${tabs.map(t=>`<button class="tab ${t[0]===k?'on':''}" data-act="tab" data-tab="${t[0]}">${t[2]} ${t[1]}${offOf(t[0]).size?` <em>${offOf(t[0]).size} uit</em>`:''}</button>`).join('')}</div>
    <div class="tiles">${tiles}</div>
    <div class="trow"><button class="btn sm" data-act="allon">Alles aan</button><button class="btn sm" data-act="alloff">Alles uit</button>
     <span class="count"><b>${cur}</b> van ${tot} nummers</span></div></section>
  </div>
- <div class="startrow"><label class="papertog"><input type="checkbox" id="paper" data-act="papersave" ${localStorage.hb_paper==='1'?'checked':''}> 📄 Papieren spel: leerlingen spelen op een A4-kaart, zonder telefoon</label><button class="btn big pri startbtn" data-act="newgame" data-side="${side}" ${cur?'':'disabled'}>▶ Start het spel</button>${cur?'':'<div class="err">Kies minstens één soort muziek.</div>'}</div>`;
+ <div class="startrow">${gm==='quiz'?'':`<label class="papertog"><input type="checkbox" id="paper" data-act="papersave" ${localStorage.hb_paper==='1'?'checked':''}> 📄 Papieren spel: leerlingen spelen op een A4-kaart, zonder telefoon</label>`}<button class="btn big pri startbtn" data-act="newgame" data-side="${side}" ${cur?'':'disabled'}>▶ Start het spel</button>${cur?'':'<div class="err">Kies minstens één soort muziek.</div>'}</div>`;
 }
 A.setup=()=>renderSetup();
 A.resume=()=>{try{const l=JSON.parse(localStorage.hb_last);document.body.classList.remove('wood');joinGame(l.code,l.name)}catch{renderHome()}};
@@ -471,8 +516,11 @@ A.joinscreen=()=>renderJoin();
 let wakeLock=null;
 async function keepAwake(){try{if('wakeLock' in navigator&&!wakeLock){wakeLock=await navigator.wakeLock.request('screen');wakeLock.addEventListener('release',()=>{wakeLock=null})}}catch{}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&(MODE==='host'||MODE==='player'))keepAwake()});
+A.pickmode=d=>{localStorage.hb_mode=d.m;renderSetup()};
+A.pickqn=d=>{localStorage.hb_qn=d.n;renderSetup()};
 A.papersave=()=>{localStorage.hb_paper=$('#paper').checked?'1':'0'};
-A.newgame=d=>{const pp=$('#paper');const paper=pp?pp.checked:false;localStorage.hb_paper=paper?'1':'0';document.body.classList.remove('wood');keepAwake();newGame(d.side,paper)};
+A.newgame=d=>{if((localStorage.hb_mode||'bingo')==='quiz'){document.body.classList.remove('wood');keepAwake();newQuiz(+(localStorage.hb_qn||10));return}
+ const pp=$('#paper');const paper=pp?pp.checked:false;localStorage.hb_paper=paper?'1':'0';document.body.classList.remove('wood');keepAwake();newGame(d.side,paper)};
 A.cards=()=>renderCards();
 A.join=()=>{const c=$('#jcode').value.trim(),n=$('#jname').value.trim();
  if(!/^\d{4}$/.test(c)||!n){alert('Vul de 4-cijferige code en je naam in.');return}document.body.classList.remove('wood');joinGame(c,n)};
@@ -508,10 +556,12 @@ function hostMsg(c,d){
   let p=H.players[n];
   if(!p)p=H.players[n]={name:n,grid:makeGrid(),marks:Array(25).fill(false),pending:[]};
   p.conn=c;c._name=n;
+  if(H.quiz){send(p,qWelcome(p));if(MODE==='host')renderHost();return}
   send(p,{t:'welcome',name:n,grid:p.grid,marks:p.marks,pending:p.pending,side:SIDES[H.side].name,
    phase:H.phase,cat:H.phase==='listen'?roundInfo():null,left:H.left});
   if(MODE==='host')renderHost();return}
  const p=H.players[c._name];if(!p)return;
+ if(H.quiz){qMsg(p,d);return}
  if(d.t==='answer'&&H.phase==='listen'){H.answers[p.name]=d.v;updateAnswered()}
  if(d.t==='mark'){
   const i=d.i,col=p.grid[i],k=p.pending.indexOf(col);
@@ -552,6 +602,7 @@ function drawCard(){
 }
 A.listen=()=>{
  if(H.phase!=='card')return;
+ if(H.quiz){qListen();return}
  H.phase='listen';H.answers={};H.verdicts={};H.endAt=Date.now()+25000;H.left=25;
  bcast({t:'round',cat:roundInfo(),dur:25});renderHost();
  H.timer=setInterval(()=>{
@@ -629,6 +680,7 @@ function wheelHtml(small){
 
 function renderHost(){
  if(MODE!=='host'||!H)return;
+ if(H.quiz){renderQuizHost();return}
  app.className='host';
  const ps=Object.values(H.players);
  const joinUrl=location.href.split('#')[0].split('?')[0]+'#j='+H.code;
@@ -772,6 +824,7 @@ function connectHost(){
  c.on('close',()=>{if(MODE!=='player'||c._dead)return;P.phase='error';P.msg='Verbinding weg. Opnieuw proberen…';renderPlayer();setTimeout(()=>{if(MODE==='player')connectHost()},2500)});
 }
 function playerMsg(d){
+ if(/^q/.test(d.t||'')&&quizPlayerMsg(d))return;
  switch(d.t){
   case 'welcome':Object.assign(P,{grid:d.grid,marks:d.marks,pending:d.pending,side:d.side,phase:d.phase==='listen'?'round':'wait',cat:d.cat||null});
    if(d.phase==='listen'){P.end=Date.now()+d.left*1000;P.answer=''}renderPlayer();break;
@@ -801,6 +854,7 @@ A.dismissWin=()=>{P.winner=null;renderPlayer()};
 let ptimer=null;
 function renderPlayer(){
  if(MODE!=='player'||!P)return;
+ if(P.quiz){renderQuizPlayer();return}
  app.className='play';
  document.body.classList.add('wood');
  app.innerHTML=`<div class="topbar"><div class="who"><span class="tag">${esc(P.side||'verbinden…')}</span></div><button class="btn sm" data-act="leave">Verlaat spel</button></div>
@@ -1023,6 +1077,148 @@ A.plog=()=>{let d=null;try{d=JSON.parse(localStorage.hb_plog)}catch{}
  app.innerHTML=`<div class="hero"><div class="plaque"><div class="logo" style="font-size:clamp(26px,5vw,46px)">PAPIEREN SPEL</div></div>
   <div class="box joinbox" id="logsheet" style="text-align:left;max-width:760px"><p class="mut">${new Date(d.t).toLocaleString('nl-NL')} · kant ${esc(d.side)}</p>${logBody(d)}
   <p class="center noprint"><button class="btn" data-act="printlog">🖨 Afdrukken</button> <button class="btn pri" data-act="home2">← Terug</button></p></div></div>`};
+
+/* ================== Snelle feiten (quiz) ================== */
+const QDUR=30;
+const qShuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function cleanT(t){return String(t||'').replace(/\s*[\(\[].*?[\)\]]/g,'').replace(/\s+-\s+.*$/,'').trim()||String(t||'')}
+function qSrc(){const p=pool(),r=allReal();return p.length>=12?p:(r.length>=12?r:[...p,...r,...DEMO])}
+function qPick(c,src,val,n){
+ const dec=Math.floor(c.y/10)*10,have=[norm(val(c))],out=[];
+ const tiers=[x=>Math.floor(x.y/10)*10===dec&&x.gn&&x.gn===c.gn,x=>Math.floor(x.y/10)*10===dec,x=>Math.abs(x.y-c.y)<=15,()=>true];
+ for(const f of tiers){for(const x of qShuffle(src.filter(f))){if(out.length>=n)break;
+   const v=val(x);if(!v)continue;const k=norm(v);if(!k||have.some(h=>h===k||(k.length>3&&h.length>3&&(h.includes(k)||k.includes(h)))))continue;
+   have.push(k);out.push(v)}if(out.length>=n)break}
+ return out}
+function qBuild(c){
+ const src=qSrc().filter(x=>x!==c&&x.t&&x.a&&x.y),qs=[];
+ const now=new Date().getFullYear(),ys=[c.y];
+ for(const o of qShuffle([-8,-6,-5,-4,-3,-2,2,3,4,5,6,8])){const y=c.y+o;if(y<=now&&!ys.includes(y))ys.push(y);if(ys.length===4)break}
+ ys.sort((a,b)=>a-b);qs.push({k:'y',label:'📅 Jaar',opts:ys.map(String),ans:ys.indexOf(c.y)});
+ const mk=(k,label,right,others)=>{const o=qShuffle([right,...others]);qs.push({k,label,opts:o,ans:o.indexOf(right)})};
+ mk('a','🎤 Artiest',c.a,qPick(c,src,x=>x.a,3));
+ mk('t','🎵 Titel',cleanT(c.t),qPick(c,src,x=>cleanT(x.t),3));
+ if(c.g==='groep'||c.g==='solo')qs.push({k:'g',label:'👥 Groep of solo',opts:['Groep','Solo'],ans:c.g==='groep'?0:1});
+ return qs}
+const qPublic=qs=>qs.map(q=>({k:q.k,label:q.label,opts:q.opts}));
+function newQuiz(n){
+ if(hostPeer)try{hostPeer.destroy()}catch{}
+ H={quiz:true,qmax:n,qn:0,side:'A',players:{},phase:'lobby',card:null,used:new Set(),qs:[],ans:{},answers:{},verdicts:{},ranks:[],code:null,
+    left:QDUR,err:null,timer:null,reqs:[],rotShown:0,rot:0};
+ MODE='host';startHostPeer();renderHost()}
+const qStand=()=>Object.values(H.players).sort((a,b)=>(b.score||0)-(a.score||0));
+function qWelcome(p){
+ const st=qStand(),rank=st.indexOf(p)+1;
+ const m={t:'qwelcome',name:p.name,score:p.score||0,rank,of:st.length,n:H.qn,max:H.qmax,phase:H.phase};
+ if(H.phase==='listen'){m.qs=qPublic(H.qs);m.left=Math.max(0,(H.endAt-Date.now())/1000);m.picks=Object.fromEntries(Object.entries(H.ans[p.name]||{}).map(([k,v])=>[k,v.i]))}
+ return m}
+A.qnext=()=>{
+ if(!H||!H.quiz||!['lobby','reveal'].includes(H.phase))return;
+ if(!Object.keys(H.players).length){alert('Er zijn nog geen spelers verbonden.');return}
+ if(H.qn>=H.qmax){qFinal();return}
+ const src=pool().filter(c=>c.t&&c.a&&c.y);if(!src.length){alert('Geen nummers beschikbaar. Kies meer muziek bij het starten.');return}
+ let free=src.filter(c=>!H.used.has(c.id||c.url));if(!free.length){H.used.clear();free=src}
+ H.card=free[Math.floor(Math.random()*free.length)];H.used.add(H.card.id||H.card.url);
+ H.qn++;H.qs=qBuild(H.card);H.ans={};H.phase='card';H.musicHelp=false;H.musicTried=false;
+ bcast({t:'qwait',msg:'🎧 Ronde '+H.qn+' van '+H.qmax+': luister goed…',n:H.qn,max:H.qmax});
+ loadSp();renderHost()};
+function qListen(){
+ H.phase='listen';H.ans={};H.qStart=Date.now();H.endAt=H.qStart+QDUR*1000;H.left=QDUR;
+ bcast({t:'qround',n:H.qn,max:H.qmax,qs:qPublic(H.qs),dur:QDUR});renderHost();
+ clearInterval(H.timer);H.timer=setInterval(()=>{
+  H.left=Math.max(0,Math.ceil((H.endAt-Date.now())/1000));
+  const t=$('#tm');if(t)t.textContent=H.left;const b=$('#tbar');if(b)b.style.width=(H.left/QDUR*100)+'%';
+  if(Date.now()>=H.endAt)qClose()},250)}
+function qMsg(p,d){
+ if(d.t!=='qa'||H.phase!=='listen')return;
+ const q=H.qs.find(x=>x.k===d.k);if(!q)return;
+ const a=H.ans[p.name]=H.ans[p.name]||{};if(a[d.k])return;
+ a[d.k]={i:+d.i,t:Date.now()-H.qStart};
+ const ps=Object.values(H.players).filter(x=>x.conn);
+ if(ps.length&&ps.every(x=>H.ans[x.name]&&Object.keys(H.ans[x.name]).length>=H.qs.length)){setTimeout(()=>{if(H&&H.phase==='listen')qClose()},700)}
+ if(MODE==='host')renderHost()}
+function qClose(){
+ if(H.phase!=='listen')return;clearInterval(H.timer);spPause();H.phase='reveal';
+ for(const p of Object.values(H.players)){
+  const a=H.ans[p.name]||{},det={};let rp=0;
+  for(const q of H.qs){const x=a[q.k];let pts=0;
+   if(x)pts=x.i===q.ans?100+Math.round(50*Math.max(0,1-x.t/(QDUR*1000))):-25;
+   det[q.k]={pick:x?x.i:null,pts};rp+=pts}
+  p.score=(p.score||0)+rp;p.last=rp;p.det=det}
+ const st=qStand();
+ for(const p of Object.values(H.players))send(p,{t:'qres',qs:H.qs,det:p.det,round:p.last,score:p.score,rank:st.indexOf(p)+1,of:st.length,n:H.qn,max:H.qmax,
+  song:cleanT(H.card.t)+' – '+H.card.a+' ('+H.card.y+')'});
+ renderHost()}
+function qFinal(){H.phase='final';const st=qStand();bcast({t:'qfinal',stand:st.map(p=>({name:p.name,score:p.score||0}))});renderHost()}
+A.qagain=()=>{if(!H)return;for(const p of Object.values(H.players)){p.score=0;p.last=0;p.det=null}
+ H.qn=0;H.phase='lobby';for(const p of Object.values(H.players))send(p,qWelcome(p));renderHost()};
+function renderQuizHost(){
+ app.className='host';
+ const ps=qStand(),joinUrl=location.href.split('#')[0].split('?')[0]+'#j='+H.code;
+ const MD=i=>['🥇','🥈','🥉'][i]||(i+1)+'e';
+ const qn=H.qs.length;
+ const rows=ps.map((p,i)=>{const a=H.ans[p.name]||{},n=Object.keys(a).length;
+  return `<li class="${H.phase==='reveal'&&i===0?'lead':''}"><span class="qr1">${MD(i)}</span><b>${esc(p.name)}</b>
+   ${H.phase==='listen'?`<span class="qdots">${H.qs.map(q=>`<i class="${a[q.k]?'on':''}"></i>`).join('')}</span>`:''}
+   ${H.phase==='reveal'?`<span class="qdelta ${p.last<0?'neg':''}">${p.last>0?'+':''}${p.last||0}</span>`:''}
+   <span class="qsc">${p.score||0}</span><span class="dot ${p.conn?'on':''}"></span></li>`}).join('');
+ let stage='';
+ if(H.err)stage=`<div class="card err">Verbindingsfout met de koppelserver (${esc(H.err)}). Controleer het internet.</div>`;
+ else if(H.phase==='lobby')stage=!H.ready?`<div class="card center mut">Verbinden…</div>`:`<div class="qrrow"><div class="qr">${qrSvg(joinUrl)}</div>
+   <div><div style="font-weight:800;font-size:18px">Spelers aanmelden</div><div class="code" style="text-align:left">${H.code}</div></div></div>
+   <div class="qrules">Elke ronde: 4 vragen over het nummer op je telefoon (jaar, artiest, titel, groep of solo).<br>Goed = <b>100</b> + tot <b>50</b> snelheidsbonus · fout = <b>−25</b> · niets = 0</div>
+   <button class="spinbtn ${ps.length?'':'wait'}" data-act="qnext">${ps.length?'⚡ START RONDE 1':'Wacht op spelers…'}</button>`;
+ else if(H.phase==='card'){
+  stage=`<div class="qround">Ronde ${H.qn} van ${H.qmax}</div>
+   ${H.card.sp?`<div id="spslot" class="spwrap"></div>${H.musicHelp?`<div class="helpmsg">👆 Tik zelf op de ▶ rechts in de speler. De tijd start vanzelf zodra je muziek hoort.</div>`:''}
+   <button class="spinbtn music" data-act="music">🎵 START DE MUZIEK</button>
+   <div style="margin-top:14px"><button class="linkbtn" data-act="listen">Muziek speelt al? Start de tijd</button></div>`
+   :`<a class="linkbtn" target="_blank" rel="noopener" href="https://open.spotify.com/search/${encodeURIComponent(H.card.t+' '+H.card.a)}">🔍 Zoek op Spotify</a><button class="spinbtn music" data-act="listen">▶ START DE TIJD</button>`}`}
+ else if(H.phase==='listen')stage=`<div class="qround">Ronde ${H.qn} van ${H.qmax}</div>${H.card.sp?'<div id="spslot" class="spwrap"></div>':''}
+   <div class="big-t" id="tm">${H.left}</div><div class="bar"><i id="tbar" style="width:${H.left/QDUR*100}%"></i></div>
+   <div class="qrules">⚡ Tik zo snel mogelijk op je telefoon!</div>`;
+ else if(H.phase==='reveal'||H.phase==='final')stage=`<div class="qround">Ronde ${H.qn} van ${H.qmax}</div>
+   <div class="card qsong"><div class="qs-t">${esc(cleanT(H.card.t))}</div><div class="qs-a">${esc(H.card.a)}</div><div class="qs-y">${esc(H.card.y)}${H.card.chk?' <span class="warn">⚠</span>':''}</div>
+   ${H.card.g?`<div class="qs-g">${H.card.g==='groep'?'👥 Groep':'🎤 Solo'}</div>`:''}</div>
+   <button class="spinbtn ok" data-act="qnext">${H.qn>=H.qmax?'🏆 EINDSTAND':'▶ VOLGENDE NUMMER'}</button>`;
+ const fin=H.phase==='final'?`<div class="overlay" style="z-index:65"><div class="card winc"><div class="logo" style="font-size:44px">EINDSTAND</div>
+   <ol class="stand">${ps.map((p,i)=>`<li class="${i>2?'rest':''}"><span class="md">${MD(i)}</span><b>${esc(p.name)}</b><em>${p.score||0} punten</em></li>`).join('')}</ol>
+   <div class="row"><button class="btn pri" data-act="qagain">Nog een keer</button><button class="btn" data-act="home">Stop</button></div></div></div>`:'';
+ app.innerHTML=`<div class="topbar"><div><b>⚡ Snelle feiten</b> <span class="tag">code ${esc(H.code)}</span></div>
+  <div class="row"><button class="btn sm" data-act="join">👥 Spelers</button><button class="btn sm" data-act="home">Stop</button></div></div>
+  <div class="board qboard"><div class="qstage stage">${stage}</div><div class="qscore"><h3>Stand</h3><ol>${rows||'<li class="mut">Nog geen spelers</li>'}</ol></div></div>
+  ${fin}${H.joinov?joinHtml(Object.values(H.players),joinUrl):''}`;
+ placeSp()}
+/* --- telefoon --- */
+function renderQuizPlayer(){
+ clearInterval(ptimer);app.className='play';document.body.classList.add('wood');
+ const MD=i=>['🥇','🥈','🥉'][i-1]||i+'e';
+ let body='';
+ if(P.phase==='connecting'||P.phase==='error')body=`<div class="card center ${P.phase==='error'?'err':'mut'}">${esc(P.msg||'Verbinden…')}${P.retry?'<p><button class="btn pri" data-act="retry">↻ Opnieuw proberen</button></p>':''}</div>`;
+ else if(P.phase==='round'){
+  body=`<div class="qpbar"><i id="qbar"></i></div>`+P.qs.map(q=>{const pick=P.picks[q.k];
+   return `<div class="qblk"><div class="qlab">${esc(q.label)}</div><div class="qopts n${q.opts.length}">${q.opts.map((o,i)=>`<button class="qopt ${pick===i?'pick':pick!=null?'dim':''}" ${pick!=null?'disabled':''} data-act="qa" data-k="${q.k}" data-i="${i}">${esc(o)}</button>`).join('')}</div></div>`}).join('')}
+ else if(P.phase==='res'){
+  const R=P.res;
+  body=`<div class="card center"><div class="qbig ${R.round<0?'neg':''}">${R.round>0?'+':''}${R.round}</div><div>totaal <b>${R.score}</b> · je staat <b>${MD(R.rank)}</b> van ${R.of}</div><div class="mut" style="margin-top:4px">${esc(R.song)}</div></div>`+
+   R.qs.map(q=>{const d=R.det[q.k]||{};return `<div class="qblk"><div class="qlab">${esc(q.label)} <span class="qpts ${d.pick==null?'mut':d.pts<0?'neg':''}">${d.pick==null?'niet gekozen':(d.pts>0?'+':'')+d.pts}</span></div><div class="qopts n${q.opts.length}">${q.opts.map((o,i)=>`<button class="qopt ${i===q.ans?'right':d.pick===i?'wrong':'dim'}" disabled>${esc(o)}</button>`).join('')}</div></div>`}).join('')}
+ else if(P.phase==='final'){const me=P.stand.findIndex(s=>s.name===P.name)+1;
+  body=`<div class="card center"><div class="logo" style="font-size:34px">EINDSTAND</div><h2>${me?MD(me)+' Jij bent '+me+'e!':''}</h2><ol class="stand">${P.stand.map((s,i)=>`<li class="${i>2?'rest':''}"><span class="md">${MD(i+1)}</span><b>${esc(s.name)}</b><em>${s.score}</em></li>`).join('')}</ol></div>`}
+ else body=`<div class="card center"><div style="font-size:20px;font-weight:800">${esc(P.msg||'Wacht tot de iPad de ronde start…')}</div>${P.score!=null?`<div class="mut" style="margin-top:6px">${P.score} punten${P.rank?' · '+MD(P.rank)+' van '+P.of:''}</div>`:''}</div>`;
+ app.innerHTML=`<div class="topbar"><div class="who"><span class="tag">⚡ ${esc(P.name)} · ${P.score||0} pt</span></div><button class="btn sm" data-act="leave">Verlaat spel</button></div><div class="qplay">${body}</div>`;
+ if(P.phase==='round'){const tick=()=>{const l=Math.max(0,(P.end-Date.now())/1000),b=$('#qbar');if(b)b.style.width=(l/P.dur*100)+'%'};tick();ptimer=setInterval(tick,200)}}
+A.qa=d=>{if(!P||P.phase!=='round'||P.picks[d.k]!=null)return;P.picks[d.k]=+d.i;P.conn&&P.conn.send({t:'qa',k:d.k,i:+d.i});renderQuizPlayer()};
+function quizPlayerMsg(d){
+ switch(d.t){
+  case 'qwelcome':P.quiz=true;P.score=d.score;P.rank=d.rank;P.of=d.of;
+   if(d.phase==='listen'&&d.qs){P.phase='round';P.qs=d.qs;P.dur=QDUR;P.end=Date.now()+d.left*1000;P.picks=d.picks||{}}
+   else{P.phase='wait';P.msg=d.n?'Wacht op de volgende ronde…':'Je doet mee! Wacht tot de iPad ronde 1 start…'}break;
+  case 'qwait':P.phase='wait';P.msg=d.msg;break;
+  case 'qround':P.phase='round';P.qs=d.qs;P.dur=d.dur;P.end=Date.now()+d.dur*1000;P.picks={};break;
+  case 'qres':P.phase='res';P.res=d;P.score=d.score;P.rank=d.rank;P.of=d.of;break;
+  case 'qfinal':P.phase='final';P.stand=d.stand;break;
+  default:return false}
+ renderQuizPlayer();return true}
 
 /* ================== Start ================== */
 (async function init(){
