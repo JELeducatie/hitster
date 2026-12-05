@@ -382,43 +382,47 @@ svg .sp{transform-box:fill-box;transform-origin:center;animation:spk 2.2s ease-i
 .tvicon:active{transform:scale(.95)}
 @keyframes tvpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 @media (max-width:640px){.songrow{flex-direction:column;align-items:center}.tvicon{width:120px}}
-.tvov{position:fixed;inset:0;z-index:90;background:radial-gradient(ellipse at 50% 40%,#2a1b10 0%,#0a0604 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2vh;padding:1.5vh 1vw;animation:tvfade .35s ease;overflow:hidden}
+.tvov{position:fixed;inset:0;z-index:90;background:#070403;display:flex;align-items:center;justify-content:center;animation:tvfade .35s ease;overflow:hidden}
 @keyframes tvfade{from{opacity:0}to{opacity:1}}
-.tvset{position:relative;width:min(98vw,calc((100vh - 14vh) * 1.9));margin-top:6vh}
-.tv-ant{position:absolute;left:50%;top:0;width:0;height:0}
-.tv-ant i{position:absolute;bottom:0;width:3px;height:7vh;background:linear-gradient(#ddd,#777);border-radius:2px;transform-origin:bottom center}
-.tv-ant i:nth-child(1){transform:rotate(-32deg)}.tv-ant i:nth-child(2){transform:rotate(28deg)}
-.tv-ant i::after{content:"";position:absolute;top:-6px;left:-4px;width:11px;height:11px;border-radius:50%;background:#ccc}
-.tv-ant b{position:absolute;left:-28px;top:-14px;width:56px;height:18px;border-radius:28px 28px 6px 6px;background:linear-gradient(#3a3a3a,#111)}
-.tvbox{position:relative;display:flex;gap:1.4%;padding:1.6%;border-radius:22px;
- background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(0,0,0,.25)),repeating-linear-gradient(92deg,#7a4a22 0 7px,#6a3d1a 7px 11px,#84532a 11px 19px,#5e3515 19px 23px);
- box-shadow:0 30px 60px rgba(0,0,0,.7),inset 0 2px 0 rgba(255,255,255,.25),inset 0 -6px 12px rgba(0,0,0,.45)}
-.tvscreenwrap{flex:1 1 auto;min-width:0;background:linear-gradient(145deg,#2b2b2b,#0d0d0d);border-radius:18px;padding:1.4%;box-shadow:inset 0 0 0 3px #444,inset 0 6px 14px rgba(0,0,0,.8)}
-.tvscreen{position:relative;aspect-ratio:16/9;border-radius:7% / 11%;overflow:hidden;background:#000;box-shadow:inset 0 0 40px rgba(0,0,0,.9)}
-.tvscreen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;animation:crton .7s cubic-bezier(.2,.8,.2,1)}
+.tvbox{--h:min(calc(100vh - 6vh), calc((100vw - 3vw - 150px) * .75));position:relative;display:flex;gap:1.2vh;padding:1.6vh;border-radius:26px;
+ background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(0,0,0,.28)),repeating-linear-gradient(92deg,#7a4a22 0 7px,#6a3d1a 7px 11px,#84532a 11px 19px,#5e3515 19px 23px);
+ box-shadow:0 30px 70px rgba(0,0,0,.8),inset 0 2px 0 rgba(255,255,255,.25),inset 0 -6px 12px rgba(0,0,0,.45)}
+.tvscreenwrap{background:linear-gradient(145deg,#2b2b2b,#0d0d0d);border-radius:20px;padding:1.2vh;box-shadow:inset 0 0 0 3px #444,inset 0 6px 14px rgba(0,0,0,.8)}
+.tvscreen{position:relative;height:var(--h);aspect-ratio:4/3;border-radius:9% / 12%;overflow:hidden;background:#000;box-shadow:inset 0 0 40px rgba(0,0,0,.9)}
+.tvscreen iframe{position:absolute;top:0;left:-16.667%;width:133.334%;height:100%;border:0;animation:crton .7s cubic-bezier(.2,.8,.2,1)}
 .tvscreen::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
 .tvscreen::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;
- background:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.10),transparent 45%),radial-gradient(ellipse at center,transparent 62%,rgba(0,0,0,.5) 100%)}
-.tvscreen.off iframe{animation:crtoff .45s ease-in forwards}
+ background:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.10),transparent 45%),radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,.55) 100%)}
+.tvscreen.off iframe,.tvscreen.off .tvtitle{animation:crtoff .45s ease-in forwards}
 .tvscreen.paused::before{background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 1px,transparent 1px 3px)}
+.tvtitle{position:absolute;left:7%;bottom:9%;z-index:4;pointer-events:none;max-width:80%;font-family:"Arial Black","Helvetica Neue",Arial,sans-serif;color:#fff;
+ text-shadow:3px 3px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,0 0 12px rgba(0,0,0,.6);animation:tvtitle 9s ease forwards;line-height:1.05}
+.tvtitle .tt-a{font-size:calc(var(--h) * .045);font-weight:900;color:#ffe14a;letter-spacing:.02em;text-transform:uppercase}
+.tvtitle .tt-t{font-size:calc(var(--h) * .065);font-weight:900}
+.tvtitle .tt-y{font-size:calc(var(--h) * .04);font-weight:900;color:#9fe8ff;margin-top:.3em}
+.tvscreen.paused .tvtitle{animation:none;opacity:1}
+@keyframes tvtitle{0%{opacity:0;transform:translateX(-12px)}8%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0}}
 @keyframes crton{0%{transform:scale(1,.004);filter:brightness(6)}45%{transform:scale(1,.004);filter:brightness(6)}100%{transform:scale(1,1);filter:brightness(1)}}
 @keyframes crtoff{0%{transform:scale(1,1)}60%{transform:scale(1,.004);filter:brightness(5)}100%{transform:scale(0,0);filter:brightness(8)}}
-.tvside{flex:0 0 clamp(78px,9%,120px);display:flex;flex-direction:column;align-items:center;justify-content:space-around;padding:2% 0;border-radius:12px;background:linear-gradient(180deg,#d9c7a3,#b49c72);box-shadow:inset 0 2px 4px rgba(0,0,0,.4)}
-.tvbrand{font:900 clamp(9px,1.5vh,14px)/1 Georgia,serif;letter-spacing:.16em;color:#3b2a14}
-.tvctl{display:flex;flex-direction:column;align-items:center;gap:5px;border:0;background:none;padding:0;cursor:pointer;font:inherit}
-.tvknob{display:block;width:clamp(44px,7vh,70px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7a7a7a,#1c1c1c 70%);box-shadow:0 4px 8px rgba(0,0,0,.6),inset 0 0 0 4px #2c2c2c;position:relative;transition:transform .25s}
+.tvside{width:118px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:2.2vh 0 2.6vh;border-radius:14px;background:linear-gradient(180deg,#d9c7a3,#b49c72);box-shadow:inset 0 2px 4px rgba(0,0,0,.4)}
+.tvbrand{font:900 clamp(10px,1.6vh,15px)/1 Georgia,serif;letter-spacing:.16em;color:#3b2a14}
+.tvctl{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;padding:0;cursor:pointer;font:inherit;-webkit-tap-highlight-color:transparent}
+.tvknob{display:block;width:clamp(52px,8vh,76px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7a7a7a,#1c1c1c 70%);box-shadow:0 4px 8px rgba(0,0,0,.6),inset 0 0 0 4px #2c2c2c;position:relative;transition:transform .25s}
 .tvknob::after{content:"";position:absolute;left:50%;top:10%;width:8%;height:35%;background:#ffd36b;border-radius:3px;transform:translateX(-50%) rotate(var(--r,0deg));transform-origin:50% 115%;transition:transform .25s}
 .tvctl:active .tvknob{transform:scale(.92)}
 .tvlab{font:800 clamp(9px,1.4vh,12px)/1.1 system-ui;color:#4a3519;text-transform:uppercase;letter-spacing:.06em;text-align:center}
 .tvlab small{display:block;font-weight:700;color:#7a5a2c;letter-spacing:0;text-transform:none;font-size:clamp(9px,1.3vh,12px)}
-.tvled{width:9px;height:9px;border-radius:50%;background:#ff3b2f;box-shadow:0 0 8px #ff3b2f;animation:tvblink 1.6s ease-in-out infinite}
-.tvscreen.paused~.tvled,.tvbox.paused .tvled{animation:none;opacity:.35}
-@keyframes tvblink{50%{opacity:.4}}
-.tvlegs{display:flex;justify-content:space-between;padding:0 12%}.tvlegs i{width:4%;height:2.4vh;background:linear-gradient(90deg,#3a210c,#5a3517);transform:skewX(-8deg)}.tvlegs i:last-child{transform:skewX(8deg)}
-.tvcap{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center;color:#ffe9c7;font-weight:800;font-size:clamp(14px,2.2vh,20px);text-align:center}
-.tvcap small{color:#c9a77a;font-weight:600}
-.tvoff{background:#2a1b10;border:2px solid #a8743f;color:#ffe9c7;border-radius:999px;padding:9px 20px;font-weight:900;cursor:pointer}
-@media (orientation:portrait){.tvset{width:96vw;margin-top:8vh}.tvbox{flex-direction:column}.tvside{flex-direction:row;padding:2% 3%}.tvside .tvbrand{display:none}}
+.tvgrill{flex:1;width:70%;margin:1.6vh 0;border-radius:8px;background:radial-gradient(circle,#3a2a15 30%,transparent 34%) 0 0/9px 9px,#c9b38a;box-shadow:inset 0 1px 3px rgba(0,0,0,.5)}
+.tvpwr{display:flex;flex-direction:column;align-items:center;gap:7px;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tvpwr .pb{display:block;width:clamp(54px,8vh,78px);height:clamp(34px,5vh,48px);border-radius:8px;background:linear-gradient(#efefef,#bdbdbd);border:2px solid #6b6b6b;
+ box-shadow:0 5px 0 #555,0 8px 10px rgba(0,0,0,.45),inset 0 2px 0 #fff;transition:transform .08s,box-shadow .08s;position:relative}
+.tvpwr .pb::after{content:"⏻";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:900 clamp(16px,2.6vh,24px)/1 system-ui;color:#444}
+.tvpwr:active .pb,.tvpwr.down .pb{transform:translateY(5px);box-shadow:0 0 0 #555,0 2px 4px rgba(0,0,0,.45),inset 0 2px 0 #fff}
+.tvpwr .led{width:10px;height:10px;border-radius:50%;background:#ff3b2f;box-shadow:0 0 8px #ff3b2f}
+.tvbox.paused .tvpwr .led{animation:tvblink 1.2s ease-in-out infinite}
+.tvpwr.down .led{background:#4a1512;box-shadow:none}
+@keyframes tvblink{50%{opacity:.3}}
+@media (orientation:portrait){.tvbox{--h:calc((100vw - 10vw) * .75);flex-direction:column}.tvside{width:auto;flex-direction:row;padding:1.6vh 4vw;gap:4vw}.tvside .tvbrand{display:block}.tvgrill{flex:1;height:7vh;margin:0}}
 </style>
 </head>
 <body>
@@ -1207,23 +1211,23 @@ function tvSync(){const d=document.querySelector('.tvov');if(!d)return;
  d.querySelector('.tvscreen')?.classList.toggle('paused',TV.paused);d.querySelector('.tvbox')?.classList.toggle('paused',TV.paused)}
 A.clip=()=>{if(!H||!H.card||!H.card.yt)return;spPause();document.querySelector('.tvov')?.remove();const c=H.card;TV.vol=100;TV.paused=false;
  const d=document.createElement('div');d.className='tvov';
- const src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(c.yt)}?autoplay=1&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
- d.innerHTML=`<div class="tvset"><div class="tv-ant"><i></i><i></i><b></b></div>
-  <div class="tvbox"><div class="tvscreenwrap"><div class="tvscreen"><iframe src="${src}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="Videoclip"></iframe></div></div>
+ const src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(c.yt)}?autoplay=1&controls=0&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&disablekb=1&fs=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+ d.innerHTML=`<div class="tvbox"><div class="tvscreenwrap"><div class="tvscreen"><iframe src="${src}" allow="autoplay; encrypted-media" title="Videoclip"></iframe>
+   <div class="tvtitle"><div class="tt-a">${esc(c.a)}</div><div class="tt-t">${esc(cleanT(c.t))}</div><div class="tt-y">${esc(c.y)}</div></div></div></div>
   <div class="tvside"><div class="tvbrand">HITSTER</div>
-   <button class="tvctl" data-act="clipoff"><span class="tvknob" style="--r:-40deg"></span><span class="tvlab">Aan / uit<small>tv uit</small></span></button>
+   <button class="tvpwr" data-act="clipoff" aria-label="Zet de tv uit"><span class="pb"></span><span class="led"></span><span class="tvlab">Aan / uit</span></button>
+   <div class="tvgrill"></div>
    <button class="tvctl" data-act="clipvol" data-k="vol"><span class="tvknob"></span><span class="tvlab">Volume<small>100%</small></span></button>
-   <button class="tvctl" data-act="clippause" data-k="pause"><span class="tvknob"></span><span class="tvlab">Pauze<small>speelt</small></span></button>
-   <div class="tvled"></div></div></div>
-  <div class="tvlegs"><i></i><i></i></div></div>
-  <div class="tvcap"><span>${esc(cleanT(c.t))} <small>· ${esc(c.a)} · ${esc(c.y)}</small></span><button class="tvoff" data-act="clipoff">⏻ Tv uit</button></div>`;
+   <button class="tvctl" data-act="clippause" data-k="pause"><span class="tvknob"></span><span class="tvlab">Pauze<small>speelt</small></span></button></div></div>`;
  document.body.appendChild(d);tvSync();
  const f=d.querySelector('iframe');f.addEventListener('load',()=>{try{f.contentWindow.postMessage(JSON.stringify({event:'listening'}),'*')}catch{}})};
 A.clipvol=()=>{TV.vol=VOLS[(VOLS.indexOf(TV.vol)+1)%VOLS.length];if(TV.vol){tvCmd('unMute');tvCmd('setVolume',[TV.vol])}else tvCmd('mute');tvSync()};
 A.clippause=()=>{TV.paused=!TV.paused;tvCmd(TV.paused?'pauseVideo':'playVideo');tvSync()};
 window.addEventListener('message',e=>{if(!/youtube/.test(e.origin||''))return;let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data}catch{return}
  const st=d&&d.info&&d.info.playerState;if(st===1||st===2){TV.paused=st===2;tvSync()}});
-A.clipoff=()=>{const d=document.querySelector('.tvov');if(!d)return;d.querySelector('.tvscreen')?.classList.add('off');setTimeout(()=>d.remove(),450)};
+A.clipoff=()=>{const d=document.querySelector('.tvov');if(!d||d.dataset.closing)return;d.dataset.closing=1;d.querySelector('.tvpwr')?.classList.add('down');tvCmd('pauseVideo');
+ setTimeout(()=>d.querySelector('.tvscreen')?.classList.add('off'),180);setTimeout(()=>d.remove(),700)};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')A.clipoff()});
 function cleanT(t){return String(t||'').replace(/\s*[\(\[].*?[\)\]]/g,'').replace(/\s+-\s+.*$/,'').trim()||String(t||'')}
 function qSrc(){const p=pool(),r=allReal();return p.length>=12?p:(r.length>=12?r:[...p,...r,...DEMO])}
 function qPick(c,src,val,n){
