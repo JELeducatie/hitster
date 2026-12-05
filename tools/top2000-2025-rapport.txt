@@ -1,0 +1,127 @@
+
+=== 2026-12-05 14:44 · plek 1-100 ===
+toegevoegd: 27
+  + #   1 Bohemian Rhapsody – Queen (1975)
+  + #   4 Fix You – Coldplay (2005)
+  + #   6 Black – Pearl Jam (1990)
+  + #   7 Stairway To Heaven – Led Zeppelin (1971)
+  + #  10 Wish You Were Here – Pink Floyd (1981)  ⚠ jaar onzeker
+  + #  12 Brothers In Arms – Dire Straits (1985)
+  + #  16 November Rain – Guns N' Roses (1991)  ⚠ jaar onzeker
+  + #  17 God Only Knows – The Beach Boys (1966)
+  + #  21 A Forest – The Cure (1980)  ⚠ jaar onzeker
+  + #  22 The Sound Of Silence – Disturbed (2015)
+  + #  24 Child In Time – Deep Purple (1970)
+  + #  27 Master Of Puppets – Metallica (1986)
+  + #  31 The Chain – Fleetwood Mac (1977)  ⚠ jaar onzeker
+  + #  40 Heroes – David Bowie (1977)  ⚠ jaar onzeker
+  + #  57 Don't Stop Me Now – Queen (1978)
+  + #  58 Another Love – Tom Odell (2012)
+  + #  60 The Sound Of Silence – Simon & Garfunkel (1964)
+  + #  63 Het Regent Zonnestralen – Acda en De Munnik (1998)
+  + #  67 Lola Montez – Volbeat (2013)
+  + #  69 Dreams – Fleetwood Mac (1977)
+  + #  74 Hurt – Johnny Cash (1994)  ⚠ jaar onzeker
+  + #  76 The Scientist – Coldplay (2002)
+  + #  77 Iron Sky – Paolo Nutini (2014)
+  + #  84 Mr. Blue Sky – Electric Light Orchestra (1977)
+  + #  87 Blackbird – The Beatles (1968)
+  + #  92 Gimme Shelter – The Rolling Stones (1980)  ⚠ jaar onzeker
+  + # 100 Bridge Over Troubled Water – Simon & Garfunkel (1970)
+niet gelukt: 32
+  - #  14 Love Of My Life – Queen: geen Spotify-link
+  - #  15 Comfortably Numb (Albumversie) – Pink Floyd: geen Spotify-link
+  - #  19 Telegraph Road (Albumversie) – Dire Straits: geen Spotify-link
+  - #  25 Shine On You Crazy Diamond (Pts. 1-5) – Pink Floyd: geen Spotify-link
+  - #  28 Creep – Radiohead: geen Spotify-link
+  - #  29 Over De Muur – Klein Orkest: geen Spotify-link
+  - #  32 One (Albumversie) – Metallica: geen Spotify-link
+  - #  33 Lichtje Branden – Suzan & Freek: geen Spotify-link
+  - #  34 Purple Rain (Albumversie) – Prince & The Revolution: geen Spotify-link
+  - #  35 De Waarheid – Marco Borsato: geen Spotify-link
+  - #  41 Cold Little Heart (Albumversie) – Michael Kiwanuka: geen Spotify-link
+  - #  44 Yellow – Coldplay: geen Spotify-link
+  - #  45 Impossible (Orchestral Version Live at Abbey Road) – Nothing But Thieves: geen Spotify-link
+  - #  46 Just Breathe – Pearl Jam: geen Spotify-link
+  - #  47 Dochters – Marco Borsato: geen Spotify-link
+  - #  53 Rood – Marco Borsato: geen Spotify-link
+  - #  56 Fool's Overture – Supertramp: geen Spotify-link
+  - #  59 Iris – The Goo Goo Dolls: geen Spotify-link
+  - #  64 Lose Yourself – Eminem: geen Spotify-link
+  - #  66 Paint It Black – The Rolling Stones: geen Spotify-link
+  - #  70 Innuendo – Queen: geen Spotify-link
+  - #  71 Who Wants To Live Forever – Queen: geen Spotify-link
+  - #  73 School – Supertramp: geen Spotify-link
+  - #  75 Mr. Brightside – The Killers: geen Spotify-link
+  - #  78 The Show Must Go On – Queen: geen Spotify-link
+  - #  80 With Or Without You – U2: geen Spotify-link
+  - #  82 Afscheid Nemen Bestaat Niet – Marco Borsato: geen Spotify-link
+  - #  85 Old And Wise – The Alan Parsons Project: geen Spotify-link
+  - #  89 Enjoy The Silence – Depeche Mode: geen Spotify-link
+  - #  90 De Bestemming – Marco Borsato: geen Spotify-link
+  - #  93 Ik Leef Niet Meer Voor Jou – Marco Borsato: geen Spotify-link
+  - #  95 Running Up That Hill (Albumversie) – Kate Bush: geen Spotify-link
+
+=== 2026-12-05 15:04 · plek 1-100 ===
+toegevoegd: 20
+  + #  14 Love Of My Life – Queen (1975)
+  + #  15 Comfortably Numb – Pink Floyd (1979)
+  + #  19 Telegraph Road – Dire Straits (1982)
+  + #  25 Shine On You Crazy Diamond (Pts. 1-5) – Pink Floyd (1975)
+  + #  28 Creep – Radiohead (1992)
+  + #  32 One – Metallica (1994)  ⚠ jaar onzeker
+  + #  33 Lichtje Branden – Suzan & Freek (2021)
+  + #  34 Purple Rain – Prince & The Revolution (1984)
+  + #  41 Cold Little Heart – Michael Kiwanuka (2016)
+  + #  44 Yellow – Coldplay (2000)
+  + #  46 Just Breathe – Pearl Jam (2009)
+  + #  59 Iris – The Goo Goo Dolls (1999)
+  + #  64 Lose Yourself – Eminem (2002)
+  + #  66 Paint It Black – The Rolling Stones (1966)
+  + #  71 Who Wants To Live Forever – Queen (1986)
+  + #  75 Mr. Brightside – The Killers (2004)
+  + #  78 The Show Must Go On – Queen (1991)
+  + #  80 With Or Without You – U2 (1987)
+  + #  89 Enjoy The Silence – Depeche Mode (1990)
+  + #  95 Running Up That Hill – Kate Bush (1985)
+niet gelukt: 12
+  - #  29 Over De Muur – Klein Orkest: geen Spotify-link
+  - #  35 De Waarheid – Marco Borsato: geen Spotify-link
+  - #  45 Impossible (Orchestral Version Live at Abbey Road) – Nothing But Thieves: geen Spotify-link
+  - #  47 Dochters – Marco Borsato: geen Spotify-link
+  - #  53 Rood – Marco Borsato: geen Spotify-link
+  - #  56 Fool's Overture – Supertramp: geen Spotify-link
+  - #  70 Innuendo – Queen: geen Spotify-link
+  - #  73 School – Supertramp: geen Spotify-link
+  - #  82 Afscheid Nemen Bestaat Niet – Marco Borsato: geen Spotify-link
+  - #  85 Old And Wise – The Alan Parsons Project: geen Spotify-link
+  - #  90 De Bestemming – Marco Borsato: geen Spotify-link
+  - #  93 Ik Leef Niet Meer Voor Jou – Marco Borsato: geen Spotify-link
+
+=== 2026-12-05 15:21 · plek 1-100 ===
+toegevoegd: 1
+  + #  70 Innuendo – Queen (1991)
+niet gelukt: 11
+  - #  29 Over De Muur – Klein Orkest: geen Spotify-link
+  - #  35 De Waarheid – Marco Borsato: geen Spotify-link
+  - #  45 Impossible (Orchestral Version Live at Abbey Road) – Nothing But Thieves: geen Spotify-link
+  - #  47 Dochters – Marco Borsato: geen Spotify-link
+  - #  53 Rood – Marco Borsato: geen Spotify-link
+  - #  56 Fool's Overture – Supertramp: geen Spotify-link
+  - #  73 School – Supertramp: geen Spotify-link
+  - #  82 Afscheid Nemen Bestaat Niet – Marco Borsato: geen Spotify-link
+  - #  85 Old And Wise – The Alan Parsons Project: geen Spotify-link
+  - #  90 De Bestemming – Marco Borsato: geen Spotify-link
+  - #  93 Ik Leef Niet Meer Voor Jou – Marco Borsato: geen Spotify-link
+
+=== 2026-12-05 handmatige controle (NPO-jaartal vs database) ===
+614 bestaande nummers vergeleken met NPO-jaartal: 421 gelijk, 157 scheelt 1 jaar, 36 meer.
+Verbeterd: One–Metallica 1988, Heroes–Bowie 1977, Morning Has Broken 1971, Ain't Got No/I Got Life 1968,
+  Mama–Genesis 1983, Can You Feel the Love Tonight 1994, My Heart Will Go On 1997, The Weight 1968,
+  Ice Queen 2001, Kryptonite 2000, Bombtrack 1992, Paradise City 1987, You Oughta Know 1995,
+  Psycho Killer 1977, Radar Love 1973.
+Als onzeker gemarkeerd: Voor Haar, Heyah Mama, Annabel, Here I Go Again, Blijf Bij Mij (Hazes/Joling),
+  Het Laatste Rondje, Wat Zou Je Doen?, Malle Babbe, Geef Mij Je Angst.
+Bewust NIET naar NPO gezet (NPO noemt heruitgave): Stand By Me 1962, Somebody To Love 1976, Think 1968, Lola 1970, Summer Of '69 1984.
+Top 100 nog zonder Spotify-link (11): Over De Muur, De Waarheid, Dochters, Rood, Afscheid Nemen Bestaat Niet,
+  De Bestemming, Ik Leef Niet Meer Voor Jou, Impossible (Abbey Road), Fool's Overture, School, Old And Wise.
