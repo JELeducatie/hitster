@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Hitster Bingo">
-<title>Hitster Bingo</title>
+<meta name="apple-mobile-web-app-title" content="Hitster">
+<title>Hitster</title>
 <style>
 :root{--bg:#0b0614;--panel:#171027;--line:#2c2147;--txt:#f4efff;--mut:#9d90bd;
  --cyan:#2fd6ff;--pink:#ff4fd0;--green:#4cff7a;--yellow:#ffe84a;--purple:#a566ff}
@@ -323,6 +323,30 @@ svg .sp{transform-box:fill-box;transform-origin:center;animation:spk 2.2s ease-i
 .qopt.wrong{background:#6d1426;border-color:#ff4d6d;opacity:1}
 .qpts{color:#4cff7a}.qpts.neg{color:#ff4d6d}.qpts.mut{color:var(--mut)}
 .qbig{font-size:52px;font-weight:900;color:#4cff7a;line-height:1}.qbig.neg{color:#ff4d6d}
+
+.qscore li{display:block}
+.qrow{display:flex;align-items:center;gap:8px}
+.qbarw{height:8px;border-radius:5px;background:#ffffff14;margin:5px 0 3px 42px;overflow:hidden}
+.qbarw i{display:block;height:100%;border-radius:5px;transition:width .8s}
+.qstat{margin-left:42px;font-size:13px;color:var(--mut)}
+.rstat{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:10px 0 4px;width:100%}
+.rs{background:#120e1ccc;border:2px solid #000;border-radius:14px;padding:8px 10px;text-align:left}
+.rs-l{font-size:13px;font-weight:800;color:var(--mut)}
+.rs-v{font-size:26px;font-weight:900;line-height:1.1}.rs-v small{font-size:15px;color:var(--mut)}
+.rs-b{height:6px;border-radius:4px;background:#ffffff14;overflow:hidden;margin-top:4px}.rs-b i{display:block;height:100%;background:#4cff7a}
+.rfast{font-size:15px;margin:6px 0 0;background:#0006;border-radius:10px;padding:6px 12px;display:inline-block}
+.winc .podium{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:14px 0 10px}
+.pd{display:flex;flex-direction:column;align-items:center;width:120px}
+.pd-n{font-weight:900;font-size:18px;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pd-s{font-size:14px;color:var(--mut);margin-bottom:4px}
+.pd-b{width:100%;border-radius:12px 12px 0 0;border:3px solid #000;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;font-size:30px}
+.pd0 .pd-b{height:120px;background:linear-gradient(#ffe84a,#d79b12)}
+.pd1 .pd-b{height:90px;background:linear-gradient(#e6e9f2,#9aa1b5)}
+.pd2 .pd-b{height:66px;background:linear-gradient(#f0a868,#b0612b)}
+.awards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0 12px}
+.aw{background:#120e1c;border:2px solid #000;border-radius:14px;padding:8px}
+.aw-i{font-size:26px}.aw-t{font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.aw-n{font-weight:900;font-size:17px}.aw-v{font-size:13px;color:#ffe84a}
 </style>
 </head>
 <body>
@@ -448,7 +472,7 @@ let MODE='home';
 function renderHome(){
  stopScan();MODE='home';app.className='home';document.body.classList.add('wood');
  app.innerHTML=`<div class="hero">
-  <div class="plaque"><div class="logo">HITSTER BINGO</div><div class="tag-line">het bordspel, nu met je telefoon als antwoordkaart</div></div>
+  <div class="plaque"><div class="logo">HITSTER</div><div class="tag-line">muziekspellen met je telefoon als antwoordkaart</div></div>
   <div class="herowheel"><div class="ptr"></div>${wheelSvg(SIDES.B.cats)}</div>
   <div class="doors">
    ${(()=>{try{const l=JSON.parse(localStorage.hb_last||'null');if(l&&Date.now()-l.t<8*36e5)return `<button class="door resume" data-act="resume"><span>↩</span><b>Terug naar je spel</b><small>${esc(l.name)} · spel ${esc(l.code)}</small></button>`}catch{}return''})()}
@@ -478,7 +502,7 @@ function renderSetup(){
  const board=b=>`<button class="boardpick ${side===b?'sel':''}" data-act="pickside" data-side="${b}"><div class="mw">${wheelSvg(SIDES[b].cats)}</div>
    <b>Kant ${b}</b><small>${b==='A'?'Beginners · makkelijker':'Experts · titel &amp; artiest raden'}</small></button>`;
  const gm=localStorage.hb_mode||'bingo',qn=+(localStorage.hb_qn||10);
- app.innerHTML=`<div class="sbar"><button class="btn sm" data-act="home2">← Terug</button><div class="plaque tiny"><span class="logo">HITSTER BINGO</span></div><span style="width:72px"></span></div>
+ app.innerHTML=`<div class="sbar"><button class="btn sm" data-act="home2">← Terug</button><div class="plaque tiny"><span class="logo">HITSTER</span></div><span style="width:72px"></span></div>
  <div class="modepick"><button class="${gm==='bingo'?'sel':''}" data-act="pickmode" data-m="bingo">🎡 Bingo</button><button class="${gm==='quiz'?'sel':''}" data-act="pickmode" data-m="quiz">⚡ Snelle feiten</button></div>
  <div class="scols">
   ${gm==='quiz'?`<section class="box"><h3><i>1</i> Hoeveel rondes?</h3><div class="rpick">${[5,10,15,20,30].map(n=>`<button class="${n===qn?'sel':''}" data-act="pickqn" data-n="${n}">${n}</button>`).join('')}</div>
@@ -504,7 +528,7 @@ A.allon=()=>{saveOff(SETUP.tab,new Set());renderSetup()};
 A.alloff=()=>{saveOff(SETUP.tab,new Set(Object.keys(facet(SETUP.tab))));renderSetup()};
 function renderJoin(code){
  stopScan();MODE='home';app.className='home';document.body.classList.add('wood');
- app.innerHTML=`<div class="hero"><div class="plaque"><div class="logo">HITSTER BINGO</div></div>
+ app.innerHTML=`<div class="hero"><div class="plaque"><div class="logo">HITSTER</div></div>
   <div class="box joinbox"><h2>${code?'Meedoen met spel '+code:'Meedoen met een spel'}</h2>
    ${code?'':`<label>De code staat op de iPad</label><input id="jcode" class="bigcode" inputmode="numeric" maxlength="4" placeholder="• • • •" autocomplete="off">`}
    <label>Hoe heet je?</label><input id="jname" maxlength="16" placeholder="Jouw naam" value="${esc(localStorage.hb_name||'')}">
@@ -1143,25 +1167,47 @@ function qClose(){
   const a=H.ans[p.name]||{},det={};let rp=0;
   for(const q of H.qs){const x=a[q.k];let pts=0;
    if(x)pts=x.i===q.ans?100+Math.round(50*Math.max(0,1-x.t/(QDUR*1000))):-25;
-   det[q.k]={pick:x?x.i:null,pts};rp+=pts}
+   det[q.k]={pick:x?x.i:null,pts};rp+=pts;
+   const S=p.st=p.st||{ok:{},tot:{},tc:0,tn:0,streak:0,best:0,fast:null};
+   if(x){S.tot[q.k]=(S.tot[q.k]||0)+1}
+   if(x&&x.i===q.ans){S.ok[q.k]=(S.ok[q.k]||0)+1;S.tc+=x.t;S.tn++;S.streak++;S.best=Math.max(S.best,S.streak);if(S.fast==null||x.t<S.fast)S.fast=x.t}
+   else S.streak=0}
   p.score=(p.score||0)+rp;p.last=rp;p.det=det}
+ H.rstat=H.qs.map(q=>{let right=0,ans=0,fast=null;for(const p of Object.values(H.players)){const x=(H.ans[p.name]||{})[q.k];if(!x)continue;ans++;if(x.i===q.ans){right++;if(!fast||x.t<fast.t)fast={name:p.name,t:x.t}}}return{k:q.k,label:q.label,right,ans,fast}});
+ H.rfast=H.rstat.map(r=>r.fast).filter(Boolean).sort((a,b)=>a.t-b.t)[0]||null;
  const st=qStand();
  for(const p of Object.values(H.players))send(p,{t:'qres',qs:H.qs,det:p.det,round:p.last,score:p.score,rank:st.indexOf(p)+1,of:st.length,n:H.qn,max:H.qmax,
   song:cleanT(H.card.t)+' – '+H.card.a+' ('+H.card.y+')'});
  renderHost()}
 function qFinal(){H.phase='final';const st=qStand();bcast({t:'qfinal',stand:st.map(p=>({name:p.name,score:p.score||0}))});renderHost()}
-A.qagain=()=>{if(!H)return;for(const p of Object.values(H.players)){p.score=0;p.last=0;p.det=null}
+A.qagain=()=>{if(!H)return;for(const p of Object.values(H.players)){p.score=0;p.last=0;p.det=null;p.st=null}
  H.qn=0;H.phase='lobby';for(const p of Object.values(H.players))send(p,qWelcome(p));renderHost()};
+const sec=ms=>(ms/1000).toFixed(1).replace('.',',')+' s';
+const qOk=S=>S?Object.values(S.ok).reduce((a,b)=>a+b,0):0;
+const qTot=()=>H.qn*4;
+function qAwards(ps){
+ const out=[],by=(f,min=1)=>{let best=null,bv=null;for(const p of ps){const v=f(p);if(v==null||v<min)continue;if(bv==null||v>bv){bv=v;best=p}}return best?[best,bv]:null};
+ const add=(ic,t,r,fmt)=>{if(r)out.push(`<div class="aw"><div class="aw-i">${ic}</div><div class="aw-t">${t}</div><div class="aw-n">${esc(r[0].name)}</div><div class="aw-v">${fmt(r[1])}</div></div>`)};
+ add('⚡','Snelste vinger',by(p=>p.st&&p.st.tn?-p.st.tc/p.st.tn:null,-1e9),v=>'gem. '+sec(-v));
+ add('🎯','Trefzeker',by(p=>p.st?Math.round(100*qOk(p.st)/Math.max(1,Object.values(p.st.tot).reduce((a,b)=>a+b,0))):null),v=>v+'% goed');
+ add('📅','Jaarkenner',by(p=>p.st&&p.st.ok.y),v=>v+'× jaar goed');
+ add('🎤','Artiestenkenner',by(p=>p.st&&p.st.ok.a),v=>v+'× artiest goed');
+ add('🎵','Titelkenner',by(p=>p.st&&p.st.ok.t),v=>v+'× titel goed');
+ add('🔥','Langste reeks',by(p=>p.st&&p.st.best,2),v=>v+' op rij goed');
+ return out.join('')}
 function renderQuizHost(){
  app.className='host';
  const ps=qStand(),joinUrl=location.href.split('#')[0].split('?')[0]+'#j='+H.code;
  const MD=i=>['🥇','🥈','🥉'][i]||(i+1)+'e';
  const qn=H.qs.length;
  const rows=ps.map((p,i)=>{const a=H.ans[p.name]||{},n=Object.keys(a).length;
-  return `<li class="${H.phase==='reveal'&&i===0?'lead':''}"><span class="qr1">${MD(i)}</span><b>${esc(p.name)}</b>
+  const S=p.st,top=Math.max(1,...ps.map(x=>x.score||0)),w=Math.max(0,(p.score||0))/top*100;
+  return `<li class="${H.phase==='reveal'&&i===0&&(p.score||0)>0?'lead':''}"><div class="qrow"><span class="qr1">${MD(i)}</span><b>${esc(p.name)}</b>
    ${H.phase==='listen'?`<span class="qdots">${H.qs.map(q=>`<i class="${a[q.k]?'on':''}"></i>`).join('')}</span>`:''}
    ${H.phase==='reveal'?`<span class="qdelta ${p.last<0?'neg':''}">${p.last>0?'+':''}${p.last||0}</span>`:''}
-   <span class="qsc">${p.score||0}</span><span class="dot ${p.conn?'on':''}"></span></li>`}).join('');
+   <span class="qsc">${p.score||0}</span><span class="dot ${p.conn?'on':''}"></span></div>
+   <div class="qbarw"><i style="width:${w}%;background:${['#ffe84a','#2fd6ff','#ff4fd0','#4cff7a','#a566ff'][i%5]}"></i></div>
+   ${S?`<div class="qstat">✔ ${qOk(S)}/${Object.values(S.tot).reduce((a,b)=>a+b,0)} goed${S.tn?` · ⚡ ${sec(S.tc/S.tn)}`:''}${S.streak>1?` · 🔥 ${S.streak}`:''}</div>`:''}</li>`}).join('');
  let stage='';
  if(H.err)stage=`<div class="card err">Verbindingsfout met de koppelserver (${esc(H.err)}). Controleer het internet.</div>`;
  else if(H.phase==='lobby')stage=!H.ready?`<div class="card center mut">Verbinden…</div>`:`<div class="qrrow"><div class="qr">${qrSvg(joinUrl)}</div>
@@ -1180,9 +1226,13 @@ function renderQuizHost(){
  else if(H.phase==='reveal'||H.phase==='final')stage=`<div class="qround">Ronde ${H.qn} van ${H.qmax}</div>
    <div class="card qsong"><div class="qs-t">${esc(cleanT(H.card.t))}</div><div class="qs-a">${esc(H.card.a)}</div><div class="qs-y">${esc(H.card.y)}${H.card.chk?' <span class="warn">⚠</span>':''}</div>
    ${H.card.g?`<div class="qs-g">${H.card.g==='groep'?'👥 Groep':'🎤 Solo'}</div>`:''}</div>
+   ${H.rstat?`<div class="rstat">${H.rstat.map(r=>`<div class="rs"><div class="rs-l">${esc(r.label)}</div><div class="rs-v">${r.right}<small>/${Object.keys(H.players).length}</small></div><div class="rs-b"><i style="width:${Object.keys(H.players).length?r.right/Object.keys(H.players).length*100:0}%"></i></div></div>`).join('')}</div>
+   ${H.rfast?`<div class="rfast">⚡ Snelste goede antwoord: <b>${esc(H.rfast.name)}</b> in ${sec(H.rfast.t)}</div>`:''}`:''}
    <button class="spinbtn ok" data-act="qnext">${H.qn>=H.qmax?'🏆 EINDSTAND':'▶ VOLGENDE NUMMER'}</button>`;
  const fin=H.phase==='final'?`<div class="overlay" style="z-index:65"><div class="card winc"><div class="logo" style="font-size:44px">EINDSTAND</div>
-   <ol class="stand">${ps.map((p,i)=>`<li class="${i>2?'rest':''}"><span class="md">${MD(i)}</span><b>${esc(p.name)}</b><em>${p.score||0} punten</em></li>`).join('')}</ol>
+   <div class="podium">${[1,0,2].filter(i=>ps[i]).map(i=>`<div class="pd pd${i}"><div class="pd-n">${esc(ps[i].name)}</div><div class="pd-s">${ps[i].score||0}</div><div class="pd-b">${MD(i)}</div></div>`).join('')}</div>
+   ${ps.length>3?`<ol class="stand" start="4">${ps.slice(3).map((p,i)=>`<li class="rest"><span class="md">${i+4}e</span><b>${esc(p.name)}</b><em>${p.score||0} punten</em></li>`).join('')}</ol>`:''}
+   <div class="awards">${qAwards(ps)}</div>
    <div class="row"><button class="btn pri" data-act="qagain">Nog een keer</button><button class="btn" data-act="home">Stop</button></div></div></div>`:'';
  app.innerHTML=`<div class="topbar"><div><b>⚡ Snelle feiten</b> <span class="tag">code ${esc(H.code)}</span></div>
   <div class="row"><button class="btn sm" data-act="join">👥 Spelers</button><button class="btn sm" data-act="home">Stop</button></div></div>
