@@ -1233,9 +1233,7 @@ A.clipfit=()=>{TV.auto=false;TV.fit=!TV.fit;tvSync()};
 A.clippause=()=>{TV.paused=!TV.paused;tvCmd(TV.paused?'pauseVideo':'playVideo');tvSync()};
 window.addEventListener('message',e=>{if(!/youtube/.test(e.origin||''))return;let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data}catch{return}
  const i=d&&d.info;if(!i)return;const st=i.playerState;if(st===1||st===2){TV.paused=st===2;tvSync()}
- const t=i.currentTime;
- // reclame vooraf: de clip zelf staat dan nog op 0 s; pas als de clip echt loopt, gaat het beeld vullend
- if(TV.auto&&TV.fit&&t!=null&&t>0.6&&(st==null||st===1)){TV.fit=false;tvSync()}});
+});
 A.clipoff=()=>{const d=document.querySelector('.tvov');if(!d||d.dataset.closing)return;d.dataset.closing=1;d.querySelector('.tvpwr')?.classList.add('down');tvCmd('pauseVideo');
  setTimeout(()=>d.querySelector('.tvscreen')?.classList.add('off'),180);setTimeout(()=>d.remove(),700)};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')A.clipoff()});
