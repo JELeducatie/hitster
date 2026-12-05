@@ -286,6 +286,10 @@ svg .sp{transform-box:fill-box;transform-origin:center;animation:spk 2.2s ease-i
 
 .modepick{display:flex;gap:10px;justify-content:center;margin:0 auto 12px;flex-wrap:wrap}
 .modepick button{appearance:none;font:inherit;font-weight:900;font-size:19px;padding:12px 22px;border-radius:16px;border:3px solid #0008;background:#1a1626;color:#fff;cursor:pointer}
+.modepick button small{display:block;font-size:12px;font-weight:700;opacity:.75;margin-top:2px}
+.paperbox{margin-top:12px;background:#0006;border:2px dashed #ffe84a88;border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.4}
+.paperbox a.btn{display:inline-block;text-decoration:none;font-size:15px;padding:9px 16px;min-height:0;border-radius:12px}
+.paperbox ol{margin:6px 0 10px;padding-left:20px}
 .modepick button.sel{background:linear-gradient(135deg,#ffe84a,#ffb02e);color:#2a1a00;border-color:#000}
 .rpick{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
 .rpick button{appearance:none;font:inherit;font-weight:900;font-size:20px;min-width:62px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--panel);color:#fff;cursor:pointer}
@@ -347,6 +351,24 @@ svg .sp{transform-box:fill-box;transform-origin:center;animation:spk 2.2s ease-i
 .aw{background:#120e1c;border:2px solid #000;border-radius:14px;padding:8px}
 .aw-i{font-size:26px}.aw-t{font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
 .aw-n{font-weight:900;font-size:17px}.aw-v{font-size:13px;color:#ffe84a}
+
+.tlscore{flex-basis:min(42%,440px)}
+.qsc small{font-size:.6em;color:var(--mut)}
+.tlrow{display:flex;flex-wrap:wrap;gap:3px;margin:5px 0 2px 42px}
+.tlc{font-style:normal;font-size:12px;font-weight:800;padding:2px 6px;border-radius:6px;background:#2a2340;border:1px solid #ffffff22}
+.tlc.nw{background:#16602f;border-color:#4cff7a;animation:pop .6s}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+.tlpk{font-size:13px;color:var(--mut)}.tlpk.on{color:#4cff7a;font-weight:800}
+.tlist{display:flex;flex-direction:column;gap:6px}
+.tlend{text-align:center;font-size:12px;font-weight:800;letter-spacing:.1em;color:#fff;opacity:.75;text-transform:uppercase}
+.tlk{display:flex;align-items:center;gap:12px;background:#14101fee;border:2px solid #000;border-radius:14px;padding:8px 12px}
+.tlk-y{font-size:24px;font-weight:900;color:#ffe84a;min-width:64px;text-align:center}
+.tlk-t{font-size:14px;font-weight:700;line-height:1.2}.tlk-t small{font-weight:500;color:var(--mut)}
+.tlk.mine{background:linear-gradient(135deg,#ffe84a,#ffb02e);color:#2a1a00}.tlk.mine .tlk-y{color:#2a1a00}
+.tlk.nw{border-color:#4cff7a;background:#16602f;animation:pop .6s}
+.tlgap{appearance:none;font:inherit;font-weight:900;font-size:15px;padding:10px;border-radius:12px;border:2px dashed #ffe84a;background:#ffe84a1f;color:#ffe84a;cursor:pointer}
+.tlhint{text-align:center;font-weight:800;font-size:16px;background:#0008;border-radius:12px;padding:8px}
+.tlrev{font-size:16px;margin:6px 0 4px}
 </style>
 </head>
 <body>
@@ -501,22 +523,28 @@ function renderSetup(){
   return `<button class="tile t-${k} ${on?'on':''}" data-act="tog" data-dim="${k}" data-val="${esc(v)}"><span class="ti">${k==='dec'?'':ic}</span><b>${esc(l)}</b><small>${fac[k][v]} nummers</small></button>`}).join('');
  const board=b=>`<button class="boardpick ${side===b?'sel':''}" data-act="pickside" data-side="${b}"><div class="mw">${wheelSvg(SIDES[b].cats)}</div>
    <b>Kant ${b}</b><small>${b==='A'?'Beginners · makkelijker':'Experts · titel &amp; artiest raden'}</small></button>`;
- const gm=localStorage.hb_mode||'bingo',qn=+(localStorage.hb_qn||10);
+ const gm=localStorage.hb_mode||'bingo',qn=+(localStorage.hb_qn||10),tlt=+(localStorage.hb_tlt||8);
  app.innerHTML=`<div class="sbar"><button class="btn sm" data-act="home2">← Terug</button><div class="plaque tiny"><span class="logo">HITSTER</span></div><span style="width:72px"></span></div>
- <div class="modepick"><button class="${gm==='bingo'?'sel':''}" data-act="pickmode" data-m="bingo">🎡 Bingo</button><button class="${gm==='quiz'?'sel':''}" data-act="pickmode" data-m="quiz">⚡ Snelle feiten</button></div>
+ <div class="modepick">${[['bingo','🎡 Bingo','met telefoons'],['paper','📄 Papieren bingo','op A4, zonder telefoon'],['quiz','⚡ Snelle feiten','meerkeuze-quiz'],['tl','⏳ Tijdlijn','Hitster Original']].map(([m,l,sub])=>`<button class="${gm===m?'sel':''}" data-act="pickmode" data-m="${m}">${l}<small>${sub}</small></button>`).join('')}</div>
  <div class="scols">
-  ${gm==='quiz'?`<section class="box"><h3><i>1</i> Hoeveel rondes?</h3><div class="rpick">${[5,10,15,20,30].map(n=>`<button class="${n===qn?'sel':''}" data-act="pickqn" data-n="${n}">${n}</button>`).join('')}</div>
+  ${gm==='tl'?`<section class="box"><h3><i>1</i> Hoeveel kaarten om te winnen?</h3><div class="rpick">${[5,8,10,12].map(n=>`<button class="${n===tlt?'sel':''}" data-act="picktlt" data-n="${n}">${n}</button>`).join('')}</div>
+   <p class="small">Iedereen krijgt een <b>startkaart</b> met een jaartal. Elke ronde leg je het nummer op je telefoon op de juiste plek in je eigen tijdlijn: ervoor, ertussen of erna.</p>
+   <p class="small">Goed gelegd? Dan houd je de kaart. Wie als eerste het aantal kaarten haalt, wint. Je hebt 30 seconden per nummer. Tip: 8 kaarten duurt ongeveer 20 minuten.</p></section>`
+  :gm==='quiz'?`<section class="box"><h3><i>1</i> Hoeveel rondes?</h3><div class="rpick">${[5,10,15,20,30].map(n=>`<button class="${n===qn?'sel':''}" data-act="pickqn" data-n="${n}">${n}</button>`).join('')}</div>
    <p class="small">Elke ronde beantwoordt iedereen op de telefoon <b>4 vragen</b> over het nummer: jaar, artiest, titel en groep of solo. Elke vraag heeft meerkeuze-opties.</p>
    <p class="small">Goed: <b>100 punten</b> + tot <b>50 bonus</b> voor snelheid. Fout: <b>−25</b>. Niets gekozen: 0. Je hebt 30 seconden.</p></section>`
   :`<section class="box"><h3><i>1</i> Kies je bord</h3><div class="boards">${board('A')}${board('B')}</div>
-   <p class="mut small">Welke kant ligt bovenop bij jullie bord?</p></section>`}
+   <p class="mut small">${gm==='paper'?'Voor de klas is <b>kant A</b> het makkelijkst.':'Welke kant ligt bovenop bij jullie bord?'}</p>
+   ${gm==='paper'?`<div class="paperbox"><b>Zo werkt papieren bingo</b>
+    <ol><li>Print de bingokaarten: één per leerling.</li><li>Dit scherm draait het wiel, speelt de muziek en toont het antwoord.</li><li>Leerlingen schrijven hun antwoord op en kruisen zelf een vakje aan, met het rondenummer erin.</li><li>Bingo? Controleer met <b>📋 Antwoorden</b>.</li></ol>
+    <a class="btn pri" href="bingokaarten-kantA-35.pdf" target="_blank" rel="noopener">📥 Kaarten downloaden (PDF)</a> <span class="mut small">35 kaarten, kant A</span></div>`:''}</section>`}
   <section class="box"><h3><i>2</i> Welke muziek speelt mee?</h3>
    <div class="tabs">${tabs.map(t=>`<button class="tab ${t[0]===k?'on':''}" data-act="tab" data-tab="${t[0]}">${t[2]} ${t[1]}${offOf(t[0]).size?` <em>${offOf(t[0]).size} uit</em>`:''}</button>`).join('')}</div>
    <div class="tiles">${tiles}</div>
    <div class="trow"><button class="btn sm" data-act="allon">Alles aan</button><button class="btn sm" data-act="alloff">Alles uit</button>
     <span class="count"><b>${cur}</b> van ${tot} nummers</span></div></section>
  </div>
- <div class="startrow">${gm==='quiz'?'':`<label class="papertog"><input type="checkbox" id="paper" data-act="papersave" ${localStorage.hb_paper==='1'?'checked':''}> 📄 Papieren spel: leerlingen spelen op een A4-kaart, zonder telefoon</label>`}<button class="btn big pri startbtn" data-act="newgame" data-side="${side}" ${cur?'':'disabled'}>▶ Start het spel</button>${cur?'':'<div class="err">Kies minstens één soort muziek.</div>'}</div>`;
+ <div class="startrow"><button class="btn big pri startbtn" data-act="newgame" data-side="${side}" ${cur?'':'disabled'}>▶ Start het spel</button>${cur?'':'<div class="err">Kies minstens één soort muziek.</div>'}</div>`;
 }
 A.setup=()=>renderSetup();
 A.resume=()=>{try{const l=JSON.parse(localStorage.hb_last);document.body.classList.remove('wood');joinGame(l.code,l.name)}catch{renderHome()}};
@@ -542,9 +570,11 @@ async function keepAwake(){try{if('wakeLock' in navigator&&!wakeLock){wakeLock=a
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&(MODE==='host'||MODE==='player'))keepAwake()});
 A.pickmode=d=>{localStorage.hb_mode=d.m;renderSetup()};
 A.pickqn=d=>{localStorage.hb_qn=d.n;renderSetup()};
+A.picktlt=d=>{localStorage.hb_tlt=d.n;renderSetup()};
 A.papersave=()=>{localStorage.hb_paper=$('#paper').checked?'1':'0'};
-A.newgame=d=>{if((localStorage.hb_mode||'bingo')==='quiz'){document.body.classList.remove('wood');keepAwake();newQuiz(+(localStorage.hb_qn||10));return}
- const pp=$('#paper');const paper=pp?pp.checked:false;localStorage.hb_paper=paper?'1':'0';document.body.classList.remove('wood');keepAwake();newGame(d.side,paper)};
+A.newgame=d=>{if(localStorage.hb_mode==='tl'){document.body.classList.remove('wood');keepAwake();newTL(+(localStorage.hb_tlt||8));return}
+ if((localStorage.hb_mode||'bingo')==='quiz'){document.body.classList.remove('wood');keepAwake();newQuiz(+(localStorage.hb_qn||10));return}
+ const paper=(localStorage.hb_mode||'bingo')==='paper';document.body.classList.remove('wood');keepAwake();newGame(d.side,paper)};
 A.cards=()=>renderCards();
 A.join=()=>{const c=$('#jcode').value.trim(),n=$('#jname').value.trim();
  if(!/^\d{4}$/.test(c)||!n){alert('Vul de 4-cijferige code en je naam in.');return}document.body.classList.remove('wood');joinGame(c,n)};
@@ -581,11 +611,13 @@ function hostMsg(c,d){
   if(!p)p=H.players[n]={name:n,grid:makeGrid(),marks:Array(25).fill(false),pending:[]};
   p.conn=c;c._name=n;
   if(H.quiz){send(p,qWelcome(p));if(MODE==='host')renderHost();return}
+  if(H.tl){send(p,tlWelcome(p));if(MODE==='host')renderHost();return}
   send(p,{t:'welcome',name:n,grid:p.grid,marks:p.marks,pending:p.pending,side:SIDES[H.side].name,
    phase:H.phase,cat:H.phase==='listen'?roundInfo():null,left:H.left});
   if(MODE==='host')renderHost();return}
  const p=H.players[c._name];if(!p)return;
  if(H.quiz){qMsg(p,d);return}
+ if(H.tl){tlMsg(p,d);return}
  if(d.t==='answer'&&H.phase==='listen'){H.answers[p.name]=d.v;updateAnswered()}
  if(d.t==='mark'){
   const i=d.i,col=p.grid[i],k=p.pending.indexOf(col);
@@ -627,6 +659,7 @@ function drawCard(){
 A.listen=()=>{
  if(H.phase!=='card')return;
  if(H.quiz){qListen();return}
+ if(H.tl){tlListen();return}
  H.phase='listen';H.answers={};H.verdicts={};H.endAt=Date.now()+25000;H.left=25;
  bcast({t:'round',cat:roundInfo(),dur:25});renderHost();
  H.timer=setInterval(()=>{
@@ -705,6 +738,7 @@ function wheelHtml(small){
 function renderHost(){
  if(MODE!=='host'||!H)return;
  if(H.quiz){renderQuizHost();return}
+ if(H.tl){renderTLHost();return}
  app.className='host';
  const ps=Object.values(H.players);
  const joinUrl=location.href.split('#')[0].split('?')[0]+'#j='+H.code;
@@ -849,6 +883,7 @@ function connectHost(){
 }
 function playerMsg(d){
  if(/^q/.test(d.t||'')&&quizPlayerMsg(d))return;
+ if(/^tl/.test(d.t||'')&&tlPlayerMsg(d))return;
  switch(d.t){
   case 'welcome':Object.assign(P,{grid:d.grid,marks:d.marks,pending:d.pending,side:d.side,phase:d.phase==='listen'?'round':'wait',cat:d.cat||null});
    if(d.phase==='listen'){P.end=Date.now()+d.left*1000;P.answer=''}renderPlayer();break;
@@ -879,6 +914,7 @@ let ptimer=null;
 function renderPlayer(){
  if(MODE!=='player'||!P)return;
  if(P.quiz){renderQuizPlayer();return}
+ if(P.tlm){renderTLPlayer();return}
  app.className='play';
  document.body.classList.add('wood');
  app.innerHTML=`<div class="topbar"><div class="who"><span class="tag">${esc(P.side||'verbinden…')}</span></div><button class="btn sm" data-act="leave">Verlaat spel</button></div>
@@ -1269,6 +1305,146 @@ function quizPlayerMsg(d){
   case 'qfinal':P.phase='final';P.stand=d.stand;break;
   default:return false}
  renderQuizPlayer();return true}
+
+/* ================== Tijdlijn (Hitster Original) ================== */
+const TDUR=30;
+const tlCard=c=>({t:cleanT(c.t),a:c.a,y:c.y});
+function newTL(target){
+ if(hostPeer)try{hostPeer.destroy()}catch{}
+ H={tl:true,target,qn:0,side:'A',players:{},phase:'lobby',card:null,used:new Set(),picks:{},answers:{},verdicts:{},ranks:[],code:null,
+    left:TDUR,err:null,timer:null,reqs:[],rotShown:0,rot:0};
+ MODE='host';startHostPeer();renderHost()}
+function tlDraw(){const src=pool().filter(c=>c.t&&c.a&&c.y);if(!src.length)return null;
+ let free=src.filter(c=>!H.used.has(c.id||c.url));if(!free.length){H.used.clear();free=src}
+ const c=free[Math.floor(Math.random()*free.length)];H.used.add(c.id||c.url);return c}
+function tlEnsure(p){if(!p.tl){const c=tlDraw();p.tl=c?[tlCard(c)]:[];p.st={ok:0,n:0,streak:0,best:0,tsum:0,tn:0}}}
+const tlStand=()=>Object.values(H.players).sort((a,b)=>(b.tl||[]).length-(a.tl||[]).length||((a.st&&a.st.tsum)||0)-((b.st&&b.st.tsum)||0));
+function tlWelcome(p){tlEnsure(p);const st=tlStand();
+ const m={t:'tlwelcome',name:p.name,tl:p.tl,target:H.target,rank:st.indexOf(p)+1,of:st.length,n:H.qn,phase:H.phase};
+ if(H.phase==='listen'){m.left=Math.max(0,(H.endAt-Date.now())/1000);m.pick=H.picks[p.name]?H.picks[p.name].g:null}
+ return m}
+A.tlnext=()=>{
+ if(!H||!H.tl||!['lobby','reveal'].includes(H.phase))return;
+ if(!Object.keys(H.players).length){alert('Er zijn nog geen spelers verbonden.');return}
+ if(tlDone()){tlFinal();return}
+ const c=tlDraw();if(!c){alert('Geen nummers beschikbaar. Kies meer muziek bij het starten.');return}
+ H.card=c;H.qn++;H.picks={};H.phase='card';H.musicHelp=false;H.musicTried=false;H.res=null;
+ bcast({t:'tlwait',msg:'🎧 Ronde '+H.qn+': luister goed…'});loadSp();renderHost()};
+const tlDone=()=>Object.values(H.players).some(p=>(p.tl||[]).length>=H.target);
+function tlListen(){
+ H.phase='listen';H.picks={};H.qStart=Date.now();H.endAt=H.qStart+TDUR*1000;H.left=TDUR;
+ bcast({t:'tlround',n:H.qn,dur:TDUR});renderHost();
+ clearInterval(H.timer);H.timer=setInterval(()=>{
+  H.left=Math.max(0,Math.ceil((H.endAt-Date.now())/1000));
+  const t=$('#tm');if(t)t.textContent=H.left;const b=$('#tbar');if(b)b.style.width=(H.left/TDUR*100)+'%';
+  if(Date.now()>=H.endAt)tlClose()},250)}
+function tlMsg(p,d){
+ if(d.t!=='tlpick'||H.phase!=='listen'||H.picks[p.name])return;
+ const g=+d.g;if(!(g>=0&&g<=(p.tl||[]).length))return;
+ H.picks[p.name]={g,t:Date.now()-H.qStart};
+ const ps=Object.values(H.players).filter(x=>x.conn);
+ if(ps.length&&ps.every(x=>H.picks[x.name]))setTimeout(()=>{if(H&&H.phase==='listen')tlClose()},700);
+ if(MODE==='host')renderHost()}
+function tlClose(){
+ if(H.phase!=='listen')return;clearInterval(H.timer);spPause();H.phase='reveal';
+ const c=tlCard(H.card);H.res={};
+ for(const p of Object.values(H.players)){tlEnsure(p);const pk=H.picks[p.name],S=p.st;let ok=false,g=null;
+  if(pk){g=pk.g;const L=g>0?p.tl[g-1].y:-1e9,R=g<p.tl.length?p.tl[g].y:1e9;ok=L<=c.y&&c.y<=R;S.n++}
+  if(ok){p.tl.splice(g,0,{...c,nw:1});S.ok++;S.streak++;S.best=Math.max(S.best,S.streak);S.tsum+=pk.t;S.tn++}else S.streak=0;
+  H.res[p.name]={ok,g,t:pk?pk.t:null}}
+ const st=tlStand();
+ for(const p of Object.values(H.players)){const r=H.res[p.name];
+  send(p,{t:'tlres',ok:r.ok,g:r.g,card:c,tl:p.tl,target:H.target,rank:st.indexOf(p)+1,of:st.length,done:tlDone()});
+  p.tl=p.tl.map(x=>{const{nw,...rest}=x;return rest})}
+ renderHost()}
+function tlFinal(){H.phase='final';const st=tlStand();bcast({t:'tlfinal',stand:st.map(p=>({name:p.name,n:(p.tl||[]).length}))});renderHost()}
+A.tlagain=()=>{if(!H)return;H.used.clear();for(const p of Object.values(H.players)){p.tl=null;tlEnsure(p)}
+ H.qn=0;H.phase='lobby';H.res=null;for(const p of Object.values(H.players))send(p,tlWelcome(p));renderHost()};
+function tlAwards(ps){
+ const out=[],by=(f,min=1)=>{let best=null,bv=null;for(const p of ps){const v=f(p);if(v==null||v<min)continue;if(bv==null||v>bv){bv=v;best=p}}return best?[best,bv]:null};
+ const add=(ic,t,r,fmt)=>{if(r)out.push(`<div class="aw"><div class="aw-i">${ic}</div><div class="aw-t">${t}</div><div class="aw-n">${esc(r[0].name)}</div><div class="aw-v">${fmt(r[1])}</div></div>`)};
+ add('⚡','Snelste vinger',by(p=>p.st&&p.st.tn?-p.st.tsum/p.st.tn:null,-1e9),v=>'gem. '+sec(-v));
+ add('🎯','Trefzeker',by(p=>p.st&&p.st.n?Math.round(100*p.st.ok/p.st.n):null),v=>v+'% goed');
+ add('🔥','Langste reeks',by(p=>p.st&&p.st.best,2),v=>v+' op rij goed');
+ add('🕰️','Oudste nummer',by(p=>(p.tl||[]).length?-Math.min(...p.tl.map(x=>x.y)):null,-1e9),v=>'uit '+(-v));
+ return out.join('')}
+function renderTLHost(){
+ app.className='host';
+ const ps=tlStand(),joinUrl=location.href.split('#')[0].split('?')[0]+'#j='+H.code;
+ const MD=i=>['🥇','🥈','🥉'][i]||(i+1)+'e';
+ const rows=ps.map((p,i)=>{const tl=p.tl||[],r=H.res&&H.res[p.name],S=p.st;
+  const chips=tl.map(x=>`<i class="tlc ${H.phase==='reveal'&&r&&r.ok&&x.y===H.card.y&&cleanT(H.card.t)===x.t?'nw':''}">${x.y}</i>`).join('');
+  return `<li><div class="qrow"><span class="qr1">${MD(i)}</span><b>${esc(p.name)}</b>
+   ${H.phase==='listen'?`<span class="tlpk ${H.picks[p.name]?'on':''}">${H.picks[p.name]?'✓ gelegd':'…'}</span>`:''}
+   ${H.phase==='reveal'&&r?`<span class="qdelta ${r.ok?'':'neg'}">${r.g==null?'—':r.ok?'✓ goed':'✗ fout'}</span>`:''}
+   <span class="qsc">${tl.length}<small>/${H.target}</small></span><span class="dot ${p.conn?'on':''}"></span></div>
+   <div class="tlrow">${chips}</div>
+   ${S&&S.n?`<div class="qstat">✔ ${S.ok}/${S.n} goed${S.tn?` · ⚡ ${sec(S.tsum/S.tn)}`:''}${S.streak>1?` · 🔥 ${S.streak}`:''}</div>`:''}</li>`}).join('');
+ let stage='';
+ if(H.err)stage=`<div class="card err">Verbindingsfout met de koppelserver (${esc(H.err)}). Controleer het internet.</div>`;
+ else if(H.phase==='lobby')stage=!H.ready?`<div class="card center mut">Verbinden…</div>`:`<div class="qrrow"><div class="qr">${qrSvg(joinUrl)}</div>
+   <div><div style="font-weight:800;font-size:18px">Spelers aanmelden</div><div class="code" style="text-align:left">${H.code}</div></div></div>
+   <div class="qrules">Iedereen krijgt één startkaart. Elke ronde leg je het nummer op je telefoon op de juiste plek in je tijdlijn: ervoor, ertussen of erna.<br>Goed gelegd? Dan mag je de kaart houden. Wie als eerste <b>${H.target} kaarten</b> heeft, wint.</div>
+   <button class="spinbtn ${ps.length?'':'wait'}" data-act="tlnext">${ps.length?'⏳ START RONDE 1':'Wacht op spelers…'}</button>`;
+ else if(H.phase==='card')stage=`<div class="qround">Ronde ${H.qn}</div>
+   ${H.card.sp?`<div id="spslot" class="spwrap"></div>${H.musicHelp?`<div class="helpmsg">👆 Tik zelf op de ▶ rechts in de speler. De tijd start vanzelf zodra je muziek hoort.</div>`:''}
+   <button class="spinbtn music" data-act="music">🎵 START DE MUZIEK</button>
+   <div style="margin-top:14px"><button class="linkbtn" data-act="listen">Muziek speelt al? Start de tijd</button></div>`
+   :`<a class="linkbtn" target="_blank" rel="noopener" href="https://open.spotify.com/search/${encodeURIComponent(H.card.t+' '+H.card.a)}">🔍 Zoek op Spotify</a><button class="spinbtn music" data-act="listen">▶ START DE TIJD</button>`}`;
+ else if(H.phase==='listen')stage=`<div class="qround">Ronde ${H.qn}</div>${H.card.sp?'<div id="spslot" class="spwrap"></div>':''}
+   <div class="big-t" id="tm">${H.left}</div><div class="bar"><i id="tbar" style="width:${H.left/TDUR*100}%"></i></div>
+   <div class="qrules">⏳ Leg het nummer op de juiste plek in je tijdlijn!</div>`;
+ else if(H.phase==='reveal'||H.phase==='final'){const n=Object.keys(H.players).length,ok=Object.values(H.res||{}).filter(r=>r.ok).length;
+  const fast=Object.entries(H.res||{}).filter(([,r])=>r.ok).sort((a,b)=>a[1].t-b[1].t)[0];
+  stage=`<div class="qround">Ronde ${H.qn}</div>
+   <div class="card qsong"><div class="qs-y">${esc(H.card.y)}${H.card.chk?' <span class="warn">⚠</span>':''}</div><div class="qs-t">${esc(cleanT(H.card.t))}</div><div class="qs-a">${esc(H.card.a)}</div></div>
+   <div class="rstat"><div class="rs"><div class="rs-l">Goed gelegd</div><div class="rs-v">${ok}<small>/${n}</small></div><div class="rs-b"><i style="width:${n?ok/n*100:0}%"></i></div></div></div>
+   ${fast?`<div class="rfast">⚡ Snelste goede plek: <b>${esc(fast[0])}</b> in ${sec(fast[1].t)}</div>`:''}
+   <button class="spinbtn ok" data-act="tlnext">${tlDone()?'🏆 EINDSTAND':'▶ VOLGENDE NUMMER'}</button>`}
+ const fin=H.phase==='final'?`<div class="overlay" style="z-index:65"><div class="card winc"><div class="logo" style="font-size:44px">EINDSTAND</div>
+   <div class="podium">${[1,0,2].filter(i=>ps[i]).map(i=>`<div class="pd pd${i}"><div class="pd-n">${esc(ps[i].name)}</div><div class="pd-s">${(ps[i].tl||[]).length} kaarten</div><div class="pd-b">${MD(i)}</div></div>`).join('')}</div>
+   ${ps.length>3?`<ol class="stand">${ps.slice(3).map((p,i)=>`<li class="rest"><span class="md">${i+4}e</span><b>${esc(p.name)}</b><em>${(p.tl||[]).length} kaarten</em></li>`).join('')}</ol>`:''}
+   <div class="awards">${tlAwards(ps)}</div>
+   <div class="row"><button class="btn pri" data-act="tlagain">Nog een keer</button><button class="btn" data-act="home">Stop</button></div></div></div>`:'';
+ app.innerHTML=`<div class="topbar"><div><b>⏳ Tijdlijn</b> <span class="tag">code ${esc(H.code)}</span> <span class="tag">doel: ${H.target} kaarten</span></div>
+  <div class="row"><button class="btn sm" data-act="join">👥 Spelers</button><button class="btn sm" data-act="home">Stop</button></div></div>
+  <div class="board qboard"><div class="qstage stage">${stage}</div><div class="qscore tlscore"><h3>Tijdlijnen</h3><ol>${rows||'<li class="mut">Nog geen spelers</li>'}</ol></div></div>
+  ${fin}${H.joinov?joinHtml(Object.values(H.players),joinUrl):''}`;
+ placeSp()}
+/* --- telefoon --- */
+function renderTLPlayer(){
+ clearInterval(ptimer);app.className='play';document.body.classList.add('wood');
+ const MD=i=>['🥇','🥈','🥉'][i-1]||i+'e';
+ const tl=P.tlc||[];let body='';
+ const card=(x,cls='')=>`<div class="tlk ${cls}"><div class="tlk-y">${esc(x.y)}</div><div class="tlk-t">${esc(x.t)}<br><small>${esc(x.a)}</small></div></div>`;
+ if(P.phase==='connecting'||P.phase==='error')body=`<div class="card center ${P.phase==='error'?'err':'mut'}">${esc(P.msg||'Verbinden…')}${P.retry?'<p><button class="btn pri" data-act="retry">↻ Opnieuw proberen</button></p>':''}</div>`;
+ else if(P.phase==='round'){
+  const gap=g=>P.pick==null?`<button class="tlgap" data-act="tlpick" data-g="${g}">＋ hier</button>`:P.pick===g?`<div class="tlk mine"><div class="tlk-y">?</div><div class="tlk-t">Jouw keuze</div></div>`:'';
+  body=`<div class="qpbar"><i id="qbar"></i></div><div class="tlhint">${P.pick==null?'Waar hoort dit nummer? Tik op <b>＋ hier</b>.':'✓ Gelegd! Wacht op de uitslag…'}</div>
+   <div class="tlist"><div class="tlend">⬆ ouder</div>${gap(0)}${tl.map((x,i)=>card(x)+gap(i+1)).join('')}<div class="tlend">⬇ nieuwer</div></div>`}
+ else if(P.phase==='res'){const R=P.res;
+  body=`<div class="card center"><div class="qbig ${R.ok?'':'neg'}">${R.g==null?'Te laat':R.ok?'✓ Goed!':'✗ Fout'}</div>
+   <div class="tlrev">${esc(R.card.t)} – ${esc(R.card.a)} · <b>${R.card.y}</b></div>
+   <div class="mut">${tl.length} van ${R.target} kaarten · je staat ${MD(R.rank)} van ${R.of}</div></div>
+   <div class="tlist"><div class="tlend">⬆ ouder</div>${tl.map(x=>card(x,x.nw?'nw':'')).join('')}<div class="tlend">⬇ nieuwer</div></div>`}
+ else if(P.phase==='final'){const me=P.stand.findIndex(s=>s.name===P.name)+1;
+  body=`<div class="card center"><div class="logo" style="font-size:34px">EINDSTAND</div><h2>${me?MD(me)+' Jij bent '+me+'e!':''}</h2><ol class="stand">${P.stand.map((s,i)=>`<li class="${i>2?'rest':''}"><span class="md">${MD(i+1)}</span><b>${esc(s.name)}</b><em>${s.n} kaarten</em></li>`).join('')}</ol></div>`}
+ else body=`<div class="card center"><div style="font-size:20px;font-weight:800">${esc(P.msg||'Wacht tot de iPad de ronde start…')}</div><div class="mut" style="margin-top:6px">${tl.length} van ${P.target||'?'} kaarten</div></div>
+   <div class="tlist"><div class="tlend">⬆ ouder</div>${tl.map(x=>card(x)).join('')}<div class="tlend">⬇ nieuwer</div></div>`;
+ app.innerHTML=`<div class="topbar"><div class="who"><span class="tag">⏳ ${esc(P.name)} · ${tl.length}/${P.target||'?'}</span></div><button class="btn sm" data-act="leave">Verlaat spel</button></div><div class="qplay">${body}</div>`;
+ if(P.phase==='round'){const tick=()=>{const l=Math.max(0,(P.end-Date.now())/1000),b=$('#qbar');if(b)b.style.width=(l/P.dur*100)+'%'};tick();ptimer=setInterval(tick,200)}}
+A.tlpick=d=>{if(!P||P.phase!=='round'||P.pick!=null)return;P.pick=+d.g;P.conn&&P.conn.send({t:'tlpick',g:+d.g});renderTLPlayer()};
+function tlPlayerMsg(d){
+ switch(d.t){
+  case 'tlwelcome':P.tlm=true;P.tlc=d.tl;P.target=d.target;
+   if(d.phase==='listen'){P.phase='round';P.dur=TDUR;P.end=Date.now()+d.left*1000;P.pick=d.pick}
+   else{P.phase='wait';P.msg=d.n?'Wacht op de volgende ronde…':'Je doet mee! Dit is je startkaart. Wacht tot de iPad ronde 1 start…'}break;
+  case 'tlwait':P.phase='wait';P.msg=d.msg;break;
+  case 'tlround':P.phase='round';P.dur=d.dur;P.end=Date.now()+d.dur*1000;P.pick=null;break;
+  case 'tlres':P.phase='res';P.res=d;P.tlc=d.tl;P.target=d.target;break;
+  case 'tlfinal':P.phase='final';P.stand=d.stand;break;
+  default:return false}
+ renderTLPlayer();return true}
 
 /* ================== Start ================== */
 (async function init(){
