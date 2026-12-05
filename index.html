@@ -389,7 +389,8 @@ svg .sp{transform-box:fill-box;transform-origin:center;animation:spk 2.2s ease-i
  box-shadow:0 30px 70px rgba(0,0,0,.8),inset 0 2px 0 rgba(255,255,255,.25),inset 0 -6px 12px rgba(0,0,0,.45)}
 .tvscreenwrap{background:linear-gradient(145deg,#2b2b2b,#0d0d0d);border-radius:20px;padding:1.2vh;box-shadow:inset 0 0 0 3px #444,inset 0 6px 14px rgba(0,0,0,.8)}
 .tvscreen{position:relative;height:var(--h);aspect-ratio:4/3;border-radius:9% / 12%;overflow:hidden;background:#000;box-shadow:inset 0 0 40px rgba(0,0,0,.9)}
-.tvscreen iframe{position:absolute;top:0;left:-16.667%;width:133.334%;height:100%;border:0;animation:crton .7s cubic-bezier(.2,.8,.2,1)}
+.tvscreen iframe{position:absolute;top:0;left:-16.667%;width:133.334%;height:100%;border:0;animation:crton .7s cubic-bezier(.2,.8,.2,1);transition:top .8s ease,left .8s ease,width .8s ease,height .8s ease}
+.tvscreen.fit iframe{top:12.5%;left:0;width:100%;height:75%}
 .tvscreen::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
 .tvscreen::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;
  background:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.10),transparent 45%),radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,.55) 100%)}
@@ -1202,14 +1203,16 @@ const qShuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Mat
 
 /* ---------- 📺 videoclip in de beeldbuis-tv ---------- */
 const tvIcon=()=>H&&H.card&&H.card.yt?`<button class="tvicon" data-act="clip" aria-label="Bekijk de videoclip"><div class="ti-box"><div class="ti-ant"><i></i><i></i></div><div class="ti-scr"><b></b></div></div><span class="ti-l">📺 Bekijk de clip</span></button>`:'';
-const TV={vol:100,paused:false};
+const TV={vol:100,paused:false,fit:true,auto:true};
 const VOLS=[100,60,30,0];
 function tvCmd(func,args){const f=document.querySelector('.tvscreen iframe');try{f&&f.contentWindow.postMessage(JSON.stringify({event:'command',func,args:args||[]}),'*')}catch{}}
 function tvSync(){const d=document.querySelector('.tvov');if(!d)return;
  const v=d.querySelector('[data-k=vol]');if(v){v.querySelector('.tvknob').style.setProperty('--r',(-120+TV.vol*2.4)+'deg');v.querySelector('small').textContent=TV.vol?TV.vol+'%':'stil'}
  const p=d.querySelector('[data-k=pause]');if(p){p.querySelector('.tvknob').style.setProperty('--r',TV.paused?'90deg':'0deg');p.querySelector('small').textContent=TV.paused?'gepauzeerd':'speelt'}
+ const b=d.querySelector('[data-k=fit]');if(b){b.querySelector('.tvknob').style.setProperty('--r',TV.fit?'-45deg':'45deg');b.querySelector('small').textContent=TV.fit?'passend':'vullend'}
+ d.querySelector('.tvscreen')?.classList.toggle('fit',TV.fit);
  d.querySelector('.tvscreen')?.classList.toggle('paused',TV.paused);d.querySelector('.tvbox')?.classList.toggle('paused',TV.paused)}
-A.clip=()=>{if(!H||!H.card||!H.card.yt)return;spPause();document.querySelector('.tvov')?.remove();const c=H.card;TV.vol=100;TV.paused=false;
+A.clip=()=>{if(!H||!H.card||!H.card.yt)return;spPause();document.querySelector('.tvov')?.remove();const c=H.card;TV.vol=100;TV.paused=false;TV.fit=true;TV.auto=true;
  const d=document.createElement('div');d.className='tvov';
  const src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(c.yt)}?autoplay=1&controls=0&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&disablekb=1&fs=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
  d.innerHTML=`<div class="tvbox"><div class="tvscreenwrap"><div class="tvscreen"><iframe src="${src}" allow="autoplay; encrypted-media" title="Videoclip"></iframe>
@@ -1218,13 +1221,18 @@ A.clip=()=>{if(!H||!H.card||!H.card.yt)return;spPause();document.querySelector('
    <button class="tvpwr" data-act="clipoff" aria-label="Zet de tv uit"><span class="pb"></span><span class="led"></span><span class="tvlab">Aan / uit</span></button>
    <div class="tvgrill"></div>
    <button class="tvctl" data-act="clipvol" data-k="vol"><span class="tvknob"></span><span class="tvlab">Volume<small>100%</small></span></button>
+   <button class="tvctl" data-act="clipfit" data-k="fit"><span class="tvknob"></span><span class="tvlab">Beeld<small>passend</small></span></button>
    <button class="tvctl" data-act="clippause" data-k="pause"><span class="tvknob"></span><span class="tvlab">Pauze<small>speelt</small></span></button></div></div>`;
  document.body.appendChild(d);tvSync();
  const f=d.querySelector('iframe');f.addEventListener('load',()=>{try{f.contentWindow.postMessage(JSON.stringify({event:'listening'}),'*')}catch{}})};
 A.clipvol=()=>{TV.vol=VOLS[(VOLS.indexOf(TV.vol)+1)%VOLS.length];if(TV.vol){tvCmd('unMute');tvCmd('setVolume',[TV.vol])}else tvCmd('mute');tvSync()};
+A.clipfit=()=>{TV.auto=false;TV.fit=!TV.fit;tvSync()};
 A.clippause=()=>{TV.paused=!TV.paused;tvCmd(TV.paused?'pauseVideo':'playVideo');tvSync()};
 window.addEventListener('message',e=>{if(!/youtube/.test(e.origin||''))return;let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data}catch{return}
- const st=d&&d.info&&d.info.playerState;if(st===1||st===2){TV.paused=st===2;tvSync()}});
+ const i=d&&d.info;if(!i)return;const st=i.playerState;if(st===1||st===2){TV.paused=st===2;tvSync()}
+ const t=i.currentTime;
+ // reclame vooraf: de clip zelf staat dan nog op 0 s; pas als de clip echt loopt, gaat het beeld vullend
+ if(TV.auto&&TV.fit&&t!=null&&t>0.6&&(st==null||st===1)){TV.fit=false;tvSync()}});
 A.clipoff=()=>{const d=document.querySelector('.tvov');if(!d||d.dataset.closing)return;d.dataset.closing=1;d.querySelector('.tvpwr')?.classList.add('down');tvCmd('pauseVideo');
  setTimeout(()=>d.querySelector('.tvscreen')?.classList.add('off'),180);setTimeout(()=>d.remove(),700)};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')A.clipoff()});
