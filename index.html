@@ -371,17 +371,20 @@ svg .sp{transform-box:fill-box;transform-origin:center;animation:spk 2.2s ease-i
 .tlrev{font-size:16px;margin:6px 0 4px}
 
 /* ---------- 📺 beeldbuis-tv voor de videoclip ---------- */
-.songrow{display:flex;gap:14px;align-items:stretch;justify-content:center;max-width:100%}
-.songrow>.card{flex:0 1 auto;min-width:0;margin:0}
-.tvicon{flex:0 0 auto;width:clamp(130px,19vh,190px);border:0;padding:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;animation:tvpulse 2.2s ease-in-out infinite}
-.tvicon .ti-box{position:relative;width:100%;aspect-ratio:5/4;border-radius:16px;padding:9%;background:repeating-linear-gradient(92deg,#7a4a22 0 6px,#6a3d1a 6px 9px,#84532a 9px 15px);box-shadow:0 0 0 3px #ffd36b,0 0 22px rgba(255,200,90,.75),inset 0 2px 0 rgba(255,255,255,.3)}
-.tvicon .ti-scr{width:100%;height:100%;border-radius:18% / 22%;background:radial-gradient(ellipse at 35% 30%,#9ee7ff,#1b6f9a 55%,#0b2d40);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 14px rgba(0,0,0,.7)}
-.tvicon .ti-scr b{width:0;height:0;border-style:solid;border-width:20px 0 20px 32px;border-color:transparent transparent transparent #fff;filter:drop-shadow(0 0 6px #fff);margin-left:6px}
-.tvicon .ti-ant{position:absolute;left:50%;top:3px;width:0;height:0}.tvicon .ti-ant i{position:absolute;bottom:0;width:3px;height:24px;background:#ddd;border-radius:2px;transform-origin:bottom}.tvicon .ti-ant i:first-child{transform:rotate(-30deg)}.tvicon .ti-ant i:last-child{transform:rotate(30deg)}
-.tvicon .ti-l{font-weight:900;font-size:clamp(14px,2.1vh,19px);color:#3b2208;background:linear-gradient(#ffe39a,#ffc23d);padding:6px 14px;border-radius:999px;box-shadow:0 0 14px rgba(255,200,90,.6);white-space:nowrap}
-.tvicon:active{transform:scale(.95)}
-@keyframes tvpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-@media (max-width:640px){.songrow{flex-direction:column;align-items:center}.tvicon{width:120px}}
+.songrow{display:flex;align-items:stretch;gap:0;width:min(100%,820px);margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.songrow>.card{flex:1 1 auto;min-width:0;margin:0;background:none;border:0;border-radius:0;box-shadow:none;display:flex;flex-direction:column;justify-content:center}
+.stage .songrow{width:100%}
+.qstage>.rstat,.qstage>.rfast{width:min(100%,820px)}
+.qstage>.rfast{display:block;text-align:center;box-sizing:border-box}
+.cliptile{flex:0 0 34%;max-width:280px;border:0;margin:0;padding:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+ background:linear-gradient(160deg,#3a2414,#20140b);border-left:1px solid var(--line);color:#ffe9c7;font:inherit;-webkit-tap-highlight-color:transparent;transition:filter .15s}
+.cliptile .ct-scr{position:relative;width:100%;aspect-ratio:4/3;border-radius:14% / 18%;background:radial-gradient(ellipse at 40% 35%,#4fc3ff 0%,#1a6f9e 45%,#0a2638 100%);
+ box-shadow:0 0 0 5px #120c07,0 0 0 7px #8a5a2c,0 0 24px rgba(79,195,255,.35),inset 0 0 24px rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.cliptile .ct-scr::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px)}
+.cliptile .ct-scr b{position:relative;width:0;height:0;border-style:solid;border-width:22px 0 22px 36px;border-color:transparent transparent transparent #fff;margin-left:8px;filter:drop-shadow(0 0 8px rgba(255,255,255,.8))}
+.cliptile .ct-l{font-weight:900;font-size:clamp(15px,2.2vh,20px);color:#ffd36b;letter-spacing:.02em}
+.cliptile:hover,.cliptile:active{filter:brightness(1.15)}
+@media (max-width:640px){.songrow{flex-direction:column}.cliptile{flex:none;max-width:none;border-left:0;border-top:1px solid var(--line);flex-direction:row}.cliptile .ct-scr{width:90px}}
 .tvov{position:fixed;inset:0;z-index:90;background:#070403;display:flex;align-items:center;justify-content:center;animation:tvfade .35s ease;overflow:hidden}
 @keyframes tvfade{from{opacity:0}to{opacity:1}}
 .tvbox{--h:min(calc(100vh - 6vh), calc((100vw - 3vw - 150px) * .75));position:relative;display:flex;gap:1.2vh;padding:1.6vh;border-radius:26px;
@@ -1202,7 +1205,7 @@ const QDUR=30;
 const qShuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- 📺 videoclip in de beeldbuis-tv ---------- */
-const tvIcon=()=>H&&H.card&&H.card.yt?`<button class="tvicon" data-act="clip" aria-label="Bekijk de videoclip"><div class="ti-box"><div class="ti-ant"><i></i><i></i></div><div class="ti-scr"><b></b></div></div><span class="ti-l">📺 Bekijk de clip</span></button>`:'';
+const tvIcon=()=>H&&H.card&&H.card.yt?`<button class="cliptile" data-act="clip" aria-label="Bekijk de videoclip"><span class="ct-scr"><b></b></span><span class="ct-l">📺 Bekijk de clip</span></button>`:'';
 const TV={vol:100,paused:false,fit:true,auto:true};
 const VOLS=[100,60,30,0];
 function tvCmd(func,args){const f=document.querySelector('.tvscreen iframe');try{f&&f.contentWindow.postMessage(JSON.stringify({event:'command',func,args:args||[]}),'*')}catch{}}
