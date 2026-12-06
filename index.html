@@ -1232,7 +1232,7 @@ function tvSync(){const d=document.querySelector('.tvov');if(!d)return;
  const b=d.querySelector('[data-k=fit]');if(b){b.querySelector('.tvknob').style.setProperty('--r',TV.fit?'-45deg':'45deg');b.querySelector('small').textContent=TV.fit?'passend':'vullend'}
  d.querySelector('.tvscreen')?.classList.toggle('fit',TV.fit);
  d.querySelector('.tvscreen')?.classList.toggle('paused',TV.paused);d.querySelector('.tvbox')?.classList.toggle('paused',TV.paused)}
-function tvOpen(c){if(!c||!c.yt)return;spPause();document.querySelector('.tvov')?.remove();TV.vol=100;TV.paused=false;TV.fit=true;TV.auto=true;
+function tvOpen(c){if(!c||!c.yt)return;spPause();document.querySelector('.tvov')?.remove();TV.vol=100;TV.paused=false;TV.userPaused=false;TV.fit=true;TV.auto=true;
  const d=document.createElement('div');d.className='tvov';
  const src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(c.yt)}?autoplay=1&controls=0&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&disablekb=1&fs=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
  d.innerHTML=`<div class="tvbox"><div class="tvscreenwrap"><div class="tvscreen"><iframe src="${src}" allow="autoplay; encrypted-media" title="Videoclip"></iframe>
@@ -1245,7 +1245,10 @@ function tvOpen(c){if(!c||!c.yt)return;spPause();document.querySelector('.tvov')
    <button class="tvctl" data-act="clippause" data-k="pause"><span class="tvknob"></span><span class="tvlab">Pauze<small>speelt</small></span></button>
    ${TV.list?`<button class="tvctl tvskip" data-act="tvskip" aria-label="Volgende clip"><span class="tvknob"></span><span class="tvlab">Skip<small>${TV.i+1} / ${TV.list.length}</small></span></button>`:''}</div></div>`;
  document.body.appendChild(d);tvSync();
- const f=d.querySelector('iframe');f.addEventListener('load',()=>{try{f.contentWindow.postMessage(JSON.stringify({event:'listening'}),'*')}catch{}})}
+ const f=d.querySelector('iframe');TV.playing=false;
+ f.addEventListener('load',()=>{try{f.contentWindow.postMessage(JSON.stringify({event:'listening'}),'*')}catch{}
+  /* autoplay afdwingen: sommige browsers (iPad) starten een nieuwe clip niet vanzelf */
+  [300,900,1800,3000,4500].forEach(ms=>setTimeout(()=>{if(d.isConnected&&!TV.playing&&!TV.userPaused)tvCmd('playVideo')},ms))})}
 A.clip=()=>{TV.list=null;tvOpen(H&&H.card)};
 A.clipsong=d=>{TV.list=null;tvOpen(H&&H.played&&H.played[+d.i])};
 function tvNext(){if(!TV.list)return;TV.i=(TV.i+1)%TV.list.length;tvOpen(TV.list[TV.i])}
@@ -1254,9 +1257,9 @@ A.tvstart=()=>{const l=qShuffle(pool().filter(c=>c.yt));if(!l.length){alert('Gee
 A.tvsetup=()=>{localStorage.hb_mode='tv';renderSetup()};
 A.clipvol=()=>{TV.vol=VOLS[(VOLS.indexOf(TV.vol)+1)%VOLS.length];if(TV.vol){tvCmd('unMute');tvCmd('setVolume',[TV.vol])}else tvCmd('mute');tvSync()};
 A.clipfit=()=>{TV.auto=false;TV.fit=!TV.fit;tvSync()};
-A.clippause=()=>{TV.paused=!TV.paused;tvCmd(TV.paused?'pauseVideo':'playVideo');tvSync()};
+A.clippause=()=>{TV.paused=!TV.paused;TV.userPaused=TV.paused;tvCmd(TV.paused?'pauseVideo':'playVideo');tvSync()};
 window.addEventListener('message',e=>{if(!/youtube/.test(e.origin||''))return;let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data}catch{return}
- const i=d&&d.info;if(!i)return;const st=i.playerState;if(st===0&&TV.list){tvNext();return}if(st===1||st===2){TV.paused=st===2;tvSync()}
+ const i=d&&d.info;if(!i)return;const st=i.playerState;if(st===0&&TV.list){tvNext();return}if(st===1)TV.playing=true;if(st===1||st===2){TV.paused=st===2;tvSync()}
 });
 A.clipoff=()=>{const d=document.querySelector('.tvov');if(!d||d.dataset.closing)return;d.dataset.closing=1;TV.list=null;d.querySelector('.tvpwr')?.classList.add('down');tvCmd('pauseVideo');
  setTimeout(()=>d.querySelector('.tvscreen')?.classList.add('off'),180);setTimeout(()=>d.remove(),700)};
