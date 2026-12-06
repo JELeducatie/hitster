@@ -225,6 +225,27 @@ def via_album(t, a):
         if ids: break
     return ids
 
+def via_artist(t, a):
+    # Wikidata-artiest met Spotify-artiest-id (P1902) -> top 10 nummers in Spotify-embed
+    ids = []
+    for name in dict.fromkeys([str(a).split(',')[0], re.split(r' & | and | feat', str(a))[0]]):
+        r = wd_api({'action': 'wbsearchentities', 'search': name, 'language': 'en', 'type': 'item', 'limit': 5}); time.sleep(0.5)
+        qs = [x['id'] for x in r.get('search', []) if n(x.get('label', '')) == n(name)]
+        if not qs: continue
+        for e in wd_entities(qs).values():
+            for aid in [v for v in claim_vals(e, 'P1902') if isinstance(v, str)][:1]:
+                try:
+                    h = get('https://open.spotify.com/embed/artist/' + aid, 'Mozilla/5.0')
+                    m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', h, re.S)
+                    tl = json.loads(m.group(1))['props']['pageProps']['state']['data']['entity'].get('trackList', [])
+                except Exception: continue
+                for tr in tl:
+                    if n(tr.get('title', '')).startswith(n(clean_title(t))) and 'live' not in tr.get('title', '').lower() and tr.get('uri'):
+                        ids.append(tr['uri'].rsplit(':', 1)[-1])
+                time.sleep(0.4)
+        if ids: break
+    return ids
+
 lk = cached(f'lookup-{ED}.json', lambda: {})
 todo = [m for m in missing if LO <= m[0] <= HI]
 for k, (pos, t, a) in enumerate(todo):
@@ -242,7 +263,7 @@ for k, (pos, t, a) in enumerate(todo):
                     rec['sp'] = tid; rec['sy'] = s['sy']; return True
         if not tryids((w or {}).get('sp', [])):
             rec['isrc_done'] = 1
-            if not tryids(via_isrc(t, a)): tryids(via_album(t, a))
+            if not tryids(via_isrc(t, a)) and not tryids(via_artist(t, a)): tryids(via_album(t, a))
         time.sleep(1.1); rec['my'] = mb_year(t, a)
     except Exception as e:
         rec['err'] = str(e)[:80]
@@ -275,6 +296,12 @@ for c in K:
     if y: c['y'] = y
     if ok: c.pop('chk', None)
     else: c['chk'] = 1
+# handmatige jaarcorrecties (tools/top2000-correcties.json) gaan altijd voor
+CORR = os.path.join(ROOT, 'tools', 'top2000-correcties.json')
+if os.path.exists(CORR):
+    cj = json.load(open(CORR))
+    for c in K:
+        if c.get('id') in cj: c['y'] = cj[c['id']]['y']; c.pop('chk', None)
 json.dump(K, open(KAART, 'w'), ensure_ascii=False, separators=(',', ':'))
 rep = os.path.join(ROOT, 'tools', f'top2000-{ED}-rapport.txt')
 with open(rep, 'a') as f:

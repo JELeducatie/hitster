@@ -125,3 +125,166 @@ Als onzeker gemarkeerd: Voor Haar, Heyah Mama, Annabel, Here I Go Again, Blijf B
 Bewust NIET naar NPO gezet (NPO noemt heruitgave): Stand By Me 1962, Somebody To Love 1976, Think 1968, Lola 1970, Summer Of '69 1984.
 Top 100 nog zonder Spotify-link (11): Over De Muur, De Waarheid, Dochters, Rood, Afscheid Nemen Bestaat Niet,
   De Bestemming, Ik Leef Niet Meer Voor Jou, Impossible (Abbey Road), Fool's Overture, School, Old And Wise.
+
+=== 2026-12-06 00:06 · plek 101-300 ===
+toegevoegd: 80
+  + # 102 Angie – The Rolling Stones (1973)
+  + # 103 Wuthering Heights – Kate Bush (1978)
+  + # 107 Knights Of Cydonia – Muse (2006)
+  + # 115 Sonne – Rammstein (2001)
+  + # 117 Sunday Bloody Sunday – U2 (1985)
+  + # 119 Suspicious Minds – Elvis Presley (1969)  ⚠ jaar onzeker
+  + # 120 Chasing Cars – Snow Patrol (2006)
+  + # 122 Money For Nothing – Dire Straits (1985)
+  + # 135 Landslide – Fleetwood Mac (1975)
+  + # 136 Fortunate Son – Creedence Clearwater Revival (1969)
+  + # 138 Kleine Jongen – Andre Hazes (1990)
+  + # 139 The Pretender – Foo Fighters (2007)
+  + # 142 Billie Jean – Michael Jackson (1983)
+  + # 143 A Whiter Shade Of Pale – Procol Harum (1967)
+  + # 145 The Emptiness Machine – Linkin Park (2024)
+  + # 146 Sympathy For The Devil – The Rolling Stones (1973)
+  + # 147 Somewhere Only We Know – Keane (2004)  ⚠ jaar onzeker
+  + # 149 Forever Young – Alphaville (1984)
+  + # 154 Fields Of Gold – Sting (1993)
+  + # 156 Streets Of Philadelphia – Bruce Springsteen (1994)
+  + # 161 Into My Arms – Nick Cave & The Bad Seeds (1996)
+  + # 162 Numb – Linkin Park (2003)
+  + # 166 The House Of The Rising Sun – The Animals (1964)
+  + # 169 Thriller – Michael Jackson (1983)
+  + # 171 Earth Song – Michael Jackson (1995)
+  + # 172 Tears In Heaven – Eric Clapton (1992)
+  + # 173 Sign Of The Times – Harry Styles (2017)
+  + # 174 Insomnia – Faithless (1996)
+  + # 175 Islands In The Stream – Kenny Rogers & Dolly Parton (1983)
+  + # 176 Space Oddity – David Bowie (1969)
+  + # 178 (Sittin' On) The Dock Of The Bay – Otis Redding (1968)
+  + # 179 Lopen Tot De Zon Komt – Acda en De Munnik (1997)
+  + # 185 Dream On – Aerosmith (1973)
+  + # 187 Killer Queen – Queen (1974)
+  + # 188 Silver Springs – Fleetwood Mac (1976)
+  + # 191 Fade To Black – Metallica (1984)
+  + # 195 Free Bird – Lynyrd Skynyrd (1974)
+  + # 200 Echoes – Pink Floyd (1971)
+  + # 202 Come As You Are – Nirvana (1991)
+  + # 203 Everybody Wants To Rule The World – Tears For Fears (1985)
+  + # 205 The Last Resort – Eagles (1976)
+  + # 206 Niemand In De Stad – De Dijk (1989)
+  + # 207 Where The Streets Have No Name – U2 (1987)
+  + # 211 Linger – The Cranberries (1993)
+  + # 216 Bad – U2 (1984)
+  + # 218 No More Tears – Ozzy Osbourne (1990)
+  + # 224 Kayleigh – Marillion (1985)
+  + # 225 Street Spirit (Fade Out) – Radiohead (1995)
+  + # 230 My Immortal – Evanescence (2003)
+  + # 232 Hey Jude – The Beatles (1968)
+  + # 237 Born Slippy – Underworld (1996)
+  + # 239 Born To Run – Bruce Springsteen (1975)
+  + # 240 Dansen Op De Vulkaan – De Dijk (1987)
+  + # 241 Whole Lotta Love – Led Zeppelin (1969)
+  + # 242 My Boy – Elvis Presley (1975)
+  + # 243 Don't You (Forget About Me) – Simple Minds (1985)
+  + # 245 The Unforgiven – Metallica (1991)
+  + # 247 Angel Of Death – Slayer (1986)
+  + # 249 In The Ghetto – Elvis Presley (1969)
+  + # 251 Bad Moon Rising – Creedence Clearwater Revival (1969)
+  + # 260 Three Little Birds – Bob Marley & The Wailers (1977)
+  + # 262 We Will Rock You – Queen (1977)
+  + # 263 Tijd Verliezen – Racoon (2021)
+  + # 266 Lay All Your Love On Me – ABBA (1980)
+  + # 269 Video Games – Lana Del Rey (2011)
+  + # 270 All Too Well (10 Minute Version) – Taylor Swift (2021)
+  + # 273 These Are The Days Of Our Lives – Queen (1991)
+  + # 276 Tougher Than The Rest – Bruce Springsteen (1987)
+  + # 278 My Hometown – Bruce Springsteen (1985)
+  + # 280 The Rose – Bette Midler (1980)
+  + # 281 Songbird – Fleetwood Mac (1977)
+  + # 282 The Unforgettable Fire – U2 (1984)
+  + # 284 Engel – Rammstein (1997)
+  + # 286 California Dreamin' – The Mamas & The Papas (1966)
+  + # 289 Someone Like You – Adele (2011)
+  + # 291 Kashmir – Led Zeppelin (1975)
+  + # 294 Man In The Mirror – Michael Jackson (1988)
+  + # 295 Black Hole Sun – Soundgarden (1994)
+  + # 296 Livin' On A Prayer – Bon Jovi (1986)
+  + # 300 Rocket Man – Elton John (1972)
+niet gelukt: 32
+  - # 105 Another 45 Miles (Naked) – Golden Earring: geen Spotify-link
+  - # 114 Pastorale – Ramses Shaffy & Liesbeth List: geen Spotify-link
+  - # 116 Zij – Marco Borsato: geen Spotify-link
+  - # 118 Another Brick In The Wall – Pink Floyd: geen Spotify-link
+  - # 127 Margherita – Marco Borsato: geen Spotify-link
+  - # 128 Troy – Sinead O'Connor: geen Spotify-link
+  - # 132 Phantom Of The Opera – Floor Jansen & Henk Poort: geen Spotify-link
+  - # 134 Tennessee Whiskey – Chris Stapleton: geen Spotify-link
+  - # 164 Foto Van Vroeger – Rob de Nijs: geen Spotify-link
+  - # 167 Gotta Catch 'Em All (Pokemon Theme Song) – Jason Paige: geen Spotify-link
+  - # 177 Nights In White Satin – The Moody Blues: geen Spotify-link
+  - # 181 Fragile – Sting: geen Spotify-link
+  - # 184 She's Always A Woman – Billy Joel: geen Spotify-link
+  - # 189 Oude Maasweg – The Amazing Stroopwafels: geen Spotify-link
+  - # 190 Voila – Barbara Pravi: geen Spotify-link
+  - # 192 Little Lies – Fleetwood Mac: geen Spotify-link
+  - # 209 Music – John Miles: geen Spotify-link
+  - # 210 Goodnight Saigon – Billy Joel: geen Spotify-link
+  - # 213 Bed Of Roses (Albumversie) – Bon Jovi: geen Spotify-link
+  - # 217 Vienna – Billy Joel: geen Spotify-link
+  - # 221 Sorry – Kyteman: geen Spotify-link
+  - # 228 Sara (Albumversie) – Fleetwood Mac: geen Spotify-link
+  - # 244 Uncharted – Kensington: geen Spotify-link
+  - # 252 Zo Stil – BLØF: geen Spotify-link
+  - # 253 She Sells Sanctuary – The Cult: geen Spotify-link
+  - # 257 November – Rowwen Hèze: geen Spotify-link
+  - # 261 The Logical Song – Supertramp: geen Spotify-link
+  - # 272 Banger Hart – Rob de Nijs: geen Spotify-link
+  - # 275 Lightning Crashes – Live: geen Spotify-link
+  - # 277 Hallelujah – Leonard Cohen: geen Spotify-link
+  - # 287 De Bom – Doe Maar: geen Spotify-link
+  - # 288 De Peel In Brand – Rowwen Hèze: geen Spotify-link
+
+=== 2026-12-06 01:00 · plek 1-300 ===
+toegevoegd: 24
+  + #  53 Rood – Marco Borsato (2006)
+  + #  73 School – Supertramp (1974)
+  + #  82 Afscheid Nemen Bestaat Niet – Marco Borsato (2003)
+  + #  85 Old And Wise – The Alan Parsons Project (1982)
+  + #  90 De Bestemming – Marco Borsato (1998)
+  + #  93 Ik Leef Niet Meer Voor Jou – Marco Borsato (1996)
+  + # 105 Another 45 Miles (Naked) – Golden Earring (1992)  ⚠ jaar onzeker
+  + # 118 Another Brick In The Wall – Pink Floyd (1979)
+  + # 128 Troy – Sinead O'Connor (1987)
+  + # 132 Phantom Of The Opera – Floor Jansen & Henk Poort (2019)
+  + # 134 Tennessee Whiskey – Chris Stapleton (2015)
+  + # 177 Nights In White Satin – The Moody Blues (1968)
+  + # 181 Fragile – Sting (1988)
+  + # 184 She's Always A Woman – Billy Joel (1978)
+  + # 189 Oude Maasweg – The Amazing Stroopwafels (1982)
+  + # 190 Voila – Barbara Pravi (2021)
+  + # 192 Little Lies – Fleetwood Mac (1987)
+  + # 209 Music – John Miles (1976)
+  + # 213 Bed Of Roses – Bon Jovi (1993)
+  + # 217 Vienna – Billy Joel (1977)
+  + # 253 She Sells Sanctuary – The Cult (1986)
+  + # 261 The Logical Song – Supertramp (1979)
+  + # 275 Lightning Crashes – Live (1995)
+  + # 277 Hallelujah – Leonard Cohen (1984)
+niet gelukt: 19
+  - #  29 Over De Muur – Klein Orkest: geen Spotify-link
+  - #  35 De Waarheid – Marco Borsato: geen Spotify-link
+  - #  45 Impossible (Orchestral Version Live at Abbey Road) – Nothing But Thieves: geen Spotify-link
+  - #  47 Dochters – Marco Borsato: geen Spotify-link
+  - #  56 Fool's Overture – Supertramp: geen Spotify-link
+  - # 114 Pastorale – Ramses Shaffy & Liesbeth List: geen Spotify-link
+  - # 116 Zij – Marco Borsato: geen Spotify-link
+  - # 127 Margherita – Marco Borsato: geen Spotify-link
+  - # 164 Foto Van Vroeger – Rob de Nijs: geen Spotify-link
+  - # 167 Gotta Catch 'Em All (Pokemon Theme Song) – Jason Paige: geen Spotify-link
+  - # 210 Goodnight Saigon – Billy Joel: geen Spotify-link
+  - # 221 Sorry – Kyteman: geen Spotify-link
+  - # 228 Sara (Albumversie) – Fleetwood Mac: geen Spotify-link
+  - # 244 Uncharted – Kensington: geen Spotify-link
+  - # 252 Zo Stil – BLØF: geen Spotify-link
+  - # 257 November – Rowwen Hèze: geen Spotify-link
+  - # 272 Banger Hart – Rob de Nijs: geen Spotify-link
+  - # 287 De Bom – Doe Maar: geen Spotify-link
+  - # 288 De Peel In Brand – Rowwen Hèze: geen Spotify-link
