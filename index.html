@@ -400,12 +400,12 @@ svg .sp{transform-box:fill-box;transform-origin:center;animation:spk 2.2s ease-i
 .tvscreen.off iframe,.tvscreen.off .tvtitle{animation:crtoff .45s ease-in forwards}
 .tvscreen.paused::before{background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 1px,transparent 1px 3px)}
 .tvtitle{position:absolute;left:7%;bottom:9%;z-index:4;pointer-events:none;max-width:80%;font-family:"Arial Black","Helvetica Neue",Arial,sans-serif;color:#fff;
- text-shadow:3px 3px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,0 0 12px rgba(0,0,0,.6);animation:tvtitle 9s ease forwards;line-height:1.05}
+ text-shadow:3px 3px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,0 0 12px rgba(0,0,0,.6);animation:tvtitle 9s ease forwards;line-height:1.05;transform-origin:left bottom}
 .tvtitle .tt-a{font-size:calc(var(--h) * .045);font-weight:900;color:#ffe14a;letter-spacing:.02em;text-transform:uppercase}
 .tvtitle .tt-t{font-size:calc(var(--h) * .065);font-weight:900}
 .tvtitle .tt-y{font-size:calc(var(--h) * .04);font-weight:900;color:#9fe8ff;margin-top:.3em}
-.tvscreen.paused .tvtitle{animation:none;opacity:1}
-@keyframes tvtitle{0%{opacity:0;transform:translateX(-12px)}8%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0}}
+.tvscreen.paused .tvtitle{animation:none;opacity:1;transform:none}
+@keyframes tvtitle{0%{opacity:0;transform:translateX(-12px)}8%{opacity:1;transform:none}80%{opacity:1;transform:none}100%{opacity:.95;transform:scale(.62)}}
 @keyframes crton{0%{transform:scale(1,.004);filter:brightness(6)}45%{transform:scale(1,.004);filter:brightness(6)}100%{transform:scale(1,1);filter:brightness(1)}}
 @keyframes crtoff{0%{transform:scale(1,1)}60%{transform:scale(1,.004);filter:brightness(5)}100%{transform:scale(0,0);filter:brightness(8)}}
 .tvside{width:118px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:2.2vh 0 2.6vh;border-radius:14px;background:linear-gradient(180deg,#d9c7a3,#b49c72);box-shadow:inset 0 2px 4px rgba(0,0,0,.4)}
