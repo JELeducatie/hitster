@@ -1480,7 +1480,7 @@ function tlClose(){
   p.tl=p.tl.map(x=>{const{nw,...rest}=x;return rest})}
  renderHost()}
 function tlFinal(){H.phase='final';const st=tlStand();bcast({t:'tlfinal',stand:st.map(p=>({name:p.name,n:(p.tl||[]).length}))});renderHost()}
-A.tlagain=()=>{if(!H)return;H.used.clear();for(const p of Object.values(H.players)){p.tl=null;tlEnsure(p)}
+A.tlagain=()=>{if(!H)return;H.used.clear();H.played=[];for(const p of Object.values(H.players)){p.tl=null;tlEnsure(p)}
  H.qn=0;H.phase='lobby';H.res=null;for(const p of Object.values(H.players))send(p,tlWelcome(p));renderHost()};
 function tlAwards(ps){
  const out=[],by=(f,min=1)=>{let best=null,bv=null;for(const p of ps){const v=f(p);if(v==null||v<min)continue;if(bv==null||v>bv){bv=v;best=p}}return best?[best,bv]:null};
@@ -1523,11 +1523,11 @@ function renderTLHost(){
    <div class="rstat"><div class="rs"><div class="rs-l">Goed gelegd</div><div class="rs-v">${ok}<small>/${n}</small></div><div class="rs-b"><i style="width:${n?ok/n*100:0}%"></i></div></div></div>
    ${fast?`<div class="rfast">⚡ Snelste goede plek: <b>${esc(fast[0])}</b> in ${sec(fast[1].t)}</div>`:''}
    <button class="spinbtn ok" data-act="tlnext">${tlDone()?'🏆 EINDSTAND':'▶ VOLGENDE NUMMER'}</button>`}
- const fin=H.phase==='final'?`<div class="overlay" style="z-index:65"><div class="card winc"><div class="logo" style="font-size:44px">EINDSTAND</div>
+ const fin=H.phase==='final'?`<div class="overlay" style="z-index:65"><div class="fin3">${finSide(0)}<div class="card winc"><div class="logo" style="font-size:44px">EINDSTAND</div>
    <div class="podium">${[1,0,2].filter(i=>ps[i]).map(i=>`<div class="pd pd${i}"><div class="pd-n">${esc(ps[i].name)}</div><div class="pd-s">${(ps[i].tl||[]).length} kaarten</div><div class="pd-b">${MD(i)}</div></div>`).join('')}</div>
    ${ps.length>3?`<ol class="stand">${ps.slice(3).map((p,i)=>`<li class="rest"><span class="md">${i+4}e</span><b>${esc(p.name)}</b><em>${(p.tl||[]).length} kaarten</em></li>`).join('')}</ol>`:''}
    <div class="awards">${tlAwards(ps)}</div>
-   <div class="row"><button class="btn pri" data-act="tlagain">Nog een keer</button><button class="btn" data-act="home">Stop</button></div></div></div>`:'';
+   <div class="row"><button class="btn pri" data-act="tlagain">Nog een keer</button><button class="btn" data-act="home">Stop</button></div></div>${finSide(1)}</div></div>`:'';
  app.innerHTML=`<div class="topbar"><div><b>⏳ Tijdlijn</b> <span class="tag">code ${esc(H.code)}</span> <span class="tag">doel: ${H.target} kaarten</span></div>
   <div class="row"><button class="btn sm" data-act="join">👥 Spelers</button><button class="btn sm" data-act="home">Stop</button></div></div>
   <div class="board qboard"><div class="qstage stage">${stage}</div><div class="qscore tlscore"><h3>Tijdlijnen</h3><ol>${rows||'<li class="mut">Nog geen spelers</li>'}</ol></div></div>
