@@ -427,6 +427,18 @@ svg .sp{transform-box:fill-box;transform-origin:center;animation:spk 2.2s ease-i
 .tvpwr.down .led{background:#4a1512;box-shadow:none}
 @keyframes tvblink{50%{opacity:.3}}
 @media (orientation:portrait){.tvbox{--h:calc((100vw - 10vw) * .75);flex-direction:column}.tvside{width:auto;flex-direction:row;padding:1.6vh 4vw;gap:4vw}.tvside .tvbrand{display:block}.tvgrill{flex:1;height:7vh;margin:0}}
+
+.tvskip .tvknob{display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ffe08a,#b8791c 70%);color:#2a1b05;font-size:clamp(20px,3.6vh,32px)}
+.tvskip .tvknob::after{content:"⏭";position:static;width:auto;height:auto;background:none;transform:none}
+.fin3{display:flex;gap:16px;align-items:center;justify-content:center;width:100%;max-height:100%}
+.finside{flex:1 1 0;max-width:270px;display:flex;flex-direction:column;gap:8px;max-height:92vh;overflow:auto;align-self:center}
+.finside h4{margin:0 0 2px;font:900 15px system-ui;color:#ffd36b;letter-spacing:.06em;text-transform:uppercase;text-align:center}
+.fsong{appearance:none;border:2px solid #000;border-radius:14px;background:linear-gradient(180deg,#2a2236,#17121f);color:#fff;font:inherit;padding:9px 11px;cursor:pointer;display:flex;align-items:center;gap:9px;text-align:left;box-shadow:inset 0 0 0 2px #ffffff14}
+.fsong:active{transform:scale(.97)}.fsong.no{opacity:.45;cursor:default}
+.fs-n{flex:none;width:26px;height:26px;border-radius:50%;background:#ffd36b;color:#2a1b05;font-weight:900;display:grid;place-items:center;font-size:13px}
+.fs-x{flex:1;min-width:0}.fs-x b{display:block;font-size:14px;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fs-x small{display:block;opacity:.75;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fs-p{font-size:22px}
+@media (max-width:900px){.fin3{flex-direction:column;overflow:auto;max-height:100%}.finside{max-width:none;width:100%;flex-direction:row;flex-wrap:wrap;max-height:none;overflow:visible}.finside h4{width:100%}.fsong{flex:1 1 220px}.overlay{align-items:flex-start;overflow:auto}}
 </style>
 </head>
 <body>
@@ -558,6 +570,7 @@ function renderHome(){
   <div class="doors">
    ${(()=>{try{const l=JSON.parse(localStorage.hb_last||'null');if(l&&Date.now()-l.t<8*36e5)return `<button class="door resume" data-act="resume"><span>↩</span><b>Terug naar je spel</b><small>${esc(l.name)} · spel ${esc(l.code)}</small></button>`}catch{}return''})()}
    <button class="door pri" data-act="setup"><span>🎲</span><b>Nieuw spel</b><small>Zet de iPad in het midden van de tafel</small></button>
+   <button class="door" data-act="tvsetup"><span>📺</span><b>Tv-zender</b><small>Clips als playlist, met Skip</small></button>
    <button class="door" data-act="joinscreen"><span>📱</span><b>Meedoen</b><small>Ik heb een code van de iPad</small></button>
   </div>
   <button class="linkbtn" data-act="cards">📷 Eigen kaarten scannen &amp; beheren</button>
@@ -567,7 +580,7 @@ function renderHome(){
 let SETUP={tab:'dec'};
 function renderSetup(){
  stopScan();MODE='home';app.className='setup';document.body.classList.add('wood');
- const side=localStorage.hb_side||'A',tot=allReal().length||DEMO.length,cur=pool().length;
+ const side=localStorage.hb_side||'A',tot=allReal().length||DEMO.length,cur=localStorage.hb_mode==='tv'?pool().filter(c=>c.yt).length:pool().length;
  const fac={set:facet('set'),dec:facet('dec'),gen:facet('gen'),t2k:facet('t2k')};
  const lab={
   t2k:k=>[k,(T2K.find(g=>g[0]===k)||[,'🎵'])[1]],
@@ -586,11 +599,14 @@ function renderSetup(){
    <b>Kant ${b}</b><small>${b==='A'?'Beginners · makkelijker':'Experts · titel &amp; artiest raden'}</small></button>`;
  const gm=localStorage.hb_mode||'bingo',qn=+(localStorage.hb_qn||10),tlt=+(localStorage.hb_tlt||8);
  app.innerHTML=`<div class="sbar"><button class="btn sm" data-act="home2">← Terug</button><div class="plaque tiny"><span class="logo">HITSTER</span></div><span style="width:72px"></span></div>
- <div class="modepick">${[['bingo','🎡 Bingo','met telefoons'],['paper','📄 Papieren bingo','op A4, zonder telefoon'],['quiz','⚡ Snelle feiten','meerkeuze-quiz'],['tl','⏳ Tijdlijn','Hitster Original']].map(([m,l,sub])=>`<button class="${gm===m?'sel':''}" data-act="pickmode" data-m="${m}">${l}<small>${sub}</small></button>`).join('')}</div>
+ <div class="modepick">${[['bingo','🎡 Bingo','met telefoons'],['paper','📄 Papieren bingo','op A4, zonder telefoon'],['quiz','⚡ Snelle feiten','meerkeuze-quiz'],['tl','⏳ Tijdlijn','Hitster Original'],['tv','📺 Tv-zender','clips als playlist']].map(([m,l,sub])=>`<button class="${gm===m?'sel':''}" data-act="pickmode" data-m="${m}">${l}<small>${sub}</small></button>`).join('')}</div>
  <div class="scols">
   ${gm==='tl'?`<section class="box"><h3><i>1</i> Hoeveel kaarten om te winnen?</h3><div class="rpick">${[5,8,10,12].map(n=>`<button class="${n===tlt?'sel':''}" data-act="picktlt" data-n="${n}">${n}</button>`).join('')}</div>
    <p class="small">Iedereen krijgt een <b>startkaart</b> met een jaartal. Elke ronde leg je het nummer op je telefoon op de juiste plek in je eigen tijdlijn: ervoor, ertussen of erna.</p>
    <p class="small">Goed gelegd? Dan houd je de kaart. Wie als eerste het aantal kaarten haalt, wint. Je hebt 30 seconden per nummer. Tip: 8 kaarten duurt ongeveer 20 minuten.</p></section>`
+  :gm==='tv'?`<section class="box"><h3><i>1</i> Tv-zender</h3>
+   <p class="small">Los van het spel: de oude tv draait <b>willekeurige videoclips</b> uit de rubrieken die je rechts kiest, de een na de ander.</p>
+   <p class="small">Met de knop <b>Skip</b> (of de pijl naar rechts) ga je naar de volgende clip. Zonder Skip start de volgende vanzelf als een clip is afgelopen. Alleen nummers mét clip doen mee.</p></section>`
   :gm==='quiz'?`<section class="box"><h3><i>1</i> Hoeveel rondes?</h3><div class="rpick">${[5,10,15,20,30].map(n=>`<button class="${n===qn?'sel':''}" data-act="pickqn" data-n="${n}">${n}</button>`).join('')}</div>
    <p class="small">Elke ronde beantwoordt iedereen op de telefoon <b>4 vragen</b> over het nummer: jaar, artiest, titel en groep of solo. Elke vraag heeft meerkeuze-opties.</p>
    <p class="small">Goed: <b>100 punten</b> + tot <b>50 bonus</b> voor snelheid. Fout: <b>−25</b>. Niets gekozen: 0. Je hebt 30 seconden.</p></section>`
@@ -605,7 +621,7 @@ function renderSetup(){
    <div class="trow"><button class="btn sm" data-act="allon">Alles aan</button><button class="btn sm" data-act="alloff">Alles uit</button>${k==='t2k'?'<button class="btn sm" data-act="onlyt2k">🏆 Alleen Top 2000</button>':''}
     <span class="count"><b>${cur}</b> van ${tot} nummers</span></div></section>
  </div>
- <div class="startrow"><button class="btn big pri startbtn" data-act="newgame" data-side="${side}" ${cur?'':'disabled'}>▶ Start het spel</button>${cur?'':'<div class="err">Kies minstens één soort muziek.</div>'}</div>`;
+ <div class="startrow"><button class="btn big pri startbtn" data-act="newgame" data-side="${side}" ${cur?'':'disabled'}>${gm==='tv'?'📺 Zet de tv aan':'▶ Start het spel'}</button>${cur?'':'<div class="err">Kies minstens één soort muziek.</div>'}</div>`;
 }
 A.setup=()=>renderSetup();
 A.resume=()=>{try{const l=JSON.parse(localStorage.hb_last);document.body.classList.remove('wood');joinGame(l.code,l.name)}catch{renderHome()}};
@@ -634,7 +650,8 @@ A.pickmode=d=>{localStorage.hb_mode=d.m;renderSetup()};
 A.pickqn=d=>{localStorage.hb_qn=d.n;renderSetup()};
 A.picktlt=d=>{localStorage.hb_tlt=d.n;renderSetup()};
 A.papersave=()=>{localStorage.hb_paper=$('#paper').checked?'1':'0'};
-A.newgame=d=>{if(localStorage.hb_mode==='tl'){document.body.classList.remove('wood');keepAwake();newTL(+(localStorage.hb_tlt||8));return}
+A.newgame=d=>{if(localStorage.hb_mode==='tv'){A.tvstart();return}
+ if(localStorage.hb_mode==='tl'){document.body.classList.remove('wood');keepAwake();newTL(+(localStorage.hb_tlt||8));return}
  if((localStorage.hb_mode||'bingo')==='quiz'){document.body.classList.remove('wood');keepAwake();newQuiz(+(localStorage.hb_qn||10));return}
  const paper=(localStorage.hb_mode||'bingo')==='paper';document.body.classList.remove('wood');keepAwake();newGame(d.side,paper)};
 A.cards=()=>renderCards();
@@ -1215,7 +1232,7 @@ function tvSync(){const d=document.querySelector('.tvov');if(!d)return;
  const b=d.querySelector('[data-k=fit]');if(b){b.querySelector('.tvknob').style.setProperty('--r',TV.fit?'-45deg':'45deg');b.querySelector('small').textContent=TV.fit?'passend':'vullend'}
  d.querySelector('.tvscreen')?.classList.toggle('fit',TV.fit);
  d.querySelector('.tvscreen')?.classList.toggle('paused',TV.paused);d.querySelector('.tvbox')?.classList.toggle('paused',TV.paused)}
-A.clip=()=>{if(!H||!H.card||!H.card.yt)return;spPause();document.querySelector('.tvov')?.remove();const c=H.card;TV.vol=100;TV.paused=false;TV.fit=true;TV.auto=true;
+function tvOpen(c){if(!c||!c.yt)return;spPause();document.querySelector('.tvov')?.remove();TV.vol=100;TV.paused=false;TV.fit=true;TV.auto=true;
  const d=document.createElement('div');d.className='tvov';
  const src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(c.yt)}?autoplay=1&controls=0&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&disablekb=1&fs=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
  d.innerHTML=`<div class="tvbox"><div class="tvscreenwrap"><div class="tvscreen"><iframe src="${src}" allow="autoplay; encrypted-media" title="Videoclip"></iframe>
@@ -1225,18 +1242,25 @@ A.clip=()=>{if(!H||!H.card||!H.card.yt)return;spPause();document.querySelector('
    <div class="tvgrill"></div>
    <button class="tvctl" data-act="clipvol" data-k="vol"><span class="tvknob"></span><span class="tvlab">Volume<small>100%</small></span></button>
    <button class="tvctl" data-act="clipfit" data-k="fit"><span class="tvknob"></span><span class="tvlab">Beeld<small>passend</small></span></button>
-   <button class="tvctl" data-act="clippause" data-k="pause"><span class="tvknob"></span><span class="tvlab">Pauze<small>speelt</small></span></button></div></div>`;
+   <button class="tvctl" data-act="clippause" data-k="pause"><span class="tvknob"></span><span class="tvlab">Pauze<small>speelt</small></span></button>
+   ${TV.list?`<button class="tvctl tvskip" data-act="tvskip" aria-label="Volgende clip"><span class="tvknob"></span><span class="tvlab">Skip<small>${TV.i+1} / ${TV.list.length}</small></span></button>`:''}</div></div>`;
  document.body.appendChild(d);tvSync();
- const f=d.querySelector('iframe');f.addEventListener('load',()=>{try{f.contentWindow.postMessage(JSON.stringify({event:'listening'}),'*')}catch{}})};
+ const f=d.querySelector('iframe');f.addEventListener('load',()=>{try{f.contentWindow.postMessage(JSON.stringify({event:'listening'}),'*')}catch{}})}
+A.clip=()=>{TV.list=null;tvOpen(H&&H.card)};
+A.clipsong=d=>{TV.list=null;tvOpen(H&&H.played&&H.played[+d.i])};
+function tvNext(){if(!TV.list)return;TV.i=(TV.i+1)%TV.list.length;tvOpen(TV.list[TV.i])}
+A.tvskip=()=>tvNext();
+A.tvstart=()=>{const l=qShuffle(pool().filter(c=>c.yt));if(!l.length){alert('Geen clips bij deze keuze.');return}TV.list=l;TV.i=0;keepAwake();tvOpen(l[0])};
+A.tvsetup=()=>{localStorage.hb_mode='tv';renderSetup()};
 A.clipvol=()=>{TV.vol=VOLS[(VOLS.indexOf(TV.vol)+1)%VOLS.length];if(TV.vol){tvCmd('unMute');tvCmd('setVolume',[TV.vol])}else tvCmd('mute');tvSync()};
 A.clipfit=()=>{TV.auto=false;TV.fit=!TV.fit;tvSync()};
 A.clippause=()=>{TV.paused=!TV.paused;tvCmd(TV.paused?'pauseVideo':'playVideo');tvSync()};
 window.addEventListener('message',e=>{if(!/youtube/.test(e.origin||''))return;let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data}catch{return}
- const i=d&&d.info;if(!i)return;const st=i.playerState;if(st===1||st===2){TV.paused=st===2;tvSync()}
+ const i=d&&d.info;if(!i)return;const st=i.playerState;if(st===0&&TV.list){tvNext();return}if(st===1||st===2){TV.paused=st===2;tvSync()}
 });
-A.clipoff=()=>{const d=document.querySelector('.tvov');if(!d||d.dataset.closing)return;d.dataset.closing=1;d.querySelector('.tvpwr')?.classList.add('down');tvCmd('pauseVideo');
+A.clipoff=()=>{const d=document.querySelector('.tvov');if(!d||d.dataset.closing)return;d.dataset.closing=1;TV.list=null;d.querySelector('.tvpwr')?.classList.add('down');tvCmd('pauseVideo');
  setTimeout(()=>d.querySelector('.tvscreen')?.classList.add('off'),180);setTimeout(()=>d.remove(),700)};
-document.addEventListener('keydown',e=>{if(e.key==='Escape')A.clipoff()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')A.clipoff();if(e.key==='ArrowRight'&&TV.list)tvNext()});
 function cleanT(t){return String(t||'').replace(/\s*[\(\[].*?[\)\]]/g,'').replace(/\s+-\s+.*$/,'').trim()||String(t||'')}
 function qSrc(){const p=pool(),r=allReal();return p.length>=12?p:(r.length>=12?r:[...p,...r,...DEMO])}
 function qPick(c,src,val,n){
@@ -1260,7 +1284,7 @@ const qPublic=qs=>qs.map(q=>({k:q.k,label:q.label,opts:q.opts}));
 function newQuiz(n){
  if(hostPeer)try{hostPeer.destroy()}catch{}
  H={quiz:true,qmax:n,qn:0,side:'A',players:{},phase:'lobby',card:null,used:new Set(),qs:[],ans:{},answers:{},verdicts:{},ranks:[],code:null,
-    left:QDUR,err:null,timer:null,reqs:[],rotShown:0,rot:0};
+    left:QDUR,err:null,timer:null,reqs:[],rotShown:0,rot:0,played:[]};
  MODE='host';startHostPeer();renderHost()}
 const qStand=()=>Object.values(H.players).sort((a,b)=>(b.score||0)-(a.score||0));
 function qWelcome(p){
@@ -1294,7 +1318,7 @@ function qMsg(p,d){
  if(ps.length&&ps.every(x=>H.ans[x.name]&&Object.keys(H.ans[x.name]).length>=H.qs.length)){setTimeout(()=>{if(H&&H.phase==='listen')qClose()},700)}
  if(MODE==='host')renderHost()}
 function qClose(){
- if(H.phase!=='listen')return;clearInterval(H.timer);spPause();H.phase='reveal';
+ if(H.phase!=='listen')return;clearInterval(H.timer);spPause();H.phase='reveal';(H.played=H.played||[]).includes(H.card)||H.played.push(H.card);
  for(const p of Object.values(H.players)){
   const a=H.ans[p.name]||{},det={};let rp=0;
   for(const q of H.qs){const x=a[q.k];let pts=0;
@@ -1313,7 +1337,7 @@ function qClose(){
  renderHost()}
 function qFinal(){H.phase='final';const st=qStand();bcast({t:'qfinal',stand:st.map(p=>({name:p.name,score:p.score||0}))});renderHost()}
 A.qagain=()=>{if(!H)return;for(const p of Object.values(H.players)){p.score=0;p.last=0;p.det=null;p.st=null}
- H.qn=0;H.phase='lobby';for(const p of Object.values(H.players))send(p,qWelcome(p));renderHost()};
+ H.qn=0;H.played=[];H.phase='lobby';for(const p of Object.values(H.players))send(p,qWelcome(p));renderHost()};
 const sec=ms=>(ms/1000).toFixed(1).replace('.',',')+' s';
 const qOk=S=>S?Object.values(S.ok).reduce((a,b)=>a+b,0):0;
 const qTot=()=>H.qn*4;
@@ -1327,6 +1351,8 @@ function qAwards(ps){
  add('🎵','Titelkenner',by(p=>p.st&&p.st.ok.t),v=>v+'× titel goed');
  add('🔥','Langste reeks',by(p=>p.st&&p.st.best,2),v=>v+' op rij goed');
  return out.join('')}
+function finSide(par){const pl=H.played||[],items=pl.map((c,i)=>[c,i]).filter(x=>x[1]%2===par);
+ return `<div class="finside">${par===0?'<h4>📺 Terugkijken</h4>':'<h4>&nbsp;</h4>'}${items.map(([c,i])=>`<button class="fsong ${c.yt?'':'no'}" ${c.yt?`data-act="clipsong" data-i="${i}"`:'disabled'}><span class="fs-n">${i+1}</span><span class="fs-x"><b>${esc(cleanT(c.t))}</b><small>${esc(c.a)} · ${esc(c.y)}</small></span><span class="fs-p">${c.yt?'📺':'—'}</span></button>`).join('')}</div>`}
 function renderQuizHost(){
  app.className='host';
  const ps=qStand(),joinUrl=location.href.split('#')[0].split('?')[0]+'#j='+H.code;
@@ -1361,11 +1387,11 @@ function renderQuizHost(){
    ${H.rstat?`<div class="rstat">${H.rstat.map(r=>`<div class="rs"><div class="rs-l">${esc(r.label)}</div><div class="rs-v">${r.right}<small>/${Object.keys(H.players).length}</small></div><div class="rs-b"><i style="width:${Object.keys(H.players).length?r.right/Object.keys(H.players).length*100:0}%"></i></div></div>`).join('')}</div>
    ${H.rfast?`<div class="rfast">⚡ Snelste goede antwoord: <b>${esc(H.rfast.name)}</b> in ${sec(H.rfast.t)}</div>`:''}`:''}
    <button class="spinbtn ok" data-act="qnext">${H.qn>=H.qmax?'🏆 EINDSTAND':'▶ VOLGENDE NUMMER'}</button>`;
- const fin=H.phase==='final'?`<div class="overlay" style="z-index:65"><div class="card winc"><div class="logo" style="font-size:44px">EINDSTAND</div>
+ const fin=H.phase==='final'?`<div class="overlay" style="z-index:65"><div class="fin3">${finSide(0)}<div class="card winc"><div class="logo" style="font-size:44px">EINDSTAND</div>
    <div class="podium">${[1,0,2].filter(i=>ps[i]).map(i=>`<div class="pd pd${i}"><div class="pd-n">${esc(ps[i].name)}</div><div class="pd-s">${ps[i].score||0}</div><div class="pd-b">${MD(i)}</div></div>`).join('')}</div>
    ${ps.length>3?`<ol class="stand" start="4">${ps.slice(3).map((p,i)=>`<li class="rest"><span class="md">${i+4}e</span><b>${esc(p.name)}</b><em>${p.score||0} punten</em></li>`).join('')}</ol>`:''}
    <div class="awards">${qAwards(ps)}</div>
-   <div class="row"><button class="btn pri" data-act="qagain">Nog een keer</button><button class="btn" data-act="home">Stop</button></div></div></div>`:'';
+   <div class="row"><button class="btn pri" data-act="qagain">Nog een keer</button><button class="btn" data-act="home">Stop</button></div></div>${finSide(1)}</div></div>`:'';
  app.innerHTML=`<div class="topbar"><div><b>⚡ Snelle feiten</b> <span class="tag">code ${esc(H.code)}</span></div>
   <div class="row"><button class="btn sm" data-act="join">👥 Spelers</button><button class="btn sm" data-act="home">Stop</button></div></div>
   <div class="board qboard"><div class="qstage stage">${stage}</div><div class="qscore"><h3>Stand</h3><ol>${rows||'<li class="mut">Nog geen spelers</li>'}</ol></div></div>
