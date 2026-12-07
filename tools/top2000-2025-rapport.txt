@@ -432,3 +432,346 @@ niet gelukt: 14
   - # 458 Knocking On Heaven's Door – Guns N' Roses: geen Spotify-link
   - # 465 Just A Little Bit Of Peace In My Heart – Golden Earrings: geen Spotify-link
   - # 480 De Kapitein Deel II – Acda en De Munnik: geen Spotify-link
+
+=== 2026-12-07 01:15 · plek 501-1000 ===
+toegevoegd: 280
+  + # 501 Would – Alice In Chains (1992)
+  + # 508 Me And Bobby McGee – Janis Joplin (1971)
+  + # 510 A Horse With No Name – America (1972)
+  + # 511 Holiday In Spain – BLØF & Counting Crows (2004)
+  + # 512 High Hopes – Pink Floyd (1994)
+  + # 513 Belle Hélène – Doe Maar (1982)
+  + # 515 Breaking The Habit – Linkin Park (2004)
+  + # 516 It's My Life – Bon Jovi (2000)
+  + # 517 Plug In Baby – Muse (2001)
+  + # 518 Still Loving You – Scorpions (1984)
+  + # 519 Circle Of Life – Elton John (1994)
+  + # 521 Colors – Black Pumas (2019)
+  + # 523 Believer – Imagine Dragons (2017)
+  + # 525 Kom Terug – Spinvis (2012)
+  + # 528 How My Heart Was Won – Di-rect (2023)
+  + # 530 Scar Tissue – Red Hot Chili Peppers (1999)
+  + # 532 La Grange – ZZ Top (1973)
+  + # 534 Who'll Stop The Rain – Creedence Clearwater Revival (1970)
+  + # 537 Voulez-Vous – ABBA (1979)
+  + # 539 Strong – London Grammar (2014)
+  + # 541 Starlight – Muse (2006)
+  + # 542 Supermassive Black Hole – Muse (2006)
+  + # 543 One More Light – Linkin Park (2016)
+  + # 544 Penny Lane – The Beatles (1967)
+  + # 545 Hello – Adele (2015)
+  + # 546 Wake Me Up When September Ends – Green Day (2005)
+  + # 548 Binnen Zonder Kloppen – De Dijk (1985)
+  + # 549 Major Tom (Völlig Losgelöst) – Peter Schilling (1983)
+  + # 552 I Will Follow – U2 (1982)  ⚠ jaar onzeker
+  + # 553 Narcotic – Liquido (1998)
+  + # 554 Good Luck Babe – Chappell Roan (2024)
+  + # 555 Liefs Uit Londen – BLØF (1998)
+  + # 557 Money – Pink Floyd (1973)
+  + # 558 Dansen Aan Zee – BLØF (2000)
+  + # 560 Welterusten Mijnheer De President – Boudewijn de Groot (1966)
+  + # 564 Thinking Of A Place – The War On Drugs (2017)
+  + # 565 Can't Stop – Red Hot Chili Peppers (2002)
+  + # 566 The Cave – Mumford & Sons (2010)
+  + # 567 Ik Wil Dansen – Froukje (2021)
+  + # 568 Freak On A Leash – Korn (1998)
+  + # 569 Down Under – Men At Work (1981)
+  + # 571 Under The Pressure – The War On Drugs (2014)
+  + # 572 Does Your Mother Know? – ABBA (1979)
+  + # 573 Shape Of My Heart – Sting (1993)
+  + # 574 De Vondeling Van Ameland – Boudewijn de Groot (2004)
+  + # 575 Wasted Years – Iron Maiden (1986)
+  + # 576 Blue Monday – New Order (1983)
+  + # 577 The End – The Doors (1967)
+  + # 581 Happy New Year – ABBA (1980)
+  + # 582 Rockin' In The Free World – Neil Young (1989)
+  + # 583 Teardrop – Massive Attack (1998)
+  + # 585 Dirty Diana – Michael Jackson (1987)
+  + # 586 Where Did You Sleep Last Night (Unplugged) – Nirvana (1994)
+  + # 587 Woman In Chains – Tears For Fears (1989)
+  + # 588 Something – The Beatles (1969)
+  + # 589 I Want To Break Free – Queen (1984)
+  + # 592 Snow (Hey Oh) – Red Hot Chili Peppers (2006)
+  + # 593 The Trooper – Iron Maiden (1983)
+  + # 595 Year Of The Cat – Al Stewart (1977)
+  + # 600 You'll Be In My Heart – Phil Collins (1999)
+  + # 601 You Shook Me All Night Long – AC/DC (1980)  ⚠ jaar onzeker
+  + # 602 The Power Of Love – Frankie Goes To Hollywood (1984)
+  + # 604 She – Elvis Costello (1999)
+  + # 606 Hey You – Pink Floyd (1979)
+  + # 610 Immigrant Song – Led Zeppelin (1971)
+  + # 611 Your Latest Trick – Dire Straits (1985)
+  + # 612 Geef Mij Je Angst – Andre Hazes (1983)  ⚠ jaar onzeker
+  + # 614 Iron Man – Black Sabbath (1970)
+  + # 616 Tribute – Tenacious D (2002)
+  + # 617 Hometown Glory – Adele (2008)
+  + # 620 Smokers Outside The Hospital Doors – Editors (2007)
+  + # 624 Come Together – The Beatles (1969)
+  + # 627 Dat Komt Door Jou – Guus Meeuwis (2009)
+  + # 628 Learn To Fly – Foo Fighters (1999)
+  + # 629 Fairytale Of New York – The Pogues & Kirsty Maccoll (1987)
+  + # 631 You Can't Always Get What You Want – The Rolling Stones (1969)
+  + # 632 Love Will Tear Us Apart – Joy Division (1980)
+  + # 635 Fake Plastic Trees – Radiohead (1995)
+  + # 636 Cowboys And Angels – George Michael (1991)
+  + # 638 Conquest Of Paradise – Vangelis (1992)
+  + # 642 Patience – Guns N' Roses (1989)
+  + # 643 Us And Them – Pink Floyd (1973)
+  + # 645 L.A. Woman – The Doors (1971)
+  + # 646 I Am...I Said – Neil Diamond (1971)
+  + # 647 Badlands – Bruce Springsteen (1978)
+  + # 648 Onderuit – De Dijk (1987)
+  + # 649 Like A Prayer – Madonna (1989)
+  + # 650 I Will Wait – Mumford & Sons (2012)
+  + # 651 Élan – Nightwish (2015)
+  + # 653 Baker Street – Gerry Rafferty (1978)
+  + # 654 Private Dancer – Tina Turner (1984)
+  + # 655 Halt Mich – Herbert Grönemeyer (1988)
+  + # 656 Chan Chan – Buena Vista Social Club (1997)
+  + # 657 Friday I'm In Love – The Cure (1992)
+  + # 659 One Of Us – ABBA (1981)
+  + # 660 Layla – Derek & The Dominos (1971)
+  + # 663 Take A Chance On Me – ABBA (1977)
+  + # 665 De Verzoening – Frank Boeijen Groep (1987)
+  + # 666 Lullaby – The Cure (1989)
+  + # 667 Waterfront – Simple Minds (1983)
+  + # 669 Happier Than Ever – Billie Eilish (2021)
+  + # 671 Boys Don't Cry – The Cure (1979)
+  + # 673 Take The Long Way Home – Supertramp (1979)
+  + # 676 Song 2 – Blur (1997)
+  + # 677 Tusk – Fleetwood Mac (1979)
+  + # 678 Heal The World – Michael Jackson (1992)
+  + # 680 When Doves Cry – Prince & The Revolution (1984)
+  + # 681 Unwritten – Natasha Bedingfield (2004)
+  + # 682 Such A Shame – Talk Talk (1984)
+  + # 689 Faith – George Michael (1987)
+  + # 690 Slippery People – Talking Heads (1984)
+  + # 691 Wild Horses – The Rolling Stones (1971)
+  + # 692 Dreamer – Supertramp (1974)
+  + # 693 Smooth Operator – Sade (1984)
+  + # 696 Crazy Little Thing Called Love – Queen (1979)
+  + # 697 Can I Play With Madness – Iron Maiden (1988)
+  + # 698 Dog Days Are Over – Florence + The Machine (2009)
+  + # 699 Wonderful Tonight – Eric Clapton (1977)
+  + # 701 Fields Of Gold – Eva Cassidy (1996)
+  + # 702 Strange Machines – The Gathering (1996)
+  + # 703 Ironic – Alanis Morissette (1995)
+  + # 704 Folsom Prison Blues – Johnny Cash (1964)
+  + # 705 Good Riddance (Time Of Your Life) – Green Day (1997)
+  + # 706 You'll Never Walk Alone – Gerry & The Pacemakers (1963)
+  + # 707 Sign 'O' The Times – Prince (1987)
+  + # 709 The Door – Teddy Swims (2023)
+  + # 710 Jigsaw Falling Into Place – Radiohead (2007)
+  + # 711 Groot Hart – De Dijk (1985)
+  + # 714 Lover, You Should've Come Over – Jeff Buckley (1994)
+  + # 715 Pride (In The Name Of Love) – U2 (1984)
+  + # 716 Jump – Van Halen (1984)
+  + # 717 Thunder Road – Bruce Springsteen (1975)
+  + # 719 Little Black Submarines – The Black Keys (2011)
+  + # 720 Firth Of Fifth – Genesis (1973)
+  + # 721 I Walk The Line – Johnny Cash (1957)
+  + # 724 I Have A Dream – ABBA (1979)
+  + # 725 Suzanne – Leonard Cohen (1968)
+  + # 726 Time To Say Goodbye – Andrea Bocelli & Sarah Brightman (1996)
+  + # 728 What's Going On – Marvin Gaye (1971)
+  + # 731 Nightswimming – R.E.M. (1992)
+  + # 732 Iederene Hef Een Reden – Bokkers (2016)
+  + # 735 One Way Wind – The Cats (1971)
+  + # 737 Leaving On A Jet Plane – John Denver (1966)
+  + # 738 Light My Fire – The Doors (1967)
+  + # 743 Both Sides Now – Joni Mitchell (1968)
+  + # 745 In My Life – The Beatles (1965)
+  + # 749 A Kind Of Magic – Queen (1986)
+  + # 750 (Everything I Do) I Do It For You – Bryan Adams (1991)
+  + # 753 Hells Bells – AC/DC (1980)
+  + # 754 What It Is – Mark Knopfler (2000)
+  + # 756 I Alone – Live (1995)
+  + # 757 Like The Way I Do – Melissa Etheridge (1989)
+  + # 760 Der Weg – Herbert Grönemeyer (2002)
+  + # 761 1999 – Prince (1982)
+  + # 763 Knowing Me, Knowing You – ABBA (1977)
+  + # 764 Freedom! '90 – George Michael (1990)
+  + # 765 Dreams – The Cranberries (1993)
+  + # 766 Is Dit Alles – Doe Maar (1982)
+  + # 769 Slow Dancing In A Burning Room – John Mayer (2006)
+  + # 771 Mrs. Robinson – Simon & Garfunkel (1968)
+  + # 776 Bliss – Muse (2001)
+  + # 777 Rain Down On Me – Kane (2002)
+  + # 778 One Step Closer – Linkin Park (2000)
+  + # 779 WHERE IS MY HUSBAND! – RAYE (2025)
+  + # 782 Shape Of You – Ed Sheeran (2017)
+  + # 784 Story Of My Life – One Direction (2013)
+  + # 785 Harvest Moon – Neil Young (1991)
+  + # 786 Memories – Maroon 5 (2019)
+  + # 791 Una Mattina – Ludovico Einaudi (2004)
+  + # 793 Lavender – Marillion (1985)  ⚠ jaar onzeker
+  + # 795 I See Fire – Ed Sheeran (2014)
+  + # 796 Heart-Shaped Box – Nirvana (1993)
+  + # 797 Bloedend Hart – De Dijk (1982)
+  + # 798 Where Is My Mind – Pixies (1988)
+  + # 800 Tubular Bells (Part 1 Albumversie) – Mike Oldfield (1974)
+  + # 801 Live Forever – Oasis (1994)
+  + # 802 I Will Always Love You – Dolly Parton (1974)
+  + # 803 More Than A Woman – Bee Gees (1977)
+  + # 804 The Man Who Can't Be Moved – The Script (2008)
+  + # 805 Another One Bites The Dust – Queen (1980)
+  + # 807 Behind Blue Eyes – Limp Bizkit (2004)
+  + # 809 Not An Addict – K's Choice (1996)
+  + # 810 I Say A Little Prayer – Aretha Franklin (1968)
+  + # 812 Burning Love – Elvis Presley (1972)
+  + # 813 Liefde Van Later – Herman van Veen (1969)
+  + # 817 Through The Barricades – Spandau Ballet (1986)
+  + # 818 The Real Slim Shady – Eminem (2000)
+  + # 820 Als Het Vuur Gedoofd Is – Acda en De Munnik (1997)
+  + # 822 Let There Be Rock – AC/DC (1977)
+  + # 823 Albatross – Fleetwood Mac (1969)
+  + # 824 Runnin' With The Devil – Van Halen (1978)
+  + # 827 Samba Pa Ti – Santana (1970)
+  + # 835 It's All Coming Back To Me – Céline Dion (1996)
+  + # 837 Sovereign Light Cafe – Keane (2012)
+  + # 839 Glory Box – Portishead (1994)
+  + # 841 She's Not There – Santana (1977)
+  + # 842 Whatever You Want – Status Quo (1979)
+  + # 850 Try – P!nk (2012)
+  + # 851 Arriving Somewhere But Not Here – Porcupine Tree (2005)
+  + # 853 Everglow – Coldplay (2015)
+  + # 854 Don't Cry – Guns N' Roses (1991)
+  + # 855 Hocus Pocus – Focus (1971)
+  + # 857 Owner Of A Lonely Heart – Yes (1983)
+  + # 858 Firestarter – The Prodigy (1996)
+  + # 859 MacArthur Park – Donna Summer (1978)
+  + # 863 What A Wonderful World – Louis Armstrong (1968)
+  + # 865 I Bet You Look Good On The Dancefloor – Arctic Monkeys (2005)
+  + # 867 Where The Wild Roses Grow – Nick Cave & Kylie Minogue (1995)
+  + # 869 Titanium – David Guetta & Sia (2011)
+  + # 874 Walk – Foo Fighters (2011)
+  + # 875 Father And Son – Cat Stevens (1971)  ⚠ jaar onzeker
+  + # 876 Winter – Tori Amos (1992)
+  + # 877 Come On Eileen – Dexys Midnight Runners (1982)
+  + # 878 Lemon Tree – Fools Garden (1996)
+  + # 880 Stand My Ground – Within Temptation (2004)
+  + # 881 Massachusetts – Bee Gees (1967)
+  + # 882 Roll Over Lay Down – Status Quo (1975)
+  + # 887 Jungleland – Bruce Springsteen (1975)
+  + # 888 Tears Dry On Their Own – Amy Winehouse (2007)
+  + # 889 You're My Best Friend – Queen (1976)
+  + # 890 Unintended – Muse (1999)
+  + # 891 Hammer To Fall – Queen (1984)
+  + # 895 Zwart Wit – Frank Boeijen Groep (1984)
+  + # 896 Nothing Rhymed – Gilbert O'Sullivan (1971)
+  + # 898 Love Story (Taylor's Version) – Taylor Swift (2021)
+  + # 900 Texas Sun – Khruangbin & Leon Bridges (2019)
+  + # 901 Only Time – Enya (2000)
+  + # 902 Knockin' On Heaven's Door – Bob Dylan (1973)
+  + # 903 Easy Livin' – Uriah Heep (1973)
+  + # 904 Once In A Lifetime – Talking Heads (1981)
+  + # 905 How Do I Say Goodbye – Dean Lewis (2022)
+  + # 910 Dromen In Kleur – Suzan & Freek (2021)
+  + # 912 Civil War – Guns N' Roses (1990)
+  + # 913 Children – Robert Miles (1996)
+  + # 914 Goodbye Stranger – Supertramp (1979)
+  + # 916 Wild Is The Wind – David Bowie (1976)
+  + # 918 Follow You Follow Me – Genesis (1978)
+  + # 919 Bigmouth Strikes Again – The Smiths (1986)
+  + # 920 Sometimes It Snows In April – Prince & The Revolution (1986)
+  + # 921 Guaranteed – Eddie Vedder (2007)
+  + # 922 Hold Me Now – Golden Earring (1994)
+  + # 923 Chandelier – Sia (2014)
+  + # 924 Waitin' On A Sunny Day – Bruce Springsteen (2003)
+  + # 926 Moonlight Shadow – Mike Oldfield & Maggie Reilly (1983)  ⚠ jaar onzeker
+  + # 927 The Loneliest – Maneskin (2022)
+  + # 929 Sabotage – Beastie Boys (1994)
+  + # 930 Time Is Running Out – Muse (2003)
+  + # 931 De Stad Amsterdam – Acda en De Munnik (1997)
+  + # 933 Hee Joh Jip – Racoon (2021)
+  + # 937 Go With The Flow – Queens Of The Stone Age (2003)
+  + # 940 The Eve Of The War – Jeff Wayne (1978)
+  + # 942 Tinseltown In The Rain – The Blue Nile (1984)
+  + # 944 S.O.S. – ABBA (1975)  ⚠ jaar onzeker
+  + # 947 Night Changes – One Direction (2014)
+  + # 948 Red Eyes – The War On Drugs (2013)
+  + # 952 Faster – Within Temptation (2011)
+  + # 954 Weak – Skunk Anansie (1995)
+  + # 956 The Way You Make Me Feel – Michael Jackson (1987)
+  + # 957 I Will Survive – Gloria Gaynor (1978)
+  + # 959 Land Of Confusion – Genesis (1986)
+  + # 962 Con Te Partiro – Andrea Bocelli (1996)
+  + # 963 In The Modern World – Fontaines D.C. (2024)
+  + # 964 Blowin' In The Wind – Bob Dylan (1963)
+  + # 965 Barracuda – Heart (1977)
+  + # 967 Als Het Golft – De Dijk (2000)
+  + # 969 L'amour Toujours – Gigi D'agostino (2001)
+  + # 973 Papa Was A Rolling Stone – The Temptations (1972)  ⚠ jaar onzeker
+  + # 975 Smack My Bitch Up – The Prodigy (1997)
+  + # 979 Human Nature – Michael Jackson (1983)
+  + # 981 The Unforgiven II – Metallica (1997)
+  + # 982 I Just Can't Help Believin' – Elvis Presley (1971)  ⚠ jaar onzeker
+  + # 987 Baby Can I Hold You – Tracy Chapman (1988)
+  + # 988 Personal Jesus – Depeche Mode (1990)
+  + # 989 Dark Necessities – Red Hot Chili Peppers (2016)
+  + # 990 Love Like Blood – Killing Joke (1985)
+  + # 992 Don't Speak – No Doubt (1996)
+  + # 994 Human – Rag'n'Bone Man (2016)
+  + # 995 Disarm – Smashing Pumpkins (1993)
+  + # 997 1979 – Smashing Pumpkins (1996)
+  + #1000 Tiny Dancer – Elton John (1971)
+niet gelukt: 59
+  - # 550 Smoorverliefd – Doe Maar: geen Spotify-link
+  - # 551 Wrong – Novastar: geen Spotify-link
+  - # 559 Layla (Unplugged) – Eric Clapton: geen Spotify-link
+  - # 561 Trapped (Live) – Bruce Springsteen: geen Spotify-link
+  - # 570 Limburg (Live) – Rowwen Hèze: geen Spotify-link
+  - # 591 Fantasy – Earth, Wind & Fire: geen Spotify-link
+  - # 594 Time To Give – White Lies: geen Spotify-link
+  - # 608 Joan Of Arc (Maid Of Orleans) – Orchestral Manoeuvres In The Dark: geen Spotify-link
+  - # 615 Russians – Sting: geen Spotify-link
+  - # 618 Stapelgek – Bankzitters: geen Spotify-link
+  - # 619 Hier Kom Ik Weg – Daniel Lohues: geen Spotify-link
+  - # 622 Cupido – Bankzitters: geen Spotify-link
+  - # 634 Overcome – Live: geen Spotify-link
+  - # 661 Mutter – Rammstein: geen Spotify-link
+  - # 662 Don't Fear The Reaper – Blue Oyster Cult: geen Spotify-link
+  - # 674 Hald Mich 's Vas – Neet Oét Lottum: geen Spotify-link
+  - # 686 Leningrad – Billy Joel: geen Spotify-link
+  - # 700 Halo Of Flies – Alice Cooper: geen Spotify-link
+  - # 713 Vrijheid, Gelijkheid, Zusterschap – Sophie Straat: geen Spotify-link
+  - # 730 Tunnel Of Love (Albumversie) – Dire Straits: geen Spotify-link
+  - # 734 A Gentleman's Excuse Me – Fish: geen Spotify-link
+  - # 736 She Flies On Strange Wings – Golden Earring: geen Spotify-link
+  - # 742 Nao 't Zuuje – Lex Uiting: geen Spotify-link
+  - # 744 On Every Street – Dire Straits: geen Spotify-link
+  - # 747 Like A Hurricane (Albumversie) – Neil Young: geen Spotify-link
+  - # 752 Once Upon A Time In The West – Ennio Morricone: geen Spotify-link
+  - # 759 Is Dat Nou Echt? – Bankzitters: geen Spotify-link
+  - # 770 De Neus Umhoeg – Rowwen Hèze: geen Spotify-link
+  - # 780 Hou Vol Hou Vast – BLØF: geen Spotify-link
+  - # 783 Auto Vliegtuug – Rowwen Hèze: geen Spotify-link
+  - # 811 Ik Leef Mijn Eigen Leven – Andre Hazes: geen Spotify-link
+  - # 814 Musica E (Albumversie) – Eros Ramazzotti: geen Spotify-link
+  - # 816 Jersey Girl (Live) – Bruce Springsteen: geen Spotify-link
+  - # 819 Everything I Wanted – Billie Eilish: geen Spotify-link
+  - # 821 Non, Je Ne Regrette Rien – Édith Piaf: geen Spotify-link
+  - # 826 Tonight (Live) – Tina Turner & David Bowie: geen Spotify-link
+  - # 829 The Turn Of A Friendly Card – The Alan Parsons Project: geen Spotify-link
+  - # 831 Goodbye Yellow Brick Road – Elton John: geen Spotify-link
+  - # 832 Bloemkole – Oos Joos: geen Spotify-link
+  - # 849 Prachtig Mooie Dag – Daniel Lohues: geen Spotify-link
+  - # 864 New Gold Dream – Simple Minds: geen Spotify-link
+  - # 872 T Is Weer Voorbij Die Mooie Zomer – Gerard Cox: geen Spotify-link
+  - # 885 Someone Somewhere In Summertime – Simple Minds: geen Spotify-link
+  - # 894 Luv U More – DJ Paul Elstak: geen Spotify-link
+  - # 909 Crime Of The Century – Supertramp: geen Spotify-link
+  - # 917 Don't Give Up The Fight – Racoon: geen Spotify-link
+  - # 925 River Deep Mountain High – Ike & Tina Turner: geen Spotify-link
+  - # 928 Zandloper – Typhoon: geen Spotify-link
+  - # 943 The Family Tree – Venice: geen Spotify-link
+  - # 946 Sebastian (Albumversie) – Cockney Rebel: geen Spotify-link
+  - # 950 Als Ik God Was – Froukje: geen Spotify-link
+  - # 955 Beautiful Noise – Neil Diamond: geen Spotify-link
+  - # 960 A Boy Named Sue (Live) – Johnny Cash: geen Spotify-link
+  - # 970 (You Make Me Feel Like A) Natural Woman – Aretha Franklin: geen Spotify-link
+  - # 976 Scenes From An Italian Restaurant – Billy Joel: geen Spotify-link
+  - # 983 Liverpool Rain – Racoon: geen Spotify-link
+  - # 986 Vlinder – Rowwen Hèze: geen Spotify-link
+  - # 998 Een Teken – Froukje: geen Spotify-link
+  - # 999 Niet Voor Het Laatst – Rob de Nijs: geen Spotify-link
