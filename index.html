@@ -439,6 +439,13 @@ svg .sp{transform-box:fill-box;transform-origin:center;animation:spk 2.2s ease-i
 .fs-x{flex:1;min-width:0}.fs-x b{display:block;font-size:14px;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fs-x small{display:block;opacity:.75;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fs-p{font-size:22px}
 @media (max-width:900px){.fin3{flex-direction:column;overflow:auto;max-height:100%}.finside{max-width:none;width:100%;flex-direction:row;flex-wrap:wrap;max-height:none;overflow:visible}.finside h4{width:100%}.fsong{flex:1 1 220px}.overlay{align-items:flex-start;overflow:auto}}
+
+.clipcol{flex:0 0 34%;max-width:280px;display:flex;flex-direction:column;background:linear-gradient(160deg,#3a2414,#20140b);border-left:1px solid var(--line)}
+.clipcol .cliptile{flex:1 1 auto;max-width:none;border-left:0}
+.hearbtn{appearance:none;border:0;border-top:1px solid #0006;margin:0;padding:12px 10px;cursor:pointer;font:900 clamp(13px,1.9vh,16px) system-ui;color:#0b2a14;background:linear-gradient(180deg,#5dff8f,#1ed760);-webkit-tap-highlight-color:transparent}
+.hearbtn.on{background:#1ed76055;color:#9dffbd}.hearbtn:active{filter:brightness(.9)}
+.clipcol .spwrap{margin:8px;height:80px}
+@media (max-width:640px){.clipcol{flex:none;max-width:none;border-left:0;border-top:1px solid var(--line)}}
 </style>
 </head>
 <body>
@@ -936,7 +943,7 @@ function loadSp(){const id=H&&H.card&&H.card.sp;if(!id||!spApi)return;
 function onSp(d){if(H&&H.phase==='card'&&d&&d.isPaused===false&&(d.position||0)>0&&H.card&&H.card.sp)A.listen()}
 const spPlay=()=>{try{spCtl&&spCtl.play()}catch{}};
 const spPause=()=>{try{spCtl&&spCtl.pause()}catch{}};
-function placeSp(){tap.style.display=(H&&H.phase==='card')?'block':'none';const s=$('#spslot'),on=H&&H.card&&H.card.sp&&['card','listen'].includes(H.phase);
+function placeSp(){tap.style.display=(H&&H.phase==='card')?'block':'none';const s=$('#spslot'),hearing=!!(H&&H.card&&H.hearId===cardKey(H.card)),on=H&&H.card&&H.card.sp&&(['card','listen'].includes(H.phase)||hearing);blind.style.display=hearing&&!['card','listen'].includes(H.phase)?'none':'';
  if(!s||!on){spbox.style.display='none';if(!on)spPause();return}
  const r=s.getBoundingClientRect();Object.assign(spbox.style,{display:'block',top:r.top+'px',left:r.left+'px',width:r.width+'px',height:r.height+'px'})}
 matchMedia('(orientation:landscape)').addEventListener('change',()=>{if(MODE==='host'&&H&&H.phase!=='spinning')renderHost()});
@@ -1222,7 +1229,12 @@ const QDUR=30;
 const qShuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- 📺 videoclip in de beeldbuis-tv ---------- */
-const tvIcon=()=>H&&H.card&&H.card.yt?`<button class="cliptile" data-act="clip" aria-label="Bekijk de videoclip"><span class="ct-scr"><b></b></span><span class="ct-l">📺 Bekijk de clip</span></button>`:'';
+const cardKey=c=>c&&(c.id||c.url);
+const tvIcon=()=>{if(!H||!H.card)return'';const c=H.card,hear=H.hearId===cardKey(c);
+ const clip=c.yt?`<button class="cliptile" data-act="clip" aria-label="Bekijk de videoclip"><span class="ct-scr"><b></b></span><span class="ct-l">📺 Bekijk de clip</span></button>`:'';
+ const sp=c.sp?`<button class="hearbtn ${hear?'on':''}" data-act="hear">🎧 ${hear?'Speelt in Spotify ↓':'Luister het hele nummer'}</button>${hear?'<div id="spslot" class="spwrap"></div>':''}`:'';
+ return clip||sp?`<div class="clipcol">${clip}${sp}</div>`:''};
+A.hear=()=>{if(!H||!H.card||!H.card.sp)return;H.hearId=cardKey(H.card);document.querySelector('.tvov')?.remove();renderHost();if(!spCtl)loadSp();setTimeout(()=>{spPlay()},500)};
 const TV={vol:100,paused:false,fit:true,auto:true};
 const VOLS=[100,60,30,0];
 function tvCmd(func,args){const f=document.querySelector('.tvscreen iframe');try{f&&f.contentWindow.postMessage(JSON.stringify({event:'command',func,args:args||[]}),'*')}catch{}}
