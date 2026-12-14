@@ -446,6 +446,27 @@ svg .sp{transform-box:fill-box;transform-origin:center;animation:spk 2.2s ease-i
 .hearbtn.on{background:#1ed76055;color:#9dffbd}.hearbtn:active{filter:brightness(.9)}
 .clipcol .spwrap{margin:8px;height:80px}
 @media (max-width:640px){.clipcol{flex:none;max-width:none;border-left:0;border-top:1px solid var(--line)}}
+
+.buur{margin:0 auto 10px;max-width:820px;padding:8px 14px;border-radius:14px;background:#ffd36b;color:#2a1b05;font-weight:700;font-size:clamp(14px,2.2vh,18px);text-align:center}
+.overlay .card.chkcard{max-width:820px;width:100%;max-height:96vh;overflow:auto;text-align:center}
+.chk-h{display:flex;justify-content:space-between;align-items:center;gap:10px}.chk-h h2{margin:0;font-size:22px}
+.chk-sub{margin:8px 0}
+.chk-main{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+.chk-grid{display:grid;grid-template-columns:36px repeat(5,clamp(48px,8.5vmin,68px)) 36px;gap:6px}
+.chk-l{border:0;border-radius:8px;background:#ffffff1c;color:#ffd36b;font:900 16px system-ui;cursor:pointer;min-height:36px}
+.chk-l.on{background:#ffd36b;color:#2a1b05}
+.chk-c{aspect-ratio:1;border:3px solid #000;border-radius:12px;cursor:pointer;font:900 22px system-ui;color:#1a1020;position:relative;padding:0}
+.chk-c.c-green{background:#b8f5c4}.chk-c.c-pink{background:#ffc2ea}.chk-c.c-yellow{background:#fff1a3}.chk-c.c-purple{background:#d9c2ff}.chk-c.c-cyan{background:#bdefff}
+.chk-c b{font-size:26px}.chk-c i{position:absolute;right:3px;top:0;font-style:normal;font-size:18px}
+.chk-c.good{border-color:#0d8a35;box-shadow:0 0 0 3px #3ee06c}.chk-c.bad{border-color:#b00020;box-shadow:0 0 0 3px #ff4d6a}
+.chk-c.sel{outline:4px solid #fff;outline-offset:2px}
+.chk-side{flex:1 1 240px;max-width:300px;display:flex;flex-direction:column;gap:10px}
+.chk-info{min-height:84px;padding:10px;border-radius:12px;background:#ffffff14;font-size:15px}
+.chk-nums{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.chk-nums.small{grid-template-columns:repeat(6,1fr);max-height:190px;overflow:auto}
+.chk-nums button{min-height:40px;border:0;border-radius:10px;background:#fff;color:#1a1020;font:900 17px system-ui;cursor:pointer}
+.chk-nums button.used{opacity:.35}
+.chk-res{font-weight:900;font-size:18px}.chk-res.good{color:#4cff7a}.chk-res.bad{color:#ff6b83}
 </style>
 </head>
 <body>
@@ -620,7 +641,7 @@ function renderSetup(){
   :`<section class="box"><h3><i>1</i> Kies je bord</h3><div class="boards">${board('A')}${board('B')}</div>
    <p class="mut small">${gm==='paper'?'Voor de klas is <b>kant A</b> het makkelijkst.':'Welke kant ligt bovenop bij jullie bord?'}</p>
    ${gm==='paper'?`<div class="paperbox"><b>Zo werkt papieren bingo</b>
-    <ol><li>Print de bingokaarten: één per leerling.</li><li>Dit scherm draait het wiel, speelt de muziek en toont het antwoord.</li><li>Leerlingen schrijven hun antwoord op en kruisen zelf een vakje aan, met het rondenummer erin.</li><li>Bingo? Controleer met <b>📋 Antwoorden</b>.</li></ol>
+    <ol><li>Print de bingokaarten: één per leerling.</li><li>Dit scherm draait het wiel, speelt de muziek en toont het antwoord.</li><li>Leerlingen schrijven hun antwoord op en kruisen zelf een vakje aan, met het rondenummer erin.</li><li>Laat je buur elke ronde nakijken: alleen bij ✓ een kruisje.</li><li>Bingo? Tik op <b>🏆 Bingo!</b>, kies het kaartnummer en de app controleert de kruisjes.</li></ol>
     <a class="btn pri" href="bingokaarten-kantA-35.pdf" target="_blank" rel="noopener">📥 Kaarten downloaden (PDF)</a> <span class="mut small">35 kaarten, kant A</span></div>`:''}</section>`}
   <section class="box"><h3><i>2</i> Welke muziek speelt mee?</h3>
    <div class="tabs">${tabs.map(t=>`<button class="tab ${t[0]===k?'on':''}" data-act="tab" data-tab="${t[0]}">${t[2]} ${t[1]}${offOf(t[0]).size?` <em>${offOf(t[0]).size} uit</em>`:''}</button>`).join('')}</div>
@@ -853,7 +874,7 @@ function renderHost(){
     return `${chip}${H.card.sp?'<div id="spslot" class="spwrap"></div>':''}
     <div class="big-t" id="tm">${H.left}</div><div class="bar"><i id="tbar" style="width:${H.left/25*100}%"></i></div>
     <div class="adots">${ps.map(p=>`<i class="${H.answers[p.name]!=null&&H.answers[p.name]!==''?'on':''}"></i>`).join('')}</div>${H.paper?`<div class="chk-note">✏️ Schrijf je antwoord op bij ronde ${rn}</div>`:''}`}
-   case 'reveal':if(H.paper){const L=H.log[H.log.length-1]||{};return `${chip}<div class="songrow"><div class="card paperans"><div class="pa-l">Antwoord</div><div class="pa-a">${esc(String(L.ans).split(/ (?=\()/)[0])}</div>${String(L.ans).includes(' (')?`<div class="pa-r">${esc(String(L.ans).split(/ (?=\()/)[1]||'')}</div>`:''}<div class="pa-s">${esc(L.song)} · <b>${esc(L.year)}</b>${L.chk?' <span class="warn">⚠</span>':''}</div></div>
+   case 'reveal':if(H.paper){const L=H.log[H.log.length-1]||{};return `${chip}<div class="buur">👀 <b>Buurcontrole:</b> laat je buur je antwoord nakijken (✓ of ✗). Alleen bij ✓ zet je een kruisje met het rondenummer.</div><div class="songrow"><div class="card paperans"><div class="pa-l">Antwoord</div><div class="pa-a">${esc(String(L.ans).split(/ (?=\()/)[0])}</div>${String(L.ans).includes(' (')?`<div class="pa-r">${esc(String(L.ans).split(/ (?=\()/)[1]||'')}</div>`:''}<div class="pa-s">${esc(L.song)} · <b>${esc(L.year)}</b>${L.chk?' <span class="warn">⚠</span>':''}</div></div>
     ${tvIcon()}</div><div class="chk-note">✏️ Goed? Kruis een vakje van deze kleur aan en schrijf <b>${L.n}</b> in het vakje.</div>
     <button class="spinbtn ok" data-act="confirm">▶ VOLGENDE RONDE</button>`}
     return `${chip}
@@ -878,7 +899,7 @@ function renderHost(){
  const steps=['Draai het wiel','Categorie','Luisteren','Uitslag'].map((l,i)=>`<span class="st ${i===stepK?'on':i<stepK?'done':''}"><b>${i+1}</b><span>${l}</span></span>`).join('');
  app.innerHTML=`<div class="topbar"><div><b>${esc(SIDES[H.side].name)}</b> ${H.paper?`<span class="tag" style="white-space:nowrap">🎯 Doel: ${H.stage<STAGES.length?esc(STAGES[H.stage]):'alles verdeeld'}</span>`:`<span class="tag">code ${H.code}</span>`}</div><div class="steps">${steps}</div>
   <div class="row">${H.paper?`<button class="btn sm" data-act="pbingo">🏆 Bingo!</button><button class="btn sm" data-act="plogtoggle">📋 Antwoorden</button>`:`<button class="btn sm" data-act="join">👥 Spelers</button>`}<button class="btn sm infob" data-act="info" aria-label="Uitleg">i</button><button class="btn sm" data-act="home">Stop</button></div></div>
-  ${boardHtml(ps,center)}${win}${reqHtml()}${H.info?infoHtml(ps):''}${H.joinov?joinHtml(ps,joinUrl):''}${H.logov?`<div class="overlay" style="z-index:70" data-act="plogtoggle"><div class="card infocard" id="logsheet" data-act="noop" style="text-align:left;max-width:760px">${logBody({log:H.log,wins:H.wins})}<p class="center noprint"><button class="btn" data-act="printlog">🖨 Afdrukken</button> <button class="btn pri" data-act="plogtoggle">Sluiten</button></p></div></div>`:''}${H.toast?`<div class="toast">${esc(H.toast.text)}</div>`:''}`;
+  ${boardHtml(ps,center)}${win}${reqHtml()}${H.info?infoHtml(ps):''}${H.joinov?joinHtml(ps,joinUrl):''}${H.logov?`<div class="overlay" style="z-index:70" data-act="plogtoggle"><div class="card infocard" id="logsheet" data-act="noop" style="text-align:left;max-width:760px">${logBody({log:H.log,wins:H.wins})}<p class="center noprint"><button class="btn" data-act="printlog">🖨 Afdrukken</button> <button class="btn pri" data-act="plogtoggle">Sluiten</button></p></div></div>`:''}${H.chk?chkHtml():''}${H.toast?`<div class="toast">${esc(H.toast.text)}</div>`:''}`;
  placeSp();
 }
 const MEDAL=n=>['🥇','🥈','🥉'][n]||(n+1)+'e';
@@ -1209,11 +1230,50 @@ function logBody(d){
  return `<h2>Antwoordenblad</h2>${wins}<table class="logt"><tr><th>#</th><th>Vraag</th><th>Antwoord</th><th>Nummer</th></tr>${L.map(r=>`<tr><td><b>${r.n}</b></td><td><span class="chip c-${r.color}">${esc(r.icon)}</span> ${esc(r.label)}</td><td><b>${esc(r.ans)}</b></td><td>${esc(r.song)} (${esc(r.year)})${r.chk?' ⚠':''}</td></tr>`).join('')||'<tr><td colspan="4" class="mut">Nog geen rondes.</td></tr>'}</table>`}
 A.plogtoggle=()=>{if(!H)return;H.logov=!H.logov;renderHost()};
 A.printlog=()=>window.print();
+/* Kleurindeling van de 35 gedrukte kaarten (kant A), 25 vakjes per kaart: g=groen p=roze y=geel u=paars c=blauw.
+   Uitgelezen uit bingokaarten-kantA-35.pdf: maak je nieuwe kaarten, werk dan ook deze lijst bij. */
+const CARDS_A=["uyugugpcyycupggccupgppcyy","yyuygypcgugpccpuygppcucug","pgguccyguuupgpcpgpcyyyycu","ppugypcucpgygycyuucygpcgu","yccuyygpcpuppgugyucgupcyg","ygucgupyypucuggpgpcupycyc","cuuggucpypucgpcpupygyyycg","yuppupgyggucyypggcycpucuc","gpucgupcugupgypyycuypgcyc","guyggcyppugccpuypgucuyycp","yuugcugugpcggyyycppcpyucp","ycggguuppyuugyppycpcygucc","ucgcggycpyyyyucpguppugupc","yuppggccuucppggyugucypcyy","ucpucpyycpuuugyyyggpcggcp","pguccguugpypgppycgycuuycy","ucugyugcuppcypcpucgygypyg","cgpuyccugppgpypycygcgyuuu","ycupugguccpcycyguyupppggy","ppgyypcpcggccugyuuugyycpu","gcgcugyypgpuygccpuupuycpy","puygpyugygupcucgyguccpycp","pcpygguggcgpcuyppyycuuyuc","pgppyuypcggyucygccyuugcup","cpycpucgucgyyypggpuyucpug","pgcyuuuyuppygggpccypguycc","ypypgpygpcycycpugucguucug","gypuuccygpyugccuyuypppgcg","gycgcupcpuppuyyuucgcygygp","gupcugccppygpyupggcyyucuy","cpyucguupuypgyccpgugcgypy","uyupupcgcyyuyggpccpypcugg","gcuuyppccuyggcpgucygppuyy","cygyupcygpyuyucgugpgupccp","pupygggpguygcuccpuccypyyu"];
+const CATICON={green:'🎤',pink:'?',yellow:'4',purple:"0's",cyan:'2'};
+const CCOL={g:'green',p:'pink',y:'yellow',u:'purple',c:'cyan'};
+const CHK_LINES=(()=>{const L={};for(let i=0;i<5;i++){L['r'+i]=[0,1,2,3,4].map(c=>i*5+c);L['k'+i]=[0,1,2,3,4].map(r=>r*5+i)}
+ L.d1=[0,6,12,18,24];L.d2=[4,8,12,16,20];return L})();
 A.pbingo=()=>{if(!H||!H.paper)return;
  if(H.stage>=STAGES.length){alert('Alle fases zijn al gespeeld.');return}
- const n=prompt('Bingo! Welk kaartnummer heeft de winnaar?\n('+STAGES[H.stage]+')\n\nControleer: de aangekruiste vakjes, het rondenummer in elk vakje en het antwoord op de regel van die ronde.');
- if(n===null)return;
- const card=String(n).trim()||'?';
+ H.chk={card:null,v:{},sel:null,line:null};H.logov=false;renderHost()};
+A.chkcard=d=>{H.chk={card:+d.n,v:{},sel:null,line:null};renderHost()};
+A.chkback=()=>{H.chk={card:null,v:{},sel:null,line:null};renderHost()};
+A.chkclose=()=>{H.chk=null;renderHost()};
+const chkNext=()=>{const k=H.chk;if(!k.line)return null;const f=CHK_LINES[k.line].find(i=>k.v[i]==null);return f==null?null:f};
+A.chkline=d=>{const k=H.chk;k.line=d.l;k.sel=chkNext();if(k.sel==null)k.sel=CHK_LINES[d.l][0];renderHost()};
+A.chkcell=d=>{const k=H.chk;k.sel=+d.i;if(k.line&&!CHK_LINES[k.line].includes(k.sel))k.line=null;renderHost()};
+A.chknum=d=>{const k=H.chk;if(k.sel==null)return;const i=k.sel;k.v[i]=+d.n;const nx=chkNext();if(nx!=null)k.sel=nx;renderHost()};
+A.chkdel=()=>{const k=H.chk;if(k.sel!=null)delete k.v[k.sel];renderHost()};
+function chkState(i){const k=H.chk,n=k.v[i];if(n==null)return null;const r=H.log[n-1];
+ if(!r)return{ok:false,why:'ronde bestaat niet'};
+ if(Object.keys(k.v).some(j=>+j!==i&&k.v[j]===n))return{ok:false,why:'rondenummer '+n+' staat twee keer op de kaart'};
+ if(H.chk.card&&CCOL[CARDS_A[k.card-1][i]]!==r.color)return{ok:false,why:'verkeerde kleur: ronde '+n+' was een ander vak'};
+ return{ok:true}}
+function chkHtml(){const k=H.chk,head=`<div class="chk-h"><h2>🏆 Bingo controleren · ${esc(STAGES[H.stage])}</h2><button class="btn sm" data-act="chkclose">✕ Sluiten</button></div>`;
+ const wrap=b=>`<div class="overlay" style="z-index:70"><div class="card infocard chkcard">${head}${b}</div></div>`;
+ if(!k.card)return wrap(`<p>Welk <b>kaartnummer</b> heeft de leerling? (rechtsboven op de kaart)</p><div class="chk-nums">${CARDS_A.map((_,i)=>`<button data-act="chkcard" data-n="${i+1}">${i+1}</button>`).join('')}</div>`);
+ const lay=CARDS_A[k.card-1],side=H.side==='A';
+ if(!side)return wrap(`<p>De automatische controle werkt alleen voor de gedrukte kaarten van <b>kant A</b>.</p><div class="row"><button class="btn pri" data-act="chkok">✅ Bingo goedkeuren</button></div>`);
+ const full=Object.values(CHK_LINES).filter(l=>l.every(i=>chkState(i)&&chkState(i).ok)).length,
+  okN=Object.keys(k.v).filter(i=>chkState(+i).ok).length,bad=Object.keys(k.v).filter(i=>!chkState(+i).ok).length;
+ const lb=(l,t)=>`<button class="chk-l ${k.line===l?'on':''}" data-act="chkline" data-l="${l}" aria-label="Controleer deze rij">${t}</button>`;
+ let g=lb('d1','↘')+[0,1,2,3,4].map(c=>lb('k'+c,'▼')).join('')+lb('d2','↙');
+ for(let r=0;r<5;r++){g+=lb('r'+r,'▶');for(let c=0;c<5;c++){const i=r*5+c,st=chkState(i);
+   g+=`<button class="chk-c c-${CCOL[lay[i]]} ${k.sel===i?'sel':''} ${st?st.ok?'good':'bad':''}" data-act="chkcell" data-i="${i}">${st?`<b>${k.v[i]}</b><i>${st.ok?'✓':'✗'}</i>`:CATICON[CCOL[lay[i]]]}</button>`}g+='<span></span>'}
+ const si=k.sel,n=si!=null?k.v[si]:null,r=n!=null?H.log[n-1]:null,st=si!=null?chkState(si):null;
+ const info=si==null?'Tik op ▶ of ▼ voor de rij die vol is (of op een los vakje).':n==null?'Welk <b>rondenummer</b> staat in dit vakje?':
+  `${st.ok?'✅':'❌ <b>'+esc(st.why)+'</b><br>'} Ronde ${n}: ${r?`${esc(r.label)} → <b>${esc(r.ans)}</b><br><small>${esc(r.song)} (${esc(r.year)})</small>`:''}`;
+ return wrap(`<p class="chk-sub">Kaart <b>${k.card}</b> <button class="linkbtn" data-act="chkback">ander nummer</button></p>
+  <div class="chk-main"><div class="chk-grid">${g}</div><div class="chk-side"><div class="chk-info">${info}</div>
+  <div class="chk-nums small">${H.log.map(x=>`<button data-act="chknum" data-n="${x.n}" class="${Object.values(k.v).includes(x.n)?'used':''}">${x.n}</button>`).join('')||'<span class="mut">Nog geen rondes.</span>'}</div>
+  ${n!=null?'<button class="btn sm" data-act="chkdel">⌫ Wis vakje</button>':''}
+  <div class="chk-res ${bad?'bad':full?'good':''}">${bad?`✗ ${bad} vakje${bad>1?'s':''} fout`:full?`✓ ${full} volle rij${full>1?'en':''} goed`:`${okN} vakje${okN===1?'':'s'} goed`}</div>
+  <button class="btn pri" data-act="chkok">✅ Bingo goedkeuren</button></div></div>`)}
+A.chkok=()=>{if(!H||!H.chk||!H.chk.card)return;const card=String(H.chk.card);H.chk=null;
  H.wins.push({stage:H.stage,card,round:H.log.length});
  const tt=Date.now();H.toast={text:'🏆 Kaart '+card+': '+STAGES[H.stage],t:tt};H.stage++;plogSave();
  setTimeout(()=>{if(H&&H.toast&&H.toast.t===tt){H.toast=null;if(MODE==='host')renderHost()}},6000);renderHost()};
