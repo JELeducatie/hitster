@@ -1433,14 +1433,15 @@ function renderQuizHost(){
  const ps=qStand(),joinUrl=location.href.split('#')[0].split('?')[0]+'#j='+H.code;
  const MD=i=>['🥇','🥈','🥉'][i]||(i+1)+'e';
  const qn=H.qs.length;
- const rows=ps.map((p,i)=>{const a=H.ans[p.name]||{},n=Object.keys(a).length;
+ const TOPN=10,more=Math.max(0,ps.length-TOPN),nAns=Object.values(H.ans||{}).filter(x=>x&&Object.keys(x).length>=H.qs.length).length;
+ const rows=ps.slice(0,TOPN).map((p,i)=>{const a=H.ans[p.name]||{},n=Object.keys(a).length;
   const S=p.st,top=Math.max(1,...ps.map(x=>x.score||0)),w=Math.max(0,(p.score||0))/top*100;
   return `<li class="${H.phase==='reveal'&&i===0&&(p.score||0)>0?'lead':''}"><div class="qrow"><span class="qr1">${MD(i)}</span><b>${esc(p.name)}</b>
    ${H.phase==='listen'?`<span class="qdots">${H.qs.map(q=>`<i class="${a[q.k]?'on':''}"></i>`).join('')}</span>`:''}
    ${H.phase==='reveal'?`<span class="qdelta ${p.last<0?'neg':''}">${p.last>0?'+':''}${p.last||0}</span>`:''}
    <span class="qsc">${p.score||0}</span><span class="dot ${p.conn?'on':''}"></span></div>
    <div class="qbarw"><i style="width:${w}%;background:${['#ffe84a','#2fd6ff','#ff4fd0','#4cff7a','#a566ff'][i%5]}"></i></div>
-   ${S?`<div class="qstat">✔ ${qOk(S)}/${Object.values(S.tot).reduce((a,b)=>a+b,0)} goed${S.tn?` · ⚡ ${sec(S.tc/S.tn)}`:''}${S.streak>1?` · 🔥 ${S.streak}`:''}</div>`:''}</li>`}).join('');
+   ${S?`<div class="qstat">✔ ${qOk(S)}/${Object.values(S.tot).reduce((a,b)=>a+b,0)} goed${S.tn?` · ⚡ ${sec(S.tc/S.tn)}`:''}${S.streak>1?` · 🔥 ${S.streak}`:''}</div>`:''}</li>`}).join('')+(more?`<li class="mut" style="text-align:center;padding:6px">… en nog ${more} spelers</li>`:'');
  let stage='';
  if(H.err)stage=`<div class="card err">Verbindingsfout met de koppelserver (${esc(H.err)}). Controleer het internet.</div>`;
  else if(H.phase==='lobby')stage=!H.ready?`<div class="card center mut">Verbinden…</div>`:`<div class="qrrow"><div class="qr">${qrSvg(joinUrl)}</div>
@@ -1455,7 +1456,7 @@ function renderQuizHost(){
    :`<a class="linkbtn" target="_blank" rel="noopener" href="https://open.spotify.com/search/${encodeURIComponent(H.card.t+' '+H.card.a)}">🔍 Zoek op Spotify</a><button class="spinbtn music" data-act="listen">▶ START DE TIJD</button>`}`}
  else if(H.phase==='listen')stage=`<div class="qround">Ronde ${H.qn} van ${H.qmax}</div>${H.card.sp?'<div id="spslot" class="spwrap"></div>':''}
    <div class="big-t" id="tm">${H.left}</div><div class="bar"><i id="tbar" style="width:${H.left/QDUR*100}%"></i></div>
-   <div class="qrules">⚡ Tik zo snel mogelijk op je telefoon!</div>`;
+   <div class="qrules">⚡ Tik zo snel mogelijk op je telefoon!${ps.length>6?`<br><b>${nAns}</b> van ${ps.length} klaar`:''}</div>`;
  else if(H.phase==='reveal'||H.phase==='final')stage=`<div class="qround">Ronde ${H.qn} van ${H.qmax}</div>
    <div class="songrow"><div class="card qsong"><div class="qs-t">${esc(cleanT(H.card.t))}</div><div class="qs-a">${esc(H.card.a)}</div><div class="qs-y">${esc(H.card.y)}${H.card.chk?' <span class="warn">⚠</span>':''}</div>
    ${H.card.g?`<div class="qs-g">${H.card.g==='groep'?'👥 Groep':'🎤 Solo'}</div>`:''}</div>${tvIcon()}</div>
@@ -1464,7 +1465,7 @@ function renderQuizHost(){
    <button class="spinbtn ok" data-act="qnext">${H.qn>=H.qmax?'🏆 EINDSTAND':'▶ VOLGENDE NUMMER'}</button>`;
  const fin=H.phase==='final'?`<div class="overlay" style="z-index:65"><div class="fin3">${finSide(0)}<div class="card winc"><div class="logo" style="font-size:44px">EINDSTAND</div>
    <div class="podium">${[1,0,2].filter(i=>ps[i]).map(i=>`<div class="pd pd${i}"><div class="pd-n">${esc(ps[i].name)}</div><div class="pd-s">${ps[i].score||0}</div><div class="pd-b">${MD(i)}</div></div>`).join('')}</div>
-   ${ps.length>3?`<ol class="stand" start="4">${ps.slice(3).map((p,i)=>`<li class="rest"><span class="md">${i+4}e</span><b>${esc(p.name)}</b><em>${p.score||0} punten</em></li>`).join('')}</ol>`:''}
+   ${ps.length>3?`<ol class="stand" start="4">${ps.slice(3,10).map((p,i)=>`<li class="rest"><span class="md">${i+4}e</span><b>${esc(p.name)}</b><em>${p.score||0} punten</em></li>`).join('')}${ps.length>10?`<li class="rest mut">… en nog ${ps.length-10} spelers</li>`:''}</ol>`:''}
    <div class="awards">${qAwards(ps)}</div>
    <div class="row"><button class="btn pri" data-act="qagain">Nog een keer</button><button class="btn" data-act="home">Stop</button></div></div>${finSide(1)}</div></div>`:'';
  app.innerHTML=`<div class="topbar"><div><b>⚡ Snelle feiten</b> <span class="tag">code ${esc(H.code)}</span></div>
