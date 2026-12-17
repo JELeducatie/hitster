@@ -75,6 +75,11 @@ iframe{border:0;border-radius:12px;width:100%;height:80px}
 .spwrap{height:80px;margin:10px 0}
 #spbox{position:fixed;z-index:5;display:none;border-radius:12px;overflow:hidden;background:#000}
 #spbox .blind{position:absolute;left:0;top:0;bottom:0;width:calc(100% - 78px);background:linear-gradient(135deg,#2c2147,#0e0820);display:flex;align-items:center;justify-content:center;z-index:2;font-weight:700;color:var(--mut)}
+#viz{position:fixed;left:0;top:0;z-index:0;pointer-events:none;display:none;border-radius:26px}
+body.vizon #app .topbar,body.vizon #app .board>*{position:relative;z-index:1}
+body.vizon .stage .qround{text-shadow:0 2px 6px #000}body.vizon .stage .big-t{text-shadow:0 3px 14px #000}
+#vizmic{position:fixed;right:10px;bottom:10px;z-index:6;display:none;border:1px solid var(--line);border-radius:20px;background:#150d26e6;color:var(--mut);font:inherit;font-size:14px;padding:7px 14px;cursor:pointer}
+#vizmic.on{color:#fff;border-color:#fff8}
 /* speelveld met spelers langs de rand */
 .board{display:grid;gap:12px;grid-template-columns:auto 1fr auto;grid-template-areas:"t t t" "l c r" "b b b";align-items:start}
 .z{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-content:center}
@@ -998,7 +1003,7 @@ window.onSpotifyIframeApiReady=api=>{spApi=api;loadSp()};
 function loadSp(){const id=H&&H.card&&H.card.sp;if(!id||!spApi)return;
  if(!spCtl){spApi.createController(spmount,{width:'100%',height:80,uri:'spotify:track:'+id},c=>{spCtl=c;c.addListener('playback_update',e=>onSp(e&&e.data))})}
  else spCtl.loadUri('spotify:track:'+id)}
-function onSp(d){if(H&&H.phase==='card'&&d&&d.isPaused===false&&(d.position||0)>0&&H.card&&H.card.sp)A.listen()}
+function onSp(d){viz.sp(!!d&&d.isPaused===false);if(H&&H.phase==='card'&&d&&d.isPaused===false&&(d.position||0)>0&&H.card&&H.card.sp)A.listen()}
 const spPlay=()=>{try{spCtl&&spCtl.play()}catch{}};
 const spPause=()=>{try{spCtl&&spCtl.pause()}catch{}};
 function placeSp(){tap.style.display=(H&&H.phase==='card')?'block':'none';const s=$('#spslot'),hearing=!!(H&&H.card&&H.hearId===cardKey(H.card)),on=H&&H.card&&H.card.sp&&(['card','listen'].includes(H.phase)||hearing);blind.style.display=hearing&&!['card','listen'].includes(H.phase)?'none':'';
@@ -1006,6 +1011,64 @@ function placeSp(){tap.style.display=(H&&H.phase==='card')?'block':'none';const 
  const r=s.getBoundingClientRect();Object.assign(spbox.style,{display:'block',top:r.top+'px',left:r.left+'px',width:r.width+'px',height:r.height+'px'})}
 matchMedia('(orientation:landscape)').addEventListener('change',()=>{if(MODE==='host'&&H&&H.phase!=='spinning')renderHost()});
 addEventListener('resize',placeSp);addEventListener('scroll',placeSp,true);
+
+/* ================== AUDIOGRAM (quiz & tijdlijn) ==================
+   Spotify laat zijn geluid niet uitlezen: standaard een nagebootst ritme,
+   met de microfoonknop reageert het op wat er in de ruimte te horen is. */
+const viz=(()=>{
+ const cv=document.createElement('canvas');cv.id='viz';document.body.appendChild(cv);
+ const btn=document.createElement('button');btn.id='vizmic';document.body.appendChild(btn);
+ const g=cv.getContext('2d'),N=48,lv=new Array(N).fill(0),STILL=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ let an=null,stream=null,ac=null,data=null,fade=0,quiet=0,spOn=false;
+ const label=()=>{btn.textContent=stream?'🎤 Beweegt op geluid':'🎤 Laat meebewegen';btn.classList.toggle('on',!!stream)};
+ const micOff=()=>{stream&&stream.getTracks().forEach(t=>t.stop());ac&&ac.close();stream=an=ac=null;label()};
+ btn.onclick=async()=>{if(stream){micOff();return}
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+   ac=new(window.AudioContext||window.webkitAudioContext)();an=ac.createAnalyser();an.fftSize=512;an.smoothingTimeConstant=.7;
+   ac.createMediaStreamSource(stream).connect(an);data=new Uint8Array(an.frequencyBinCount);label()}
+  catch{micOff();btn.textContent='🎤 Geen microfoon'}};
+ label();
+ function frame(ms){
+  requestAnimationFrame(frame);
+  const game=MODE==='host'&&H&&(H.quiz||H.tl),hearing=!!(game&&H.card&&H.hearId===cardKey(H.card));
+  const on=!!(game&&(H.phase==='listen'||(hearing&&spOn)));
+  btn.style.display=game&&['card','listen'].includes(H.phase)?'block':'none';
+  if(!game&&stream)micOff();
+  fade+=((on?1:0)-fade)*.06;
+  document.body.classList.toggle('vizon',fade>=.01&&!!game);
+  const box=game&&document.querySelector('#app .board');
+  if(fade<.01||!box){cv.style.display='none';return}
+  const R=box.getBoundingClientRect(),W=R.width,Ht=R.height;
+  Object.assign(cv.style,{display:'block',left:R.left+'px',top:R.top+'px',width:W+'px',height:Ht+'px'});
+  const d=Math.min(devicePixelRatio||1,2);
+  if(cv.width!==Math.round(W*d)||cv.height!==Math.round(Ht*d)){cv.width=Math.round(W*d);cv.height=Math.round(Ht*d)}
+  g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,Ht);
+  const t=STILL?0:ms/1000;let live=false;
+  if(an){an.getByteFrequencyData(data);live=data.some(v=>v>40);quiet=live?0:quiet+1}
+  const beat=Math.pow(1-(t*1.9%1),3);
+  let sum=0;
+  for(let i=0;i<N;i++){
+   const k=Math.abs(i-(N-1)/2)/(N/2); // 0 in het midden, 1 aan de rand
+   let v;
+   if(an&&quiet<90)v=Math.pow(data[2+Math.floor(k*k*90+k*20)]/255,1.6);
+   else v=.12+.3*Math.abs(Math.sin(t*2.3+i*.7)*Math.sin(t*1.3+i*.23))+.45*beat*(1-k*.7)*(.6+.4*Math.sin(i*2.1+t*5));
+   lv[i]+=(v-lv[i])*(v>lv[i]?.45:.12);sum+=lv[i]}
+  const avg=sum/N,hue=t*25%360;
+  g.globalAlpha=fade;
+  const r=Math.min(W,Ht)*(.28+avg*.45),glow=g.createRadialGradient(W/2,Ht/2,0,W/2,Ht/2,r*1.6);
+  glow.addColorStop(0,`hsla(${hue+260},90%,60%,${.12+avg*.35})`);glow.addColorStop(1,'transparent');
+  g.fillStyle=glow;g.fillRect(0,0,W,Ht);
+  const bw=W/N;
+  for(let i=0;i<N;i++){
+   const h=Math.max(4,lv[i]*Ht*.52),col=(hue+i*360/N)%360;
+   g.fillStyle=`hsla(${col},95%,60%,.75)`;g.beginPath();
+   g.roundRect?g.roundRect(i*bw+bw*.18,Ht-h,bw*.64,h+10,bw*.3):g.rect(i*bw+bw*.18,Ht-h,bw*.64,h+10);g.fill();
+   g.fillStyle=`hsla(${col},95%,65%,.3)`;g.fillRect(i*bw+bw*.18,0,bw*.64,h*.55)}
+  g.globalAlpha=1;
+ }
+ requestAnimationFrame(frame);
+ return{sp:v=>{spOn=v}};
+})();
 
 /* ================== SPELER (telefoon) ================== */
 let P=null,playPeer=null;
