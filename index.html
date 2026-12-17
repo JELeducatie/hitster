@@ -467,6 +467,12 @@ svg .sp{transform-box:fill-box;transform-origin:center;animation:spk 2.2s ease-i
 .chk-nums button{min-height:40px;border:0;border-radius:10px;background:#fff;color:#1a1020;font:900 17px system-ui;cursor:pointer}
 .chk-nums button.used{opacity:.35}
 .chk-res{font-weight:900;font-size:18px}.chk-res.good{color:#4cff7a}.chk-res.bad{color:#ff6b83}
+
+.pickswitch{display:flex;gap:8px;margin:0 0 10px}
+.pickswitch button{flex:1;appearance:none;font:inherit;font-weight:900;font-size:17px;padding:9px;border-radius:14px;border:3px solid #0008;background:#1a1626;color:#fff;cursor:pointer}
+.pickswitch button small{display:block;font-size:12px;font-weight:700;opacity:.75}
+.pickswitch button.sel{background:linear-gradient(135deg,#ffe84a,#ffb02e);color:#2a1a00;border-color:#000}
+.mixsum{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px;padding:8px 12px;border-radius:12px;background:#ffffff14;font-size:14px}
 </style>
 </head>
 <body>
@@ -572,7 +578,25 @@ const T2K=[['Top 100','👑'],['Plek 101–500','🏆'],['Plek 501–1000','🥈
 const offOf=k=>{try{return new Set(JSON.parse(localStorage[DIMS[k].key]||'[]'))}catch{return new Set()}};
 const saveOff=(k,s)=>localStorage[DIMS[k].key]=JSON.stringify([...s]);
 const passes=(c,skip)=>Object.keys(DIMS).every(k=>k===skip||!offOf(k).has(DIMS[k].of(c)));
-function pool(){const real=allReal();return[...(useDemo()&&!real.length?DEMO:[]),...real.filter(c=>passes(c))]}
+/* Twee manieren van muziek kiezen: Snelkeuze (één thema, niets gecombineerd) en Eigen mix (de tabbladen). */
+const QUICK=[['all','Alles','🎵',()=>true],
+ ['kerst','Kerst','🎄',c=>c.gn==='Kerst'||c.set==='Kerst'],
+ ['t100','Top 100','👑',c=>c.t2k&&c.t2k<=100],
+ ['t500','Top 500','🏆',c=>c.t2k&&c.t2k<=500],
+ ['t2k','Top 2000','🥈',c=>!!c.t2k],
+ ['nl','Nederlands','🇳🇱',c=>c.set==='100% NL'],
+ ['rock','Rock','🎸',c=>c.gn==='Rock'],
+ ['pop','Pop','🎤',c=>c.gn==='Pop'],
+ ['dance','Dance & disco','🪩',c=>c.gn==='Dance'||c.gn==='Disco, Soul & Funk'],
+ ['70','70\'s','📻',c=>c.y>=1970&&c.y<1980],
+ ['80','80\'s','📼',c=>c.y>=1980&&c.y<1990],
+ ['90','90\'s','💿',c=>c.y>=1990&&c.y<2000],
+ ['00','00\'s','📱',c=>c.y>=2000&&c.y<2010],
+ ['10','10\'s & nu','🎧',c=>c.y>=2010]];
+const pickMode=()=>localStorage.hb_pick==='mix'?'mix':'quick';
+const quickSel=()=>QUICK.find(q=>q[0]===localStorage.hb_quick)||QUICK[0];
+const chosen=c=>pickMode()==='quick'?quickSel()[3](c):passes(c);
+function pool(){const real=allReal();return[...(useDemo()&&!real.length?DEMO:[]),...real.filter(chosen)]}
 function facet(k){const m={},all=allReal();all.forEach(c=>{m[DIMS[k].of(c)]=0});all.filter(c=>passes(c,k)).forEach(c=>m[DIMS[k].of(c)]++);return m}
 const GENRES=[['Pop','🎤'],['Rock','🎸'],['Hiphop & R&B','🎧'],['Dance','🪩'],['Disco, Soul & Funk','🕺'],['Country & Folk','🤠'],['Jazz & Blues','🎷'],['Latin & Wereld','🌍'],['Levenslied & Schlager','🍻'],['Soundtrack','🎬'],['Kerst','🎄'],['Overig','🎵']];
 const SETICON={'Top 2000':'🏆','Original':'📀','Original Refresh':'🔄','100% NL':'🇳🇱','Top 40 NL':'🏆','Battle of the Generations':'⚔️','Hip Hop':'🎧','Celebration':'🎉','Kerst':'🎄','Rock':'🎸','Soundtracks':'🎬','Summer Party':'🏖️','Guilty Pleasures':'🙈','Bingo':'🎱'};
@@ -644,10 +668,14 @@ function renderSetup(){
     <ol><li>Print de bingokaarten: één per leerling.</li><li>Dit scherm draait het wiel, speelt de muziek en toont het antwoord.</li><li>Leerlingen schrijven hun antwoord op en kruisen zelf een vakje aan, met het rondenummer erin.</li><li>Laat je buur elke ronde nakijken: alleen bij ✓ een kruisje.</li><li>Bingo? Tik op <b>🏆 Bingo!</b>, kies het kaartnummer en de app controleert de kruisjes.</li></ol>
     <a class="btn pri" href="bingokaarten-kantA-35.pdf" target="_blank" rel="noopener">📥 Kaarten downloaden (PDF)</a> <span class="mut small">35 kaarten, kant A</span></div>`:''}</section>`}
   <section class="box"><h3><i>2</i> Welke muziek speelt mee?</h3>
+   <div class="pickswitch">${[['quick','⭐ Snelkeuze','één tik, klaar'],['mix','🎛️ Eigen mix','zelf combineren']].map(([m,l,sub])=>`<button class="${pickMode()===m?'sel':''}" data-act="pickway" data-w="${m}">${l}<small>${sub}</small></button>`).join('')}</div>
+   ${pickMode()==='quick'?`<div class="tiles">${(()=>{const all=allReal();return QUICK.map(q=>[q,all.filter(q[3]).length]).filter(x=>x[1]).map(([q,n])=>`<button class="tile quick ${quickSel()[0]===q[0]?'on':''}" data-act="quick" data-q="${q[0]}"><span class="ti">${q[2]}</span><b>${esc(q[1])}</b><small>${n} nummers</small></button>`).join('')})()}</div>
+   <div class="trow"><span class="count"><b>${cur}</b> van ${tot} nummers</span></div>`
+   :`<div class="mixsum"><span>${mixSummary(order)}</span>${Object.keys(DIMS).some(d=>offOf(d).size)?'<button class="btn sm" data-act="mixreset">↺ Wis alles</button>':''}</div>
    <div class="tabs">${tabs.map(t=>`<button class="tab ${t[0]===k?'on':''}" data-act="tab" data-tab="${t[0]}">${t[2]} ${t[1]}${offOf(t[0]).size?` <em>${offOf(t[0]).size} uit</em>`:''}</button>`).join('')}</div>
    <div class="tiles">${tiles}</div>
    <div class="trow"><button class="btn sm" data-act="allon">Alles aan</button><button class="btn sm" data-act="alloff">Alles uit</button>${k==='t2k'?'<button class="btn sm" data-act="onlyt2k">🏆 Alleen Top 2000</button>':''}
-    <span class="count"><b>${cur}</b> van ${tot} nummers</span></div></section>
+    <span class="count"><b>${cur}</b> van ${tot} nummers</span></div>`}</section>
  </div>
  <div class="startrow"><button class="btn big pri startbtn" data-act="newgame" data-side="${side}" ${cur?'':'disabled'}>${gm==='tv'?'📺 Zet de tv aan':'▶ Start het spel'}</button>${cur?'':'<div class="err">Kies minstens één soort muziek.</div>'}</div>`;
 }
@@ -659,6 +687,12 @@ A.tab=d=>{SETUP.tab=d.tab;renderSetup()};
 A.tog=d=>{const s=offOf(d.dim);s.has(d.val)?s.delete(d.val):s.add(d.val);saveOff(d.dim,s);renderSetup()};
 A.onlyt2k=()=>{saveOff('t2k',new Set(['Niet in de Top 2000']));renderSetup()};
 A.allon=()=>{saveOff(SETUP.tab,new Set());renderSetup()};
+A.pickway=d=>{localStorage.hb_pick=d.w;renderSetup()};
+A.quick=d=>{localStorage.hb_quick=d.q;renderSetup()};
+A.mixreset=()=>{Object.keys(DIMS).forEach(k=>saveOff(k,new Set()));renderSetup()};
+function mixSummary(order){const parts=Object.keys(DIMS).filter(d=>offOf(d).size).map(d=>{const off=offOf(d),on=(order[d]||[]).filter(v=>!off.has(String(v))),
+  nm=v=>d==='dec'?String(v).slice(2)+"'s":String(v);return !on.length?'niets':on.length<=3?on.map(nm).join(' of '):on.length+' van '+order[d].length+' '+({set:'reeksen',dec:'decennia',gen:'soorten',t2k:'Top 2000-groepen'})[d]});
+ return parts.length?'Nu aan: <b>'+parts.map(esc).join('</b> + <b>')+'</b>':'Nu aan: <b>alles</b>'}
 A.alloff=()=>{saveOff(SETUP.tab,new Set(Object.keys(facet(SETUP.tab))));renderSetup()};
 function renderJoin(code){
  stopScan();MODE='home';app.className='home';document.body.classList.add('wood');
