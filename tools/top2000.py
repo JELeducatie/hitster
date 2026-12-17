@@ -70,7 +70,7 @@ print('al in kaarten:', sum(1 for c in K if 't2k' in c), '| ontbrekend in bereik
 # ---------- 3. opzoeken ----------
 GENREMAP = [('Kerst', r'christmas|kerst'), ('Soundtrack', r'soundtrack|film score|musical'),
             ('Levenslied & Schlager', r'levenslied|schlager|smartlap|nederpop.*lied'),
-            ('Hiphop & R&B', r'hip.?hop|rap|r&b|rhythm and blues|contemporary r'), ('Dance', r'dance|house|techno|trance|electro|edm|eurodance'),
+            ('Hiphop', r'hip.?hop|rap'), ('R&B', r'r&b|rhythm and blues|contemporary r'), ('Dance', r'dance|house|techno|trance|electro|edm|eurodance'),
             ('Disco, Soul & Funk', r'disco|soul|funk|motown'), ('Jazz & Blues', r'jazz|blues|swing'),
             ('Country & Folk', r'country|folk|bluegrass|americana'), ('Latin & Wereld', r'latin|reggae|salsa|samba|world|ska'),
             ('Rock', r'rock|metal|punk|grunge|new wave|post-punk|indie|alternative'), ('Pop', r'pop|singer-songwriter|ballad|chanson')]

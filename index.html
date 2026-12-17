@@ -589,7 +589,7 @@ const QUICK=[['all','Alles','🎵',()=>true],
  ['rock','Rock','🎸',c=>c.gn==='Rock'],
  ['pop','Pop','🎤',c=>c.gn==='Pop'],
  ['dance','Dance & disco','🪩',c=>c.gn==='Dance'||c.gn==='Disco, Soul & Funk'],
- ['hiphop','Hiphop & R&B','🎧',c=>c.gn==='Hiphop & R&B'||c.set==='Hip Hop'||!!c.hh],
+ ['hiphop','Hiphop & R&B','🎧',c=>c.gn==='Hiphop'||c.gn==='R&B'||c.set==='Hip Hop'||!!c.hh],
  ['70','70\'s','📻',c=>c.y>=1970&&c.y<1980],
  ['80','80\'s','📼',c=>c.y>=1980&&c.y<1990],
  ['90','90\'s','💿',c=>c.y>=1990&&c.y<2000],
@@ -600,7 +600,7 @@ const quickSel=()=>QUICK.find(q=>q[0]===localStorage.hb_quick)||QUICK[0];
 const chosen=c=>pickMode()==='quick'?quickSel()[3](c):passes(c);
 function pool(){const real=allReal();return[...(useDemo()&&!real.length?DEMO:[]),...real.filter(chosen)]}
 function facet(k){const m={},all=allReal();all.forEach(c=>{m[DIMS[k].of(c)]=0});all.filter(c=>passes(c,k)).forEach(c=>m[DIMS[k].of(c)]++);return m}
-const GENRES=[['Pop','🎤'],['Rock','🎸'],['Hiphop & R&B','🎧'],['Dance','🪩'],['Disco, Soul & Funk','🕺'],['Country & Folk','🤠'],['Jazz & Blues','🎷'],['Latin & Wereld','🌍'],['Levenslied & Schlager','🍻'],['Soundtrack','🎬'],['Kerst','🎄'],['Overig','🎵']];
+const GENRES=[['Pop','🎤'],['Rock','🎸'],['Hiphop','🎧'],['R&B','🎙️'],['Dance','🪩'],['Disco, Soul & Funk','🕺'],['Country & Folk','🤠'],['Jazz & Blues','🎷'],['Latin & Wereld','🌍'],['Levenslied & Schlager','🍻'],['Soundtrack','🎬'],['Kerst','🎄'],['Overig','🎵']];
 const SETICON={'Palingsound':'🐟','Top 2000':'🏆','Original':'📀','Original Refresh':'🔄','100% NL':'🇳🇱','Top 40 NL':'🏆','Battle of the Generations':'⚔️','Hip Hop':'🎧','Celebration':'🎉','Kerst':'🎄','Rock':'🎸','Soundtracks':'🎬','Summer Party':'🏖️','Guilty Pleasures':'🙈','Bingo':'🎱'};
 function qrSvg(text){const q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({scalable:true,margin:0})}
 function xmark(i){const r=((i*37)%15)-7,k=(i*11)%5-2;
