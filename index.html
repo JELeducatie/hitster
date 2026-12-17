@@ -573,7 +573,7 @@ const allReal=()=>{const seen=new Set(),out=[];for(const c of [...CENTRAL,...get
 const offSets=()=>{try{return JSON.parse(localStorage.hb_off||'[]')}catch{return[]}};
 const setOff=a=>localStorage.hb_off=JSON.stringify(a);
 const setNames=()=>{const m={};allReal().forEach(c=>{const s=c.set||'Eigen kaarten';m[s]=(m[s]||0)+1});return m};
-const DIMS={set:{key:'hb_off',of:c=>c.set||'Eigen kaarten'},dec:{key:'hb_offd',of:c=>String(Math.floor(c.y/10)*10)},gen:{key:'hb_offg',of:c=>c.gn||'Overig'},t2k:{key:'hb_offt',of:c=>!c.t2k?'Niet in de Top 2000':c.t2k<=100?'Top 100':c.t2k<=500?'Plek 101–500':c.t2k<=1000?'Plek 501–1000':'Plek 1001–2000'}};
+const DIMS={set:{key:'hb_off',of:c=>c.pal?'Palingsound':c.set||'Eigen kaarten'},dec:{key:'hb_offd',of:c=>String(Math.floor(c.y/10)*10)},gen:{key:'hb_offg',of:c=>c.gn||'Overig'},t2k:{key:'hb_offt',of:c=>!c.t2k?'Niet in de Top 2000':c.t2k<=100?'Top 100':c.t2k<=500?'Plek 101–500':c.t2k<=1000?'Plek 501–1000':'Plek 1001–2000'}};
 const T2K=[['Top 100','👑'],['Plek 101–500','🏆'],['Plek 501–1000','🥈'],['Plek 1001–2000','🎖️'],['Niet in de Top 2000','🎵']];
 const offOf=k=>{try{return new Set(JSON.parse(localStorage[DIMS[k].key]||'[]'))}catch{return new Set()}};
 const saveOff=(k,s)=>localStorage[DIMS[k].key]=JSON.stringify([...s]);
